@@ -162,6 +162,7 @@ export function App() {
         {activeTab === 'itinerary' && (
           <ItineraryPage
             items={data.itinerary}
+            accommodations={data.accommodations}
             selectedDay={selectedDay}
             onSelectDay={setSelectedDay}
             onCreate={createItinerary}

@@ -16,7 +16,7 @@ export const MOCK_BOOTSTRAP_DATA: TravelBootstrapData = {
       note: '先到 L7 飯店寄放行李再來吃！必點豬肉湯飯＋加蝦醬與辣韭菜',
       lat: 35.1615,
       lng: 129.1602,
-      maps_url: 'https://www.google.com/maps/search/?api=1&query=35.1615,129.1602',
+      maps_url: 'https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E5%AF%86%E9%99%BD%E8%A1%80%E8%85%B8%E8%B1%AC%E8%82%89%E6%B9%AF%E9%A3%AF%20%E6%B5%B7%E9%9B%B2%E5%8F%B0%E5%BA%97',
       status: 'done',
     },
     {
@@ -31,7 +31,7 @@ export const MOCK_BOOTSTRAP_DATA: TravelBootstrapData = {
       note: '使用 Visit Busan Pass 換票上 100 樓看夕陽，順逛 99 樓全球最高星巴克',
       lat: 35.1601,
       lng: 129.1695,
-      maps_url: 'https://www.google.com/maps/search/?api=1&query=35.1601,129.1695',
+      maps_url: 'https://www.google.com/maps/search/?api=1&query=BUSAN%20X%20the%20SKY%20%E6%B5%B7%E9%9B%B2%E5%8F%B0',
       status: 'planned',
     },
     {
@@ -46,7 +46,7 @@ export const MOCK_BOOTSTRAP_DATA: TravelBootstrapData = {
       note: '拍摩天樓倒影夜景，順路在海雲台傳統市場吃盲鰻、糖餅與古來思魚糕',
       lat: 35.1567,
       lng: 129.152,
-      maps_url: 'https://www.google.com/maps/search/?api=1&query=35.1567,129.1520',
+      maps_url: 'https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20The%20Bay%20101',
       status: 'planned',
     },
 
@@ -63,7 +63,7 @@ export const MOCK_BOOTSTRAP_DATA: TravelBootstrapData = {
       note: '⚠️ 膠囊列車需提前官網預訂（不包含在釜山 Pass 內）；回程可改搭海岸列車免費搭乘',
       lat: 35.1597,
       lng: 129.1726,
-      maps_url: 'https://www.google.com/maps/search/?api=1&query=35.1597,129.1726',
+      maps_url: 'https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E6%B5%B7%E9%9B%B2%E5%8F%B0%E8%97%8D%E7%B7%9A%E5%85%AC%E5%9C%92%20%E5%B0%BE%E6%B5%A6%E7%AB%99',
       status: 'planned',
     },
     {
@@ -78,7 +78,7 @@ export const MOCK_BOOTSTRAP_DATA: TravelBootstrapData = {
       note: '午餐吃秀敏家或道熙家烤貝殼，再找一間海景咖啡廳放空看海',
       lat: 35.1613,
       lng: 129.1916,
-      maps_url: 'https://www.google.com/maps/search/?api=1&query=35.1613,129.1916',
+      maps_url: 'https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E9%9D%92%E6%B2%99%E6%B5%A6%E7%B4%85%E7%99%BD%E7%87%88%E5%A1%94',
       status: 'planned',
     },
     {
@@ -93,7 +93,7 @@ export const MOCK_BOOTSTRAP_DATA: TravelBootstrapData = {
       note: '出示 Visit Busan Pass 免費入場 4 小時，必喝甜米露配烤蛋！',
       lat: 35.1689,
       lng: 129.1296,
-      maps_url: 'https://www.google.com/maps/search/?api=1&query=35.1689,129.1296',
+      maps_url: 'https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20SPA%20LAND%20Centum%20City',
       status: 'planned',
     },
     {
@@ -108,7 +108,7 @@ export const MOCK_BOOTSTRAP_DATA: TravelBootstrapData = {
       note: '週六晚間有免費無人機燈光秀，沙灘旁有多家海景烤肉與啤酒吧',
       lat: 35.1532,
       lng: 129.1189,
-      maps_url: 'https://www.google.com/maps/search/?api=1&query=35.1532,129.1189',
+      maps_url: 'https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E5%BB%A3%E5%AE%89%E9%87%8C%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4',
       status: 'planned',
     },
 
@@ -125,7 +125,7 @@ export const MOCK_BOOTSTRAP_DATA: TravelBootstrapData = {
       note: '建議早點抵達避開小王子排隊人潮，可順遊手翻書體驗',
       lat: 35.0975,
       lng: 129.0106,
-      maps_url: 'https://www.google.com/maps/search/?api=1&query=35.0975,129.0106',
+      maps_url: 'https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E7%94%98%E5%B7%9D%E6%B4%9E%E6%96%87%E5%8C%96%E6%9D%91',
       status: 'planned',
     },
     {
@@ -140,7 +140,7 @@ export const MOCK_BOOTSTRAP_DATA: TravelBootstrapData = {
       note: 'Visit Busan Pass 可換水晶透明車廂來回票，對岸必走松島龍宮雲橋',
       lat: 35.0762,
       lng: 129.0235,
-      maps_url: 'https://www.google.com/maps/search/?api=1&query=35.0762,129.0235',
+      maps_url: 'https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E6%9D%BE%E5%B3%B6%E6%B5%B7%E4%B8%8A%E7%BA%9C%E8%BB%8A',
       status: 'planned',
     },
     {
@@ -155,7 +155,7 @@ export const MOCK_BOOTSTRAP_DATA: TravelBootstrapData = {
       note: '必拍海岸隧道、彩色階梯，找間海崖咖啡廳喝拿鐵看夕陽',
       lat: 35.0789,
       lng: 129.0452,
-      maps_url: 'https://www.google.com/maps/search/?api=1&query=35.0789,129.0452',
+      maps_url: 'https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E5%BD%B1%E5%B3%B6%20%E7%99%BD%E6%B7%BA%E7%81%98%E6%96%87%E5%8C%96%E6%9D%91',
       status: 'planned',
     },
     {
@@ -170,7 +170,7 @@ export const MOCK_BOOTSTRAP_DATA: TravelBootstrapData = {
       note: '必吃 BIFF 元祖堅果黑糖餅、札嘎其生魚片、富平罐頭市場夜市魚板與辣炒年糕',
       lat: 35.0987,
       lng: 129.0289,
-      maps_url: 'https://www.google.com/maps/search/?api=1&query=35.0987,129.0289',
+      maps_url: 'https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E5%8D%97%E6%B5%A6%E6%B4%9E%20BIFF%E5%BB%A3%E5%A0%B4',
       status: 'planned',
     },
 
@@ -187,7 +187,7 @@ export const MOCK_BOOTSTRAP_DATA: TravelBootstrapData = {
       note: '韓國少見蓋在海岸礁岩上的寺廟，清晨海景最美、人潮較少',
       lat: 35.1884,
       lng: 129.2233,
-      maps_url: 'https://www.google.com/maps/search/?api=1&query=35.1884,129.2233',
+      maps_url: 'https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E6%B5%B7%E6%9D%B1%E9%BE%8D%E5%AE%AE%E5%AF%BA',
       status: 'planned',
     },
     {
@@ -202,7 +202,7 @@ export const MOCK_BOOTSTRAP_DATA: TravelBootstrapData = {
       note: 'Visit Busan Pass 免費入園！玩完斜坡滑車 Skyline Luge 後逛旁邊 Outlet 血拼',
       lat: 35.1959,
       lng: 129.2137,
-      maps_url: 'https://www.google.com/maps/search/?api=1&query=35.1959,129.2137',
+      maps_url: 'https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%A8%82%E5%A4%A9%E4%B8%96%E7%95%8C%E5%86%92%E9%9A%AA%E6%A8%82%E5%9C%92',
       status: 'planned',
     },
     {
@@ -217,7 +217,7 @@ export const MOCK_BOOTSTRAP_DATA: TravelBootstrapData = {
       note: '必點熟成五花肉（專人代烤）、石鍋飯配大醬湯；飯後逛 Olive Young 與西面地下街',
       lat: 35.1578,
       lng: 129.0595,
-      maps_url: 'https://www.google.com/maps/search/?api=1&query=35.1578,129.0595',
+      maps_url: 'https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E5%91%B3%E8%B4%8A%E7%8E%8B%E9%B9%BD%E7%83%A4%E8%82%89%20%E8%A5%BF%E9%9D%A2',
       status: 'planned',
     },
 
@@ -234,7 +234,7 @@ export const MOCK_BOOTSTRAP_DATA: TravelBootstrapData = {
       note: '現場挑活蟹秤重議價，推薦加點蟹膏海苔炒飯與大醬湯；最後補買海苔與蜂蜜奶油杏仁果',
       lat: 35.2446,
       lng: 129.2179,
-      maps_url: 'https://www.google.com/maps/search/?api=1&query=35.2446,129.2179',
+      maps_url: 'https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E6%A9%9F%E5%BC%B5%E5%B8%82%E5%A0%B4',
       status: 'planned',
     },
     {
@@ -249,7 +249,7 @@ export const MOCK_BOOTSTRAP_DATA: TravelBootstrapData = {
       note: '預留至少 2.5 小時抵達機場辦理退稅與逛免稅店',
       lat: 35.1795,
       lng: 128.9382,
-      maps_url: 'https://www.google.com/maps/search/?api=1&query=35.1795,128.9382',
+      maps_url: 'https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E9%87%91%E6%B5%B7%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4',
       status: 'planned',
     },
   ],

@@ -14,6 +14,7 @@ import {
   buildGoogleMapsDirectionsUrl,
   calculateDistanceKm,
   formatDistance,
+  resolveFriendlyPlaceUrl,
 } from '../utils/geo';
 
 interface MapPoiPageProps {
@@ -353,7 +354,15 @@ export function MapPoiPage({
                     一鍵加入 Day {selectedDay}
                   </button>
                   <a
-                    href={buildGoogleMapsDirectionsUrl(poi.name, poi.lat, poi.lng)}
+                    href={buildGoogleMapsDirectionsUrl({
+                      originName: dayItinerary[dayItinerary.length - 1]?.title,
+                      destinationName: poi.name,
+                      destinationLat: poi.lat,
+                      destinationLng: poi.lng,
+                      regionHint: poi.city_or_area,
+                      travelMode: 'transit',
+                      launchNavigation: dayItinerary.length === 0,
+                    })}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
@@ -362,7 +371,13 @@ export function MapPoiPage({
                     導航
                   </a>
                   <a
-                    href={poi.google_maps_url}
+                    href={resolveFriendlyPlaceUrl(
+                      poi.google_maps_url,
+                      poi.name,
+                      poi.lat,
+                      poi.lng,
+                      poi.city_or_area
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="rounded-xl border border-slate-200 p-2 text-slate-500 hover:bg-slate-50"

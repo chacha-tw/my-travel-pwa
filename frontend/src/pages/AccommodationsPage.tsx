@@ -173,12 +173,13 @@ export function AccommodationsPage({
       ) : (
         <div className="space-y-3.5">
           {accommodations.map((acc) => {
-            const navUrl = buildGoogleMapsDirectionsUrl(
-              acc.local_address || acc.hotel_name,
-              acc.lat,
-              acc.lng,
-              'transit'
-            );
+            const navUrl = buildGoogleMapsDirectionsUrl({
+              destinationName: acc.local_address || acc.hotel_name,
+              destinationLat: acc.lat,
+              destinationLng: acc.lng,
+              travelMode: 'transit',
+              launchNavigation: true,
+            });
             return (
               <article
                 key={acc.id}

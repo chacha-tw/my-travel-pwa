@@ -3,25 +3,34 @@ import {
   CheckCircle2,
   Circle,
   Clock,
+  Compass,
   Edit3,
   ExternalLink,
   Navigation,
   Plus,
+  Route,
   SkipForward,
   TrainFront,
   Trash2,
 } from 'lucide-react';
 import { ItineraryModal } from '../components/ItineraryModal';
-import type { ItineraryItem, ItineraryStatus } from '../types/travel';
+import type {
+  AccommodationItem,
+  ItineraryItem,
+  ItineraryStatus,
+} from '../types/travel';
 import {
   buildGoogleMapsDirectionsUrl,
   calculateDistanceKm,
   formatDistance,
   formatTravelEstimate,
+  resolveFriendlyPlaceUrl,
+  resolveReadablePlaceName,
 } from '../utils/geo';
 
 interface ItineraryPageProps {
   items: ItineraryItem[];
+  accommodations: AccommodationItem[];
   selectedDay: number;
   onSelectDay: (day: number) => void;
   onCreate: (item: Omit<ItineraryItem, 'id'>) => Promise<void>;
@@ -46,6 +55,7 @@ const NEXT_STATUS: Record<ItineraryStatus, ItineraryStatus> = {
 
 export function ItineraryPage({
   items,
+  accommodations,
   selectedDay,
   onSelectDay,
   onCreate,
@@ -82,6 +92,20 @@ export function ItineraryPage({
   }, [items, selectedDay]);
 
   const completedCount = dayItems.filter((it) => it.status === 'done').length;
+
+  const selectedDayDate = dateByDay.get(selectedDay) ?? '';
+  const dayHotel = useMemo(() => {
+    if (!selectedDayDate) return accommodations[0] ?? null;
+    return (
+      accommodations.find(
+        (acc) =>
+          selectedDayDate >= acc.check_in_date &&
+          selectedDayDate <= acc.check_out_date
+      ) ??
+      accommodations[0] ??
+      null
+    );
+  }, [accommodations, selectedDayDate]);
 
   const handleSave = async (payload: Omit<ItineraryItem, 'id'> | ItineraryItem) => {
     if ('id' in payload) {
@@ -290,11 +314,43 @@ export function ItineraryPage({
 
                 const catClass =
                   CATEGORY_COLORS[item.category] ?? CATEGORY_COLORS['其他'];
-                const navUrl = buildGoogleMapsDirectionsUrl(
+
+                const currentPlaceName = resolveReadablePlaceName(
+                  item.title,
+                  item.maps_url
+                );
+
+                // 若有上一站（或當日飯店），自動帶入起點讓 Google Maps 直接畫出完整路線
+                const autoOriginName = prev
+                  ? resolveReadablePlaceName(prev.title, prev.maps_url)
+                  : dayHotel
+                    ? dayHotel.local_address || dayHotel.hotel_name
+                    : undefined;
+                const autoOriginLabel = prev ? '從上一站導航' : '從飯店出發';
+
+                const routeFromPrevUrl = autoOriginName
+                  ? buildGoogleMapsDirectionsUrl({
+                      originName: autoOriginName,
+                      destinationName: currentPlaceName,
+                      destinationLat: item.lat,
+                      destinationLng: item.lng,
+                      travelMode: 'transit',
+                    })
+                  : null;
+
+                const currentLocationNavUrl = buildGoogleMapsDirectionsUrl({
+                  destinationName: currentPlaceName,
+                  destinationLat: item.lat,
+                  destinationLng: item.lng,
+                  travelMode: 'transit',
+                  launchNavigation: true,
+                });
+
+                const placeInfoUrl = resolveFriendlyPlaceUrl(
+                  item.maps_url,
                   item.title,
                   item.lat,
-                  item.lng,
-                  'transit'
+                  item.lng
                 );
 
                 return (
@@ -375,27 +431,38 @@ export function ItineraryPage({
                             </p>
                           )}
 
-                          <div className="flex flex-wrap items-center gap-2 pt-1">
-                            <a
-                              href={navUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 rounded-xl bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-800 hover:bg-teal-100"
-                            >
-                              <Navigation className="h-3.5 w-3.5" />
-                              一鍵導航
-                            </a>
-                            {item.maps_url && (
+                          <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                            {routeFromPrevUrl && (
                               <a
-                                href={item.maps_url}
+                                href={routeFromPrevUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                                className="inline-flex items-center gap-1 rounded-xl bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800"
                               >
-                                <ExternalLink className="h-3.5 w-3.5" />
-                                地標資訊
+                                <Route className="h-3.5 w-3.5" />
+                                {autoOriginLabel}
                               </a>
                             )}
+                            <a
+                              href={currentLocationNavUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title="使用手機目前 GPS 位置直接開始導航"
+                              className="inline-flex items-center gap-1 rounded-xl bg-teal-50 px-2.5 py-1.5 text-xs font-semibold text-teal-800 hover:bg-teal-100"
+                            >
+                              <Navigation className="h-3.5 w-3.5" />
+                              目前位置導航
+                            </a>
+                            <a
+                              href={placeInfoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                            >
+                              <Compass className="h-3.5 w-3.5 text-slate-400" />
+                              地標資訊
+                              <ExternalLink className="h-3 w-3 text-slate-400" />
+                            </a>
                             <div className="ml-auto flex items-center gap-1">
                               <button
                                 type="button"

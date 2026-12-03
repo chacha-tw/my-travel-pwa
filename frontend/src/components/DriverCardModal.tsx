@@ -21,12 +21,13 @@ export function DriverCardModal({ accommodation, onClose }: DriverCardModalProps
     }
   };
 
-  const navUrl = buildGoogleMapsDirectionsUrl(
-    accommodation.local_address || accommodation.hotel_name,
-    accommodation.lat,
-    accommodation.lng,
-    'driving'
-  );
+  const navUrl = buildGoogleMapsDirectionsUrl({
+    destinationName: accommodation.local_address || accommodation.hotel_name,
+    destinationLat: accommodation.lat,
+    destinationLng: accommodation.lng,
+    travelMode: 'driving',
+    launchNavigation: true,
+  });
 
   return (
     <div
