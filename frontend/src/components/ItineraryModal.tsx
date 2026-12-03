@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { X } from 'lucide-react';
 import type { ItineraryItem, ItineraryStatus } from '../types/travel';
 import { buildGoogleMapsSearchUrl } from '../utils/geo';
+import { convertLocalSlotToTaiwan, getTimeZoneOption } from '../utils/timezone';
 
 interface ItineraryModalProps {
   initialItem?: ItineraryItem | null;
   defaultDay: number;
   defaultDate: string;
+  destTimeZone: string;
   onClose: () => void;
   onSave: (item: Omit<ItineraryItem, 'id'> | ItineraryItem) => Promise<void>;
 }
@@ -17,6 +19,7 @@ export function ItineraryModal({
   initialItem,
   defaultDay,
   defaultDate,
+  destTimeZone,
   onClose,
   onSave,
 }: ItineraryModalProps) {
@@ -135,13 +138,23 @@ export function ItineraryModal({
               />
             </div>
             <div>
-              <label className="mb-1 block font-medium text-slate-700">時間</label>
+              <label className="mb-1 block font-medium text-slate-700">
+                當地時間（{getTimeZoneOption(destTimeZone).shortName}）
+              </label>
               <input
                 type="time"
                 value={timeSlot}
                 onChange={(e) => setTimeSlot(e.target.value)}
                 className="w-full rounded-xl border border-slate-200 px-2.5 py-2 focus:border-teal-600 focus:outline-none"
               />
+              {(() => {
+                const preview = convertLocalSlotToTaiwan(date, timeSlot, destTimeZone);
+                return preview ? (
+                  <p className="mt-1 font-mono text-[11px] font-semibold text-sky-700">
+                    台灣 {preview.taiwanDisplay}
+                  </p>
+                ) : null;
+              })()}
             </div>
           </div>
 

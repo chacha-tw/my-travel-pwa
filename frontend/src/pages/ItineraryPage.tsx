@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle2,
   Circle,
@@ -6,6 +6,7 @@ import {
   Compass,
   Edit3,
   ExternalLink,
+  Globe2,
   Navigation,
   Plus,
   Route,
@@ -27,6 +28,15 @@ import {
   resolveFriendlyPlaceUrl,
   resolveReadablePlaceName,
 } from '../utils/geo';
+import {
+  convertLocalSlotToTaiwan,
+  DESTINATION_TIMEZONES,
+  formatLiveDualClock,
+  getOffsetSummary,
+  getTimeZoneOption,
+  loadDestinationTimeZone,
+  saveDestinationTimeZone,
+} from '../utils/timezone';
 
 interface ItineraryPageProps {
   items: ItineraryItem[];
@@ -65,6 +75,30 @@ export function ItineraryPage({
   const [modalOpen, setModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<ItineraryItem | null>(null);
   const [viewMode, setViewMode] = useState<'day' | 'week'>('day');
+  const [destTimeZone, setDestTimeZone] = useState<string>(() =>
+    loadDestinationTimeZone()
+  );
+  const [nowTick, setNowTick] = useState<Date>(() => new Date());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNowTick(new Date()), 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const destTzOption = getTimeZoneOption(destTimeZone);
+  const offsetSummary = useMemo(
+    () => getOffsetSummary(destTimeZone, nowTick),
+    [destTimeZone, nowTick]
+  );
+  const liveClock = useMemo(
+    () => formatLiveDualClock(destTimeZone, nowTick),
+    [destTimeZone, nowTick]
+  );
+
+  const handleTimeZoneChange = (tzId: string) => {
+    setDestTimeZone(tzId);
+    saveDestinationTimeZone(tzId);
+  };
 
   const dayList = useMemo(() => {
     const maxDay = Math.max(
@@ -161,6 +195,37 @@ export function ItineraryPage({
         </button>
       </div>
 
+      {/* Dual Timezone Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs shadow-xs">
+        <div className="flex items-center gap-1.5">
+          <Globe2 className="h-4 w-4 shrink-0 text-teal-700" />
+          <select
+            aria-label="選擇目的地時區"
+            value={destTimeZone}
+            onChange={(e) => handleTimeZoneChange(e.target.value)}
+            className="rounded-lg bg-slate-100 px-2 py-1 text-xs font-bold text-slate-800 focus:outline-none"
+          >
+            {DESTINATION_TIMEZONES.map((tz) => (
+              <option key={tz.id} value={tz.id}>
+                {tz.label}
+              </option>
+            ))}
+          </select>
+          <span className="hidden text-[11px] text-slate-500 sm:inline">
+            （{offsetSummary}）
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2 font-mono text-[11px]">
+          <span className="rounded-md bg-teal-50 px-2 py-0.5 font-bold text-teal-800">
+            {destTzOption.shortName} {liveClock.localNow}
+          </span>
+          <span className="rounded-md bg-sky-50 px-2 py-0.5 font-bold text-sky-800">
+            台灣 {liveClock.taiwanNow}
+          </span>
+        </div>
+      </div>
+
       {/* Week overview mode */}
       {viewMode === 'week' ? (
         <div className="space-y-3">
@@ -198,27 +263,39 @@ export function ItineraryPage({
                   <p className="text-xs text-slate-400">尚未安排行程，點擊進入規劃</p>
                 ) : (
                   <ul className="space-y-1.5">
-                    {list.map((it) => (
-                      <li
-                        key={it.id}
-                        className="flex items-center gap-2 text-xs text-slate-700"
-                      >
-                        <span className="w-11 font-mono font-semibold text-teal-700">
-                          {it.time_slot}
-                        </span>
-                        <span
-                          className={`truncate ${
-                            it.status === 'done'
-                              ? 'text-slate-400 line-through'
-                              : it.status === 'skipped'
-                                ? 'text-slate-400 italic'
-                                : 'font-medium'
-                          }`}
+                    {list.map((it) => {
+                      const dual = convertLocalSlotToTaiwan(
+                        it.date || dateStr || '',
+                        it.time_slot,
+                        destTimeZone
+                      );
+                      return (
+                        <li
+                          key={it.id}
+                          className="flex items-center gap-2 text-xs text-slate-700"
                         >
-                          {it.title}
-                        </span>
-                      </li>
-                    ))}
+                          <span className="shrink-0 font-mono font-bold text-teal-700">
+                            {it.time_slot}
+                          </span>
+                          {dual && (
+                            <span className="shrink-0 rounded bg-sky-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-sky-700">
+                              台 {dual.taiwanDisplay}
+                            </span>
+                          )}
+                          <span
+                            className={`truncate ${
+                              it.status === 'done'
+                                ? 'text-slate-400 line-through'
+                                : it.status === 'skipped'
+                                  ? 'text-slate-400 italic'
+                                  : 'font-medium'
+                            }`}
+                          >
+                            {it.title}
+                          </span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 )}
               </div>
@@ -353,6 +430,12 @@ export function ItineraryPage({
                   item.lng
                 );
 
+                const dualTime = convertLocalSlotToTaiwan(
+                  item.date || selectedDayDate,
+                  item.time_slot,
+                  destTimeZone
+                );
+
                 return (
                   <div key={item.id} className="space-y-2">
                     {legKm !== null && (
@@ -390,11 +473,16 @@ export function ItineraryPage({
                         </button>
 
                         <div className="min-w-0 flex-1 space-y-2">
-                          <div className="flex flex-wrap items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
                             <span className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2 py-0.5 font-mono text-xs font-bold text-white">
                               <Clock className="h-3 w-3" />
-                              {item.time_slot}
+                              {destTzOption.shortName} {item.time_slot}
                             </span>
+                            {dualTime && (
+                              <span className="inline-flex items-center rounded-lg border border-sky-200 bg-sky-50 px-2 py-0.5 font-mono text-[11px] font-bold text-sky-800">
+                                台灣 {dualTime.taiwanDisplay}
+                              </span>
+                            )}
                             <span
                               className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${catClass}`}
                             >
@@ -505,6 +593,7 @@ export function ItineraryPage({
           initialItem={editingItem}
           defaultDay={selectedDay}
           defaultDate={dateByDay.get(selectedDay) ?? ''}
+          destTimeZone={destTimeZone}
           onClose={() => setModalOpen(false)}
           onSave={handleSave}
         />
