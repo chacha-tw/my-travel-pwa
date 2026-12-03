@@ -3,12 +3,18 @@ import time
 import json
 import urllib.parse
 import urllib.request
-from typing import List, Literal, Optional, Tuple
+from typing import Any, List, Literal, Optional, Tuple
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
-from firecrawl import FirecrawlApp
 from google import genai
 from google.genai import types
+
+try:
+    from firecrawl import Firecrawl as FirecrawlClient
+    FIRECRAWL_IS_V2 = True
+except ImportError:
+    from firecrawl import FirecrawlApp as FirecrawlClient  # type: ignore[no-redef]
+    FIRECRAWL_IS_V2 = False
 
 # 載入環境變數 (.env)
 load_dotenv()
@@ -43,10 +49,10 @@ class ArticleExtractionResult(BaseModel):
 # ==========================================
 # 2. 初始化客戶端 (Firecrawl & Gemini)
 # ==========================================
-def init_clients():
+def init_clients() -> Tuple[Any, genai.Client]:
     firecrawl_url = os.getenv("FIRECRAWL_API_URL", "http://localhost:3002")
     firecrawl_key = os.getenv("FIRECRAWL_API_KEY", "fc-local-dev")
-    fc_app = FirecrawlApp(api_key=firecrawl_key, api_url=firecrawl_url)
+    fc_app = FirecrawlClient(api_key=firecrawl_key, api_url=firecrawl_url)
 
     gemini_api_key = os.getenv("GEMINI_API_KEY")
     if not gemini_api_key:
@@ -57,19 +63,31 @@ def init_clients():
 
 
 # ==========================================
-# 3. 爬取單一網頁並轉為 Markdown
+# 3. 爬取單一網頁並轉為 Markdown (相容 Firecrawl Local v2 與舊版 v1)
 # ==========================================
-def scrape_blog_to_markdown(fc_app: FirecrawlApp, url: str) -> Optional[str]:
+def scrape_blog_to_markdown(fc_app: Any, url: str) -> Optional[str]:
     print(f"🕷️ 正在爬取: {url}")
     try:
-        scrape_result = fc_app.scrape_url(
-            url,
-            params={
-                "formats": ["markdown"],
-                "onlyMainContent": True,
-            },
-        )
-        markdown_text = scrape_result.get("markdown", "")
+        if FIRECRAWL_IS_V2 and hasattr(fc_app, "scrape"):
+            scrape_result = fc_app.scrape(
+                url,
+                formats=["markdown"],
+                only_main_content=True,
+            )
+        else:
+            scrape_result = fc_app.scrape_url(
+                url,
+                params={
+                    "formats": ["markdown"],
+                    "onlyMainContent": True,
+                },
+            )
+
+        if isinstance(scrape_result, dict):
+            markdown_text = scrape_result.get("markdown", "")
+        else:
+            markdown_text = getattr(scrape_result, "markdown", "") or ""
+
         if not markdown_text:
             print(f"⚠️ 警告: {url} 抓不到有效內容")
             return None
