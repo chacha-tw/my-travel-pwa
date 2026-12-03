@@ -46,6 +46,7 @@ my-travel-pwa/
 │   └── Code.gs                 # APP_PASSCODE 驗證、5 張 Sheets CRUD、Drive 相簿讀寫刪、LINE 推播與資料種子
 ├── ENV_GUIDE.md                # 環境、帳號與安全設定指南
 ├── README.md                   # 專案快速啟動手冊
+├── WORKFLOW.md                 # 全旅程玩法與系統資料流程圖
 └── SPEC.md                     # 本專案技術規格書
 ```
 

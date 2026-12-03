@@ -2,7 +2,7 @@
 
 零伺服器成本、離線優先（Offline-First）的個人自助旅行 PWA 網頁應用程式。
 
-完整系統規格請參閱 [SPEC.md](./SPEC.md)，帳號與環境變數說明請參閱 [ENV_GUIDE.md](./ENV_GUIDE.md)。
+完整系統規格請參閱 [SPEC.md](./SPEC.md)，全旅程玩法流程圖請參閱 [WORKFLOW.md](./WORKFLOW.md)，帳號與環境變數說明請參閱 [ENV_GUIDE.md](./ENV_GUIDE.md)。
 
 ## 核心功能
 - **行程時間軸（每週總覽 / 單日時間軸）**：支援當地與台灣**雙時區同步顯示**（含即時雙時區小鐘與跨日標記）、交通接駁提醒、站點距離估算、**自動帶入起點的 Google Maps 導航**（從飯店出發／從上一站導航／目前位置導航）、可讀地標資訊卡片與完整 CRUD。
@@ -21,6 +21,7 @@ my-travel-pwa/
 ├── scraper/                       # Firecrawl Local (v2) + Gemini + Nominatim 景點萃取管線
 ├── gas/Code.gs                    # Google Apps Script 後端 (Sheets CRUD + Drive 相簿上傳 + LINE 推播)
 ├── SPEC.md                        # 技術規格書
+├── WORKFLOW.md                    # 全旅程玩法與系統資料流程圖
 └── ENV_GUIDE.md                   # 環境與帳號設定指引
 ```
 
