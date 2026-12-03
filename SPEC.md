@@ -33,7 +33,7 @@ my-travel-pwa/
 │   │   ├── hooks/              # useTravelData (含離線待同步佇列)、useDayPhotos
 │   │   ├── pages/              # 五大分頁 (行程、地圖與景點池、住宿大字卡、預算記帳、打包與相簿)
 │   │   ├── types/              # TypeScript 核心型別定義
-│   │   └── utils/              # geo.ts、timezone.ts、storage.ts、imageCompress.ts、markdownExport.ts
+│   │   └── utils/              # geo.ts、timezone.ts、storage.ts、imageCompress.ts、markdownExport.ts、pwaUpdate.ts
 │   ├── .env.example            # VITE_GAS_API_URL, VITE_GOOGLE_MAPS_API_KEY
 │   ├── package.json
 │   └── vite.config.ts          # 設定 base 路徑與 VitePWA manifest
@@ -155,7 +155,7 @@ my-travel-pwa/
 ## 5. 四階段開發任務清單 (Milestone Backlog)
 
 ### Phase 1：React PWA 基礎與背包客核心介面（靜態 MVP）
-* [x] 使用 Vite 建立 React (TypeScript) + Tailwind CSS 專案，設定 `vite-plugin-pwa`（離線快取與加入主畫面圖示）。
+* [x] 使用 Vite 建立 React (TypeScript) + Tailwind CSS 專案，設定 `vite-plugin-pwa`（離線快取、加入主畫面圖示，以及 `pwaUpdate.ts` 切回前台自動檢查新版與 Service Worker 無縫自動重載）。
 * [x] 實作底部導覽列（Bottom Navigation）與 5 大核心分頁：
   1. **行程（每週總覽＋單日時間軸）**：支援切換 Day 1~N、當地與台灣雙時區同步顯示、**交通接駁提示（`transit_note`）**、自動起點導航、內嵌當日精選照片列、狀態切換與完整 CRUD。
   2. **地圖與景點池**：整合 `@vis.gl/react-google-maps`（`AdvancedMarker` + `Pin`），顯示當日行程（藍色編號圖釘）與爬蟲推薦景點（橘色圖釘），支援一鍵加入單日行程。
