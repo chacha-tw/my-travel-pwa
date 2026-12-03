@@ -53,8 +53,8 @@ export function BudgetPage({
   const [itemName, setItemName] = useState('');
   const [category, setCategory] = useState<ExpenseCategory>('食');
   const [amountLocal, setAmountLocal] = useState('');
-  const [currency, setCurrency] = useState('JPY');
-  const [exchangeRate, setExchangeRate] = useState('0.215');
+  const [currency, setCurrency] = useState('KRW');
+  const [exchangeRate, setExchangeRate] = useState('0.024');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('現金');
   const [dayNum, setDayNum] = useState(selectedDay);
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));

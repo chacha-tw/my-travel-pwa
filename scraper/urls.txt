@@ -1,3 +1,3 @@
-# 在此填入待爬取的旅遊部落格文章網址（一行一個，# 開頭為註解）
-# https://example-travel-blog.com/kyoto-food-guide
-# https://example-travel-blog.com/kyoto-5-days-itinerary
+# 韓國釜山自由行參考文章清單（每行一個網址，# 開頭為註解）
+https://alinalife.tw/busan5days/
+https://bobbytravel.tw/busan-travel/

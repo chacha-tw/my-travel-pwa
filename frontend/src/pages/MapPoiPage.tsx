@@ -29,7 +29,7 @@ const HAS_MAPS_KEY = Boolean(
   GOOGLE_MAPS_API_KEY && !GOOGLE_MAPS_API_KEY.includes('YOUR_GOOGLE_MAPS_API_KEY')
 );
 
-const DEFAULT_CENTER = { lat: 35.00366, lng: 135.7705 };
+const DEFAULT_CENTER = { lat: 35.1587, lng: 129.1604 };
 
 type SelectedPin =
   | { type: 'itinerary'; item: ItineraryItem }

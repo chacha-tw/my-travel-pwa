@@ -408,6 +408,173 @@ function pushLineMessage_(channelAccessToken, toUserId, text) {
 }
 
 // ==========================================
+// 6. 一鍵寫入韓國釜山 5 天 4 夜範例資料（於 Apps Script 編輯器手動執行）
+//    參考來源：
+//    - https://alinalife.tw/busan5days/
+//    - https://bobbytravel.tw/busan-travel/
+// ==========================================
+function seedBusanSampleData() {
+  seedBusanSheets_(false);
+}
+
+function resetAndSeedBusanSampleData() {
+  seedBusanSheets_(true);
+}
+
+function seedBusanSheets_(overwriteExisting) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  const definitions = [
+    {
+      name: SHEET_NAMES.ITINERARY,
+      headers: [
+        'id',
+        'day_num',
+        'date',
+        'time_slot',
+        'duration_min',
+        'title',
+        'category',
+        'transit_note',
+        'note',
+        'lat',
+        'lng',
+        'maps_url',
+        'status',
+      ],
+      rows: [
+        ['it-bs-101', 1, '2026-05-15', '14:00', 60, '密陽血腸豬肉湯飯（海雲台店）', '餐廳', '金海機場搭輕軌至沙上站轉地鐵 2 號線至「海雲台站」5 號出口步行 6 分', '先到飯店寄放行李再來吃！必點豬肉湯飯＋蝦醬與辣韭菜', 35.1615, 129.1602, 'https://www.google.com/maps/search/?api=1&query=35.1615,129.1602', 'planned'],
+        ['it-bs-102', 1, '2026-05-15', '16:00', 90, '海雲台海水浴場＆BUSAN X the SKY 觀景台', '景點', '沿海雲台沙灘步行 12 分至 LCT 大樓入口', 'Visit Busan Pass 換票上 100 樓看夕陽，順逛 99 樓全球最高星巴克', 35.1601, 129.1695, 'https://www.google.com/maps/search/?api=1&query=35.1601,129.1695', 'planned'],
+        ['it-bs-103', 1, '2026-05-15', '19:30', 90, 'The Bay 101 夜景散策＆海雲台傳統市場小吃', '景點', '從 LCT 搭計程車約 6 分或沿沙灘漫步 20 分至冬柏島入口', '拍摩天樓倒影夜景，順路吃盲鰻、糖餅與古來思魚糕', 35.1567, 129.1520, 'https://www.google.com/maps/search/?api=1&query=35.1567,129.1520', 'planned'],
+        ['it-bs-201', 2, '2026-05-16', '09:30', 90, '海雲台天空膠囊列車（尾浦 → 青沙浦）', '景點', '海雲台飯店步行 15 分或搭計程車 5 分至藍線公園尾浦站', '膠囊列車需提前官網預訂（不包含在釜山 Pass 內）；回程可搭海岸列車', 35.1597, 129.1726, 'https://www.google.com/maps/search/?api=1&query=35.1597,129.1726', 'planned'],
+        ['it-bs-202', 2, '2026-05-16', '11:30', 90, '青沙浦紅白燈塔＆海景烤貝殼＋咖啡廳', '飲料/甜點', '膠囊列車青沙浦站下車步行 5 分即達韓版灌籃高手平交道與燈塔', '午餐吃烤貝殼，再找海景咖啡廳放空看海', 35.1613, 129.1916, 'https://www.google.com/maps/search/?api=1&query=35.1613,129.1916', 'planned'],
+        ['it-bs-203', 2, '2026-05-16', '15:00', 180, 'SPA LAND Centum City 五星汗蒸幕', '景點', '地鐵 2 號線至「Centum City 站」12 號出口直通新世界百貨 1 樓', '出示 Visit Busan Pass 免費入場 4 小時，必喝甜米露配烤蛋', 35.1689, 129.1296, 'https://www.google.com/maps/search/?api=1&query=35.1689,129.1296', 'planned'],
+        ['it-bs-204', 2, '2026-05-16', '19:30', 90, '廣安里海水浴場＆廣安大橋無人機夜景', '景點', '地鐵 2 號線至「廣安站」3 或 5 號出口步行 10 分', '週六晚間有免費無人機燈光秀，沙灘旁有海景烤肉與酒吧', 35.1532, 129.1189, 'https://www.google.com/maps/search/?api=1&query=35.1532,129.1189', 'planned'],
+        ['it-bs-301', 3, '2026-05-17', '09:30', 120, '甘川洞文化村（小王子與彩色山城）', '景點', '先換宿西面寄放行李，地鐵 1 號線「土城站」6 號出口轉沙下 1-1 公車上山', '建議早點抵達避開小王子排隊人潮，可體驗手翻書', 35.0975, 129.0106, 'https://www.google.com/maps/search/?api=1&query=35.0975,129.0106', 'planned'],
+        ['it-bs-302', 3, '2026-05-17', '12:30', 90, '松島海上纜車（水晶透明車廂）', '景點', '甘川洞文化村搭計程車約 12 分直達松島灣纜車站', 'Visit Busan Pass 可換水晶透明車廂來回票，對岸走松島龍宮雲橋', 35.0762, 129.0235, 'https://www.google.com/maps/search/?api=1&query=35.0762,129.0235', 'planned'],
+        ['it-bs-303', 3, '2026-05-17', '15:00', 120, '影島 白淺灘文化村海崖散策', '景點', '松島搭計程車過影島大橋約 15 分抵達白淺灘文化村入口', '必拍海岸隧道、彩虹階梯與海崖咖啡廳夕陽', 35.0789, 129.0452, 'https://www.google.com/maps/search/?api=1&query=35.0789,129.0452', 'planned'],
+        ['it-bs-304', 3, '2026-05-17', '18:00', 120, '南浦洞 BIFF廣場＆札嘎其市場＆富平罐頭夜市', '餐廳', '影島搭公車（7/71/508）至南浦洞／札嘎其站下車步行 5 分', '必吃元祖堅果黑糖餅、札嘎其生魚片、富平夜市魚板與年糕', 35.0987, 129.0289, 'https://www.google.com/maps/search/?api=1&query=35.0987,129.0289', 'planned'],
+        ['it-bs-401', 4, '2026-05-18', '09:00', 90, '海東龍宮寺', '景點', '搭東海線電鐵至「奧西利亞站（Osiria）」轉 139 公車或計程車 6 分', '依海岸礁岩而建的絕美寺廟，清晨海景最佳', 35.1884, 129.2233, 'https://www.google.com/maps/search/?api=1&query=35.1884,129.2233', 'planned'],
+        ['it-bs-402', 4, '2026-05-18', '11:30', 210, '釜山樂天世界冒險樂園＆樂天 Premium Outlet', '景點', '海東龍宮寺搭計程車約 5 分即達奧西利亞園區', 'Visit Busan Pass 免費入園，順玩斜坡滑車並逛 Outlet 血拼', 35.1959, 129.2137, 'https://www.google.com/maps/search/?api=1&query=35.1959,129.2137', 'planned'],
+        ['it-bs-403', 4, '2026-05-18', '18:30', 150, '西面商圈購物＆味贊王鹽烤肉晚餐', '餐廳', '東海線轉地鐵回「西面站」7 號出口步行 5 分', '必點熟成五花肉＋大醬湯石鍋飯，飯後逛 Olive Young 與地下街', 35.1578, 129.0595, 'https://www.google.com/maps/search/?api=1&query=35.1578,129.0595', 'planned'],
+        ['it-bs-501', 5, '2026-05-19', '10:30', 120, '機張市場 現撈松葉蟹／帝王蟹大餐', '餐廳', '搭東海線電鐵至「機張站」1 號出口步行 5 分', '現場挑活蟹秤重清蒸，必點蟹膏海苔炒飯，順買伴手禮海苔', 35.2446, 129.2179, 'https://www.google.com/maps/search/?api=1&query=35.2446,129.2179', 'planned'],
+        ['it-bs-502', 5, '2026-05-19', '14:30', 90, '返回西面取行李 → 金海國際機場辦理退稅搭機', '交通', '地鐵 2 號線「西面站」→「沙上站」轉釜山金海輕軌至「機場站」（約 35 分）', '預留至少 2.5 小時抵達機場辦理退稅與逛免稅店', 35.1795, 128.9382, 'https://www.google.com/maps/search/?api=1&query=35.1795,128.9382', 'planned'],
+      ],
+    },
+    {
+      name: SHEET_NAMES.ACCOMMODATIONS,
+      headers: [
+        'id',
+        'check_in_date',
+        'check_out_date',
+        'hotel_name',
+        'local_address',
+        'booking_ref',
+        'wifi_password',
+        'lat',
+        'lng',
+        'notes',
+      ],
+      rows: [
+        ['acc-bs-01', '2026-05-15', '2026-05-17', 'L7 海雲台飯店（L7 HAEUNDAE by LOTTE）', '부산광역시 해운대구 해운대로 570번길 55', 'Agoda #8821940', 'L7Haeundae / 房卡感應電梯', 35.1603, 129.1586, '海雲台站 5 號出口步行 5 分｜15:00 入住，可免費寄放行李'],
+        ['acc-bs-02', '2026-05-17', '2026-05-19', '西面索拉利亞西鐵飯店（Solaria Nishitetsu Hotel Busan）', '부산광역시 부산진구 서면로 20', 'Booking #6651029', 'SolariaBusan / 免門禁碼', 35.1558, 129.0579, '西面站 7 號出口步行 6 分｜鄰近樂天百貨與烤肉街，退房後可寄放行李'],
+      ],
+    },
+    {
+      name: SHEET_NAMES.EXPENSES,
+      headers: [
+        'id',
+        'date',
+        'day_num',
+        'item_name',
+        'category',
+        'amount_local',
+        'currency',
+        'exchange_rate',
+        'payment_method',
+      ],
+      rows: [
+        ['exp-bs-01', '2026-05-15', 1, 'Visit Busan Pass 釜山通行證 48H', '門票', 85000, 'KRW', 0.024, '信用卡'],
+        ['exp-bs-02', '2026-05-15', 1, 'WOWPASS 儲值（交通＋市區消費）', '行', 50000, 'KRW', 0.024, '現金'],
+        ['exp-bs-03', '2026-05-15', 1, '密陽血腸豬肉湯飯 兩人午餐', '食', 22000, 'KRW', 0.024, '信用卡'],
+        ['exp-bs-04', '2026-05-16', 2, '海雲台天空膠囊列車（雙人車廂）', '門票', 40000, 'KRW', 0.024, '信用卡'],
+        ['exp-bs-05', '2026-05-17', 3, 'BIFF 廣場堅果黑糖餅＋夜市小吃', '食', 14000, 'KRW', 0.024, '現金'],
+        ['exp-bs-06', '2026-05-19', 5, '機張市場 活體松葉蟹＋蟹膏炒飯', '食', 120000, 'KRW', 0.024, '信用卡'],
+      ],
+    },
+    {
+      name: SHEET_NAMES.CHECKLIST,
+      headers: ['id', 'category', 'item_name', 'is_packed', 'note'],
+      rows: [
+        ['chk-bs-01', '證件金錢', '護照（效期大於 6 個月）＋ 韓國電子入境申報（e-Arrival Card）', true, '起飛前 72 小時內線上填妥截圖'],
+        ['chk-bs-02', '證件金錢', 'WOWPASS / T-money 卡 ＋ 韓元現金 ＋ 海外回饋信用卡', true, '海雲台與西面地鐵站皆有 WOWPASS 機台'],
+        ['chk-bs-03', '證件金錢', 'Visit Busan Pass 憑證 ＋ 天空膠囊列車預訂 QR Code', false, '膠囊列車建議出發前 2–4 週上官網搶票'],
+        ['chk-bs-04', '電子3C', '韓國 eSIM ＋ 220V 雙圓孔轉接頭 ＋ 行動電源', false, '手機先裝好 Naver Map（或 KakaoMap）、Papago、Uber'],
+        ['chk-bs-05', '衣物日用', '防風薄外套（海邊風大）＋ 好走步鞋 ＋ 折疊購物袋', false, '甘川洞與白淺灘階梯多，務必穿好走運動鞋'],
+        ['chk-bs-06', '常備藥品', '腸胃藥、暈車藥、止痛藥、保濕護唇膏', false, '吃生魚片與烤肉備用'],
+      ],
+    },
+    {
+      name: SHEET_NAMES.POI_POOL,
+      headers: [
+        'id',
+        'name',
+        'category',
+        'city_or_area',
+        'summary',
+        'recommended_items',
+        'estimated_stay_minutes',
+        'lat',
+        'lng',
+        'mention_count',
+        'google_maps_url',
+      ],
+      rows: [
+        ['poi-busan-01', '海雲台藍線公園 天空膠囊列車（尾浦站）', '景點', '釜山海雲台', '超人氣彩色空中膠囊小火車，沿海高架飽覽海雲台至青沙浦無敵海景', '尾浦→青沙浦單程票、傍晚夕陽時段', 60, 35.1597, 129.1726, 2, 'https://www.google.com/maps/search/?api=1&query=35.1597,129.1726'],
+        ['poi-busan-02', 'BUSAN X the SKY 觀景台', '景點', '釜山海雲台', 'LCT 100 樓高空觀景台，360度俯瞰海雲台沙灘與廣安大橋', 'Visit Busan Pass 免費、99樓星巴克', 75, 35.1601, 129.1695, 2, 'https://www.google.com/maps/search/?api=1&query=35.1601,129.1695'],
+        ['poi-busan-03', '白淺灘文化村（影島）', '景點', '釜山影島', '依山崖而建的蔚藍海岸步道與純白老屋，被譽為韓國聖托里尼', '海崖彩虹階梯、海岸隧道、海景咖啡廳', 120, 35.0789, 129.0452, 2, 'https://www.google.com/maps/search/?api=1&query=35.0789,129.0452'],
+        ['poi-busan-04', '甘川洞文化村', '景點', '釜山沙下區', '層層疊疊的彩色階梯山城，必拍小王子與狐狸背影俯瞰釜山港', '小王子雕像合照、集章明信片', 120, 35.0975, 129.0106, 2, 'https://www.google.com/maps/search/?api=1&query=35.0975,129.0106'],
+        ['poi-busan-05', '海東龍宮寺', '景點', '釜山機張', '罕見蓋在海岸礁石上的絕美古寺，伴隨海浪聲祈福與觀日出', '108階梯、海景大雄寶殿', 90, 35.1884, 129.2233, 2, 'https://www.google.com/maps/search/?api=1&query=35.1884,129.2233'],
+        ['poi-busan-06', '機張市場（松葉蟹／帝王蟹）', '餐廳', '釜山機張', '釜山高CP值現撈海鮮市場，現挑活體松葉蟹清蒸搭配蟹膏炒飯', '現蒸松葉蟹、蟹膏海苔炒飯', 90, 35.2446, 129.2179, 2, 'https://www.google.com/maps/search/?api=1&query=35.2446,129.2179'],
+        ['poi-busan-07', '密陽血腸豬肉湯飯（海雲台店）', '餐廳', '釜山海雲台', '24小時營業的人氣釜山代表美食，濃郁乳白大骨湯配蝦醬與韭菜', '豬肉湯飯、水煮白切肉定食', 60, 35.1615, 129.1602, 2, 'https://www.google.com/maps/search/?api=1&query=35.1615,129.1602'],
+        ['poi-busan-08', 'BIFF廣場 堅果黑糖餅（元祖種格餅）', '飲料/甜點', '釜山南浦洞', '南浦洞必吃排隊街頭點心，金黃酥脆外皮塞滿葵花籽與南瓜籽', '堅果黑糖餅、現炸魚糕串', 30, 35.0987, 129.0289, 2, 'https://www.google.com/maps/search/?api=1&query=35.0987,129.0289'],
+        ['poi-busan-09', 'SPA LAND Centum City 五星汗蒸幕', '景點', '釜山海雲台 Centum City', '位於世界最大新世界百貨內的頂級汗蒸幕，多種主題桑拿與足湯', 'Visit Busan Pass 免費4小時、甜米露烤蛋', 180, 35.1689, 129.1296, 2, 'https://www.google.com/maps/search/?api=1&query=35.1689,129.1296'],
+        ['poi-busan-10', '松島海上纜車（水晶車廂）', '景點', '釜山松島', '橫跨松島海灣的高空透明底纜車，直達岩南公園與龍宮雲橋', '水晶透明車廂、龍宮雲橋', 90, 35.0762, 129.0235, 2, 'https://www.google.com/maps/search/?api=1&query=35.0762,129.0235'],
+      ],
+    },
+  ];
+
+  definitions.forEach((def) => {
+    let sheet = ss.getSheetByName(def.name);
+    if (!sheet) {
+      sheet = ss.insertSheet(def.name);
+    }
+
+    if (overwriteExisting) {
+      sheet.clearContents();
+    }
+
+    if (sheet.getLastRow() <= 1) {
+      sheet.clearContents();
+      sheet.getRange(1, 1, 1, def.headers.length).setValues([def.headers]);
+      if (def.rows.length > 0) {
+        const range = sheet.getRange(2, 1, def.rows.length, def.headers.length);
+        // 避免日期與時間字串被試算表轉為時區 Date 物件
+        def.headers.forEach((h, idx) => {
+          if (h.includes('date') || h.includes('time')) {
+            sheet.getRange(2, idx + 1, def.rows.length, 1).setNumberFormat('@');
+          }
+        });
+        range.setValues(def.rows);
+      }
+      Logger.log('✅ 已寫入工作表 ' + def.name + '（共 ' + def.rows.length + ' 筆）');
+    } else {
+      Logger.log('⏭️ 工作表 ' + def.name + ' 已有資料，略過寫入（如需覆蓋請執行 resetAndSeedBusanSampleData）');
+    }
+  });
+}
+
+// ==========================================
 // 共用 JSON 回應封裝
 // ==========================================
 function jsonResponse_(obj) {

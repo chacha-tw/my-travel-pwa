@@ -1,72 +1,205 @@
 [
   {
-    "id": "poi-100001",
-    "name": "% Arabica 京都東山店",
-    "category": "飲料/甜點",
-    "city_or_area": "京都東山",
-    "summary": "八坂之塔旁人氣網美咖啡廳，必喝京都拿鐵配古街景",
-    "recommended_items": ["Kyoto Latte", "西班牙拿鐵"],
-    "estimated_stay_minutes": 40,
-    "lat": 34.99854,
-    "lng": 135.77932,
-    "mention_count": 5,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%25%20Arabica%20%E4%BA%AC%E9%83%BD%E6%9D%B1%E5%B1%B1%E5%BA%97",
-    "sources": ["https://example-travel-blog.com/kyoto-food-guide"]
-  },
-  {
-    "id": "poi-100002",
-    "name": "八坂神社",
+    "id": "poi-busan-01",
+    "name": "海雲台藍線公園 天空膠囊列車（尾浦站）",
     "category": "景點",
-    "city_or_area": "京都祇園",
-    "summary": "24小時開放的京都指標神社，夜間提燈點燈氣氛絕佳",
-    "recommended_items": ["舞殿提燈夜景", "美御前社美容水"],
-    "estimated_stay_minutes": 45,
-    "lat": 35.003656,
-    "lng": 135.778553,
-    "mention_count": 4,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E7%A5%87%E5%9C%92%20%E5%85%AB%E5%9D%82%E7%A5%9E%E7%A4%BE",
-    "sources": ["https://example-travel-blog.com/kyoto-5-days-itinerary"]
-  },
-  {
-    "id": "poi-100003",
-    "name": "中村藤吉 京都駅店",
-    "category": "飲料/甜點",
-    "city_or_area": "京都車站",
-    "summary": "宇治老字號抹茶專賣店，生茶果凍與抹茶聖代必吃",
-    "recommended_items": ["生茶ゼリイ抹茶", "抹茶蕎麥麵"],
+    "city_or_area": "釜山海雲台",
+    "summary": "超人氣彩色空中膠囊小火車，沿海高架飽覽海雲台至青沙浦無敵海景",
+    "recommended_items": ["尾浦→青沙浦單程票（務必提前官網預訂）", "傍晚夕陽時段最搶手"],
     "estimated_stay_minutes": 60,
-    "lat": 34.985849,
-    "lng": 135.758767,
-    "mention_count": 4,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%9D%91%E8%97%A4%E5%90%89%20%E4%BA%AC%E9%83%BD%E9%A7%85%E5%BA%97",
-    "sources": ["https://example-travel-blog.com/kyoto-food-guide"]
+    "lat": 35.1597,
+    "lng": 129.1726,
+    "mention_count": 2,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.1597,129.1726",
+    "sources": [
+      "https://alinalife.tw/busan5days/",
+      "https://bobbytravel.tw/busan-travel/"
+    ]
   },
   {
-    "id": "poi-100004",
-    "name": "京都勝牛 先斗町本店",
-    "category": "餐廳",
-    "city_or_area": "京都先斗町",
-    "summary": "60秒高溫炸出的外酥內嫩炸牛排，可搭配山椒鹽與溫泉蛋",
-    "recommended_items": ["黑毛和牛炸牛排定食", "半熟溫泉蛋沾醬"],
-    "estimated_stay_minutes": 60,
-    "lat": 35.00634,
-    "lng": 135.77105,
-    "mention_count": 3,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%8B%9D%E7%89%9B%20%E5%85%88%E6%96%97%E7%94%BA%E6%9C%AC%E5%BA%97",
-    "sources": ["https://example-travel-blog.com/kyoto-food-guide"]
-  },
-  {
-    "id": "poi-100005",
-    "name": "南禪寺 水路閣",
+    "id": "poi-busan-02",
+    "name": "BUSAN X the SKY 觀景台",
     "category": "景點",
-    "city_or_area": "京都左京區",
-    "summary": "明治時代紅磚拱橋水道，與周圍楓葉及古寺形成獨特畫面",
-    "recommended_items": ["水路閣拱門拍人像", "三門登高眺望"],
+    "city_or_area": "釜山海雲台",
+    "summary": "LCT 100 樓高空觀景台，360度俯瞰海雲台沙灘與廣安大橋，含全球最高星巴克",
+    "recommended_items": ["Visit Busan Pass 免費入場", "99樓星巴克打卡", "透明玻璃天空步道"],
     "estimated_stay_minutes": 75,
-    "lat": 35.01125,
-    "lng": 135.79374,
-    "mention_count": 3,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%8D%97%E7%A6%AA%E5%AF%BA%20%E6%B0%B4%E8%B7%AF%E9%96%A3",
-    "sources": ["https://example-travel-blog.com/kyoto-5-days-itinerary"]
+    "lat": 35.1601,
+    "lng": 129.1695,
+    "mention_count": 2,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.1601,129.1695",
+    "sources": [
+      "https://alinalife.tw/busan5days/",
+      "https://bobbytravel.tw/busan-travel/"
+    ]
+  },
+  {
+    "id": "poi-busan-03",
+    "name": "白淺灘文化村（影島）",
+    "category": "景點",
+    "city_or_area": "釜山影島",
+    "summary": "依山崖而建的蔚藍海岸步道與純白老屋，被譽為韓國聖托里尼",
+    "recommended_items": ["海崖彩虹階梯", "海岸隧道打卡", "影島海景咖啡廳"],
+    "estimated_stay_minutes": 120,
+    "lat": 35.0789,
+    "lng": 129.0452,
+    "mention_count": 2,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.0789,129.0452",
+    "sources": [
+      "https://alinalife.tw/busan5days/",
+      "https://bobbytravel.tw/busan-travel/"
+    ]
+  },
+  {
+    "id": "poi-busan-04",
+    "name": "甘川洞文化村",
+    "category": "景點",
+    "city_or_area": "釜山沙下區",
+    "summary": "層層疊疊的彩色階梯山城，必拍小王子與狐狸背影俯瞰釜山港",
+    "recommended_items": ["小王子雕像合照", "集章明信片散步", "穿韓服拍彩色屋"],
+    "estimated_stay_minutes": 120,
+    "lat": 35.0975,
+    "lng": 129.0106,
+    "mention_count": 2,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.0975,129.0106",
+    "sources": [
+      "https://alinalife.tw/busan5days/",
+      "https://bobbytravel.tw/busan-travel/"
+    ]
+  },
+  {
+    "id": "poi-busan-05",
+    "name": "海東龍宮寺",
+    "category": "景點",
+    "city_or_area": "釜山機張",
+    "summary": "罕見蓋在海岸礁石上的絕美古寺，伴隨海浪聲祈福與觀日出",
+    "recommended_items": ["108階梯", "海景大雄寶殿", "許願池投幣"],
+    "estimated_stay_minutes": 90,
+    "lat": 35.1884,
+    "lng": 129.2233,
+    "mention_count": 2,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.1884,129.2233",
+    "sources": [
+      "https://alinalife.tw/busan5days/",
+      "https://bobbytravel.tw/busan-travel/"
+    ]
+  },
+  {
+    "id": "poi-busan-06",
+    "name": "機張市場（松葉蟹／帝王蟹）",
+    "category": "餐廳",
+    "city_or_area": "釜山機張",
+    "summary": "釜山高CP值現撈海鮮市場，現挑活體松葉蟹清蒸搭配蟹膏炒飯超銷魂",
+    "recommended_items": ["現蒸松葉蟹／帝王蟹", "蟹膏海苔炒飯", "魚板串"],
+    "estimated_stay_minutes": 90,
+    "lat": 35.2446,
+    "lng": 129.2179,
+    "mention_count": 2,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.2446,129.2179",
+    "sources": [
+      "https://alinalife.tw/busan5days/",
+      "https://bobbytravel.tw/busan-travel/"
+    ]
+  },
+  {
+    "id": "poi-busan-07",
+    "name": "密陽血腸豬肉湯飯（海雲台店）",
+    "category": "餐廳",
+    "city_or_area": "釜山海雲台",
+    "summary": "24小時營業的人氣釜山代表美食，濃郁乳白大骨湯配蝦醬與韭菜",
+    "recommended_items": ["豬肉湯飯", "水煮白切肉定食", "手工血腸"],
+    "estimated_stay_minutes": 60,
+    "lat": 35.1615,
+    "lng": 129.1602,
+    "mention_count": 2,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.1615,129.1602",
+    "sources": [
+      "https://alinalife.tw/busan5days/",
+      "https://bobbytravel.tw/busan-travel/"
+    ]
+  },
+  {
+    "id": "poi-busan-08",
+    "name": "BIFF廣場 堅果黑糖餅（元祖種格餅）",
+    "category": "飲料/甜點",
+    "city_or_area": "釜山南浦洞",
+    "summary": "南浦洞必吃排隊街頭點心，半煎炸金黃酥脆外皮塞滿葵花籽與南瓜籽",
+    "recommended_items": ["堅果黑糖餅（씨앗호떡）", "現炸魚糕串"],
+    "estimated_stay_minutes": 30,
+    "lat": 35.0987,
+    "lng": 129.0289,
+    "mention_count": 2,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.0987,129.0289",
+    "sources": [
+      "https://alinalife.tw/busan5days/",
+      "https://bobbytravel.tw/busan-travel/"
+    ]
+  },
+  {
+    "id": "poi-busan-09",
+    "name": "SPA LAND Centum City 五星汗蒸幕",
+    "category": "景點",
+    "city_or_area": "釜山海雲台 Centum City",
+    "summary": "位於世界最大新世界百貨內的頂級汗蒸幕，擁有多種主題桑拿與足湯",
+    "recommended_items": ["Visit Busan Pass 免費4小時體驗", "甜米露配烤雞蛋", "戶外溫泉足湯"],
+    "estimated_stay_minutes": 180,
+    "lat": 35.1689,
+    "lng": 129.1296,
+    "mention_count": 2,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.1689,129.1296",
+    "sources": [
+      "https://alinalife.tw/busan5days/",
+      "https://bobbytravel.tw/busan-travel/"
+    ]
+  },
+  {
+    "id": "poi-busan-10",
+    "name": "松島海上纜車（水晶車廂）",
+    "category": "景點",
+    "city_or_area": "釜山松島",
+    "summary": "橫跨松島海灣的高空透明底纜車，直達岩南公園與龍宮雲橋",
+    "recommended_items": ["水晶透明車廂（Visit Busan Pass 可換來回票）", "龍宮雲橋散步"],
+    "estimated_stay_minutes": 90,
+    "lat": 35.0762,
+    "lng": 129.0235,
+    "mention_count": 2,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.0762,129.0235",
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ]
+  },
+  {
+    "id": "poi-busan-11",
+    "name": "青沙浦 海景咖啡廳＆紅白燈塔",
+    "category": "飲料/甜點",
+    "city_or_area": "釜山海雲台青沙浦",
+    "summary": "天空膠囊列車終點站小漁村，韓版灌籃高手平交道與滿滿海景咖啡廳",
+    "recommended_items": ["H.US Coffee 海景窗位", "青沙浦烤貝殼", "平交道拍列車"],
+    "estimated_stay_minutes": 75,
+    "lat": 35.1613,
+    "lng": 129.1916,
+    "mention_count": 2,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.1613,129.1916",
+    "sources": [
+      "https://alinalife.tw/busan5days/",
+      "https://bobbytravel.tw/busan-travel/"
+    ]
+  },
+  {
+    "id": "poi-busan-12",
+    "name": "廣安里海水浴場＆廣安大橋夜景",
+    "category": "景點",
+    "city_or_area": "釜山廣安里",
+    "summary": "釜山最美夜景沙灘，週六夜晚還有免費無人機燈光秀",
+    "recommended_items": ["廣安大橋倒影夜景", "沙灘旁海景酒吧／烤肉"],
+    "estimated_stay_minutes": 90,
+    "lat": 35.1532,
+    "lng": 129.1189,
+    "mention_count": 2,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.1532,129.1189",
+    "sources": [
+      "https://alinalife.tw/busan5days/",
+      "https://bobbytravel.tw/busan-travel/"
+    ]
   }
 ]
