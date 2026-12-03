@@ -23,6 +23,7 @@ import { ItineraryPage } from './pages/ItineraryPage';
 import { MapPoiPage } from './pages/MapPoiPage';
 import { PackingAndPhotosPage } from './pages/PackingAndPhotosPage';
 import type { TabKey } from './types/travel';
+import { checkForAppUpdate } from './utils/pwaUpdate';
 
 const TAB_TITLES: Record<TabKey, string> = {
   itinerary: '行程與交通時間軸',
@@ -168,11 +169,14 @@ export function App() {
               <>
                 <button
                   type="button"
-                  onClick={() => void syncFromCloud(false)}
+                  onClick={() => {
+                    void checkForAppUpdate();
+                    void syncFromCloud(false);
+                  }}
                   disabled={isSyncing}
-                  title="重新與 Google Sheets 同步"
+                  title="重新與 Google Sheets 同步並檢查 PWA 新版本"
                   className="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 disabled:opacity-50"
-                  aria-label="重新同步"
+                  aria-label="重新同步並檢查更新"
                 >
                   <RefreshCw
                     className={`h-4 w-4 ${isSyncing ? 'animate-spin text-teal-700' : ''}`}
