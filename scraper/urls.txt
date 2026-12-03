@@ -1,5 +1,16 @@
-# 韓國釜山自由行參考文章清單（每行一個網址，# 開頭為註解）
-https://alinalife.tw/busan5days/
-https://bobbytravel.tw/busan-travel/
-https://whatime.space/visit-busan-pass/
-https://helena.tw/category/1388212/
+# 預設待爬取網址清單（一行一個網址，# 開頭為註解）
+# 建議也可以依旅程分檔管理並用 `--urls` 指定，例如：
+#   uv run --with-requirements requirements.txt scraper_pipeline.py --urls urls_kyoto.txt
+#   uv run --with-requirements requirements.txt scraper_pipeline.py --urls urls_busan.txt
+
+# === 🇰🇷 韓國釜山（已爬取並收錄於 pois.json，備份於 urls_busan.txt）===
+# https://alinalife.tw/busan5days/
+# https://bobbytravel.tw/busan-travel/
+# https://whatime.space/visit-busan-pass/
+# https://helena.tw/category/1388212/
+
+# === 🇯🇵 日本京都（本次待爬取，跑完會自動合併至 pois.json）===
+https://osaka.letsgojp.com/archives/344905/
+https://bobbytravel.tw/kyoto-travel/
+https://rebecca1003.pixnet.net/blog/posts/10350179624
+https://zh.japanopia-kyoto.com/modelcourse-kyoto1/

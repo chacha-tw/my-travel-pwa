@@ -45,10 +45,13 @@ npm run dev
    ```powershell
    firecrawl-local serve
    ```
-3. 開啟第二個終端機使用 `uv` 直接執行爬蟲（預設會**合併保留**其他國家的既有景點，想整份清空重爬可加 `--replace`）：
+3. 開啟第二個終端機使用 `uv` 直接執行爬蟲（預設會**合併保留**其他國家的既有景點，可搭配 `--urls` 指定旅程清單檔，想整份清空重爬可加 `--replace`）：
    ```powershell
    cd scraper
+   # 依預設 urls.txt 執行
    uv run --with-requirements requirements.txt scraper_pipeline.py
+   # 或指定單一旅程清單（例如 urls_kyoto.txt / urls_busan.txt）
+   uv run --with-requirements requirements.txt scraper_pipeline.py --urls urls_kyoto.txt
    ```
    *(若未使用 `uv`，亦可用傳統 `pip install -r requirements.txt && python scraper_pipeline.py`)*
 4. 執行完畢會自動分類為 `景點 / 餐廳 / 飲料 / 購物 / 飯店 / 交通/其他` 並更新 `frontend/public/data/pois.json`。

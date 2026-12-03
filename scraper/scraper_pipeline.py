@@ -396,17 +396,23 @@ def load_urls(file_path: str = "urls.txt") -> List[str]:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="My Travel PWA 多國景點萃取管線")
     parser.add_argument(
+        "--urls",
+        default="urls.txt",
+        help="指定待爬取網址清單檔（預設 urls.txt，例如 --urls urls_kyoto.txt）",
+    )
+    parser.add_argument(
         "--replace",
         action="store_true",
         help="覆蓋清空原本的 pois.json（預設為與既有景點池合併保留其他國家景點）",
     )
     args = parser.parse_args()
 
-    target_urls = load_urls("urls.txt")
+    target_urls = load_urls(args.urls)
     if not target_urls:
-        print("⚠️ urls.txt 中沒有有效的網址，請先新增旅遊文章網址後再執行。")
+        print(f"⚠️ {args.urls} 中沒有有效的網址，請先新增旅遊文章網址後再執行。")
         raise SystemExit(0)
 
+    print(f"📋 讀取網址清單：{args.urls}（共 {len(target_urls)} 篇）")
     fc_app, gemini_client = init_clients()
     collected_spots = []
 
