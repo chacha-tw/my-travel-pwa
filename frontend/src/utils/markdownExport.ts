@@ -80,7 +80,8 @@ export function generateDailyJournalMarkdown({
   if (photos.length > 0) {
     lines.push('## 📸 精選照片');
     photos.forEach((photo) => {
-      lines.push(`![${photo.name}](${photo.thumbnailUrl})`);
+      const label = photo.caption ? `${photo.caption} (${photo.name})` : photo.name;
+      lines.push(`![${label}](${photo.thumbnailUrl})`);
     });
     lines.push('');
   }

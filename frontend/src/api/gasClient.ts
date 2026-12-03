@@ -195,6 +195,51 @@ export async function fetchDrivePhotosFromGas(
   return json.photos ?? [];
 }
 
+export interface UploadPhotoPayload {
+  dayFolder: string;
+  fileName: string;
+  mimeType: string;
+  base64Data: string;
+  itineraryId?: string;
+  caption?: string;
+}
+
+export async function uploadDrivePhotoToGas(
+  payload: UploadPhotoPayload,
+  token: string
+): Promise<DrivePhoto> {
+  const json = await postToGas<{
+    status: string;
+    code?: string;
+    message?: string;
+    photo?: DrivePhoto;
+  }>({
+    action: 'uploadPhoto',
+    ...payload,
+    token,
+  });
+
+  if (!json.photo) {
+    throw new Error('GAS 未回傳上傳後的照片資訊');
+  }
+  return json.photo;
+}
+
+export async function deleteDrivePhotoFromGas(
+  fileId: string,
+  token: string
+): Promise<void> {
+  await postToGas<{
+    status: string;
+    code?: string;
+    message?: string;
+  }>({
+    action: 'deletePhoto',
+    fileId,
+    token,
+  });
+}
+
 export async function fetchLocalPois(): Promise<PoiItem[]> {
   const baseUrl = import.meta.env.BASE_URL || '/';
   const response = await fetch(`${baseUrl}data/pois.json`);

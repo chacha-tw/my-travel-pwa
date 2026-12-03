@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  Camera,
   CheckCircle2,
   Circle,
   Clock,
@@ -7,6 +8,7 @@ import {
   Edit3,
   ExternalLink,
   Globe2,
+  Image as ImageIcon,
   Navigation,
   Plus,
   Route,
@@ -15,8 +17,10 @@ import {
   Trash2,
 } from 'lucide-react';
 import { ItineraryModal } from '../components/ItineraryModal';
+import { PhotoLightboxModal } from '../components/PhotoLightboxModal';
 import type {
   AccommodationItem,
+  DrivePhoto,
   ItineraryItem,
   ItineraryStatus,
 } from '../types/travel';
@@ -41,8 +45,12 @@ import {
 interface ItineraryPageProps {
   items: ItineraryItem[];
   accommodations: AccommodationItem[];
+  dayPhotos: DrivePhoto[];
+  loadingPhotos: boolean;
   selectedDay: number;
   onSelectDay: (day: number) => void;
+  onOpenPhotoUpload: (itineraryId?: string) => void;
+  onDeletePhoto: (photo: DrivePhoto) => Promise<void>;
   onCreate: (item: Omit<ItineraryItem, 'id'>) => Promise<void>;
   onUpdate: (item: ItineraryItem) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
@@ -66,8 +74,12 @@ const NEXT_STATUS: Record<ItineraryStatus, ItineraryStatus> = {
 export function ItineraryPage({
   items,
   accommodations,
+  dayPhotos,
+  loadingPhotos,
   selectedDay,
   onSelectDay,
+  onOpenPhotoUpload,
+  onDeletePhoto,
   onCreate,
   onUpdate,
   onDelete,
@@ -75,6 +87,7 @@ export function ItineraryPage({
   const [modalOpen, setModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<ItineraryItem | null>(null);
   const [viewMode, setViewMode] = useState<'day' | 'week'>('day');
+  const [lightboxPhoto, setLightboxPhoto] = useState<DrivePhoto | null>(null);
   const [destTimeZone, setDestTimeZone] = useState<string>(() =>
     loadDestinationTimeZone()
   );
@@ -126,6 +139,12 @@ export function ItineraryPage({
   }, [items, selectedDay]);
 
   const completedCount = dayItems.filter((it) => it.status === 'done').length;
+
+  const titleByItineraryId = useMemo(() => {
+    const map = new Map<string, string>();
+    dayItems.forEach((it) => map.set(it.id, it.title));
+    return map;
+  }, [dayItems]);
 
   const selectedDayDate = dateByDay.get(selectedDay) ?? '';
   const dayHotel = useMemo(() => {
@@ -355,6 +374,65 @@ export function ItineraryPage({
             </div>
           </div>
 
+          {/* Embedded Day Photos Strip */}
+          <section className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs">
+            <div className="mb-2.5 flex items-center justify-between">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
+                <ImageIcon className="h-4 w-4 text-teal-700" />
+                <span>Day {selectedDay} 精選照片（{dayPhotos.length}）</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => onOpenPhotoUpload()}
+                className="inline-flex items-center gap-1 rounded-xl bg-teal-50 px-2.5 py-1 text-[11px] font-bold text-teal-800 hover:bg-teal-100"
+              >
+                <Camera className="h-3.5 w-3.5" />
+                上傳照片
+              </button>
+            </div>
+
+            {loadingPhotos ? (
+              <div className="flex gap-2 overflow-x-auto no-scrollbar">
+                <div className="h-20 w-24 shrink-0 animate-pulse rounded-xl bg-slate-200" />
+                <div className="h-20 w-24 shrink-0 animate-pulse rounded-xl bg-slate-200" />
+              </div>
+            ) : dayPhotos.length === 0 ? (
+              <button
+                type="button"
+                onClick={() => onOpenPhotoUpload()}
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 py-3.5 text-xs font-medium text-slate-500 hover:border-teal-400 hover:text-teal-700"
+              >
+                <Camera className="h-4 w-4" />
+                尚無 Day {selectedDay} 照片，點此直接拍照或選圖上傳
+              </button>
+            ) : (
+              <div className="flex gap-2 overflow-x-auto pb-0.5 no-scrollbar">
+                {dayPhotos.map((photo) => (
+                  <button
+                    key={photo.id}
+                    type="button"
+                    onClick={() => setLightboxPhoto(photo)}
+                    className="group relative h-20 w-24 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-100"
+                  >
+                    <img
+                      src={photo.thumbnailUrl}
+                      alt={photo.caption || photo.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition group-hover:scale-105"
+                    />
+                    {(photo.caption || photo.itineraryId) && (
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-1.5 py-1">
+                        <p className="truncate text-[10px] font-medium text-white">
+                          {photo.caption || titleByItineraryId.get(photo.itineraryId || '') || photo.name}
+                        </p>
+                      </div>
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
+          </section>
+
           {/* Timeline list */}
           {dayItems.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
@@ -434,6 +512,10 @@ export function ItineraryPage({
                   item.date || selectedDayDate,
                   item.time_slot,
                   destTimeZone
+                );
+
+                const linkedPhotos = dayPhotos.filter(
+                  (p) => p.itineraryId && p.itineraryId === item.id
                 );
 
                 return (
@@ -519,6 +601,26 @@ export function ItineraryPage({
                             </p>
                           )}
 
+                          {linkedPhotos.length > 0 && (
+                            <div className="flex gap-1.5 overflow-x-auto pt-0.5 no-scrollbar">
+                              {linkedPhotos.map((photo) => (
+                                <button
+                                  key={photo.id}
+                                  type="button"
+                                  onClick={() => setLightboxPhoto(photo)}
+                                  className="relative h-14 w-16 shrink-0 overflow-hidden rounded-xl border border-slate-200"
+                                >
+                                  <img
+                                    src={photo.thumbnailUrl}
+                                    alt={photo.caption || photo.name}
+                                    loading="lazy"
+                                    className="h-full w-full object-cover"
+                                  />
+                                </button>
+                              ))}
+                            </div>
+                          )}
+
                           <div className="flex flex-wrap items-center gap-1.5 pt-1">
                             {routeFromPrevUrl && (
                               <a
@@ -552,6 +654,15 @@ export function ItineraryPage({
                               <ExternalLink className="h-3 w-3 text-slate-400" />
                             </a>
                             <div className="ml-auto flex items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() => onOpenPhotoUpload(item.id)}
+                                title="為這個行程上傳照片"
+                                className="rounded-lg p-1.5 text-slate-400 hover:bg-teal-50 hover:text-teal-700"
+                                aria-label="為此行程上傳照片"
+                              >
+                                <Camera className="h-4 w-4" />
+                              </button>
                               <button
                                 type="button"
                                 onClick={() => {
@@ -596,6 +707,19 @@ export function ItineraryPage({
           destTimeZone={destTimeZone}
           onClose={() => setModalOpen(false)}
           onSave={handleSave}
+        />
+      )}
+
+      {lightboxPhoto && (
+        <PhotoLightboxModal
+          photo={lightboxPhoto}
+          linkedTitle={
+            lightboxPhoto.itineraryId
+              ? titleByItineraryId.get(lightboxPhoto.itineraryId)
+              : undefined
+          }
+          onClose={() => setLightboxPhoto(null)}
+          onDelete={onDeletePhoto}
         />
       )}
     </div>

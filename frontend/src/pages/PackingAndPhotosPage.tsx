@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Camera,
   Check,
@@ -6,15 +6,14 @@ import {
   Copy,
   Download,
   Image as ImageIcon,
+  MapPin,
   Plus,
   RefreshCw,
   Square,
   Trash2,
-  X,
+  Upload,
 } from 'lucide-react';
-import { fetchDrivePhotosFromGas, GasAuthError, isGasConfigured } from '../api/gasClient';
-import { MOCK_PHOTOS_BY_DAY } from '../data/mockData';
-import type { AuthState } from '../hooks/useTravelData';
+import { PhotoLightboxModal } from '../components/PhotoLightboxModal';
 import type {
   AccommodationItem,
   ChecklistCategory,
@@ -27,21 +26,22 @@ import {
   downloadMarkdownFile,
   generateDailyJournalMarkdown,
 } from '../utils/markdownExport';
-import { loadCachedPhotos, saveCachedPhotos } from '../utils/storage';
 
 interface PackingAndPhotosPageProps {
   checklist: ChecklistItem[];
   itinerary: ItineraryItem[];
   accommodations: AccommodationItem[];
   expenses: ExpenseItem[];
+  dayPhotos: DrivePhoto[];
+  loadingPhotos: boolean;
   selectedDay: number;
-  authState: AuthState;
-  passcode: string | null;
   onSelectDay: (day: number) => void;
+  onRefreshPhotos: () => Promise<void>;
+  onOpenPhotoUpload: (itineraryId?: string) => void;
+  onDeletePhoto: (photo: DrivePhoto) => Promise<void>;
   onCreateChecklist: (item: Omit<ChecklistItem, 'id'>) => Promise<void>;
   onToggleChecklist: (item: ChecklistItem) => Promise<void>;
   onDeleteChecklist: (id: string) => Promise<void>;
-  onUnauthorized: (message?: string) => void;
   onNotify: (msg: string) => void;
 }
 
@@ -58,14 +58,16 @@ export function PackingAndPhotosPage({
   itinerary,
   accommodations,
   expenses,
+  dayPhotos,
+  loadingPhotos,
   selectedDay,
-  authState,
-  passcode,
   onSelectDay,
+  onRefreshPhotos,
+  onOpenPhotoUpload,
+  onDeletePhoto,
   onCreateChecklist,
   onToggleChecklist,
   onDeleteChecklist,
-  onUnauthorized,
   onNotify,
 }: PackingAndPhotosPageProps) {
   const [subTab, setSubTab] = useState<'packing' | 'photos'>('packing');
@@ -75,10 +77,8 @@ export function PackingAndPhotosPage({
   const [newCategory, setNewCategory] = useState<ChecklistCategory>('證件金錢');
   const [newNote, setNewNote] = useState('');
 
-  // Photos state
+  // Photos lightbox & export state
   const dayFolder = `Day${selectedDay}`;
-  const [photos, setPhotos] = useState<DrivePhoto[]>([]);
-  const [loadingPhotos, setLoadingPhotos] = useState(false);
   const [lightboxPhoto, setLightboxPhoto] = useState<DrivePhoto | null>(null);
   const [copiedMd, setCopiedMd] = useState(false);
 
@@ -86,6 +86,12 @@ export function PackingAndPhotosPage({
     const maxDay = Math.max(3, selectedDay, ...itinerary.map((it) => it.day_num || 1));
     return Array.from({ length: maxDay }, (_, i) => i + 1);
   }, [itinerary, selectedDay]);
+
+  const itineraryTitleMap = useMemo(() => {
+    const map = new Map<string, string>();
+    itinerary.forEach((it) => map.set(it.id, it.title));
+    return map;
+  }, [itinerary]);
 
   const packedCount = checklist.filter((c) => c.is_packed).length;
   const progressPct =
@@ -97,34 +103,6 @@ export function PackingAndPhotosPage({
       items: checklist.filter((c) => c.category === category),
     })).filter((group) => group.items.length > 0);
   }, [checklist]);
-
-  const loadPhotos = useCallback(async () => {
-    setLoadingPhotos(true);
-    try {
-      if (!isGasConfigured() || authState !== 'authenticated' || !passcode) {
-        setPhotos(MOCK_PHOTOS_BY_DAY[dayFolder] ?? []);
-        return;
-      }
-      const remote = await fetchDrivePhotosFromGas(dayFolder, passcode);
-      setPhotos(remote);
-      saveCachedPhotos(dayFolder, remote);
-    } catch (err) {
-      if (err instanceof GasAuthError) {
-        onUnauthorized(err.message);
-        return;
-      }
-      const cached = loadCachedPhotos<DrivePhoto>(dayFolder);
-      setPhotos(cached ?? []);
-    } finally {
-      setLoadingPhotos(false);
-    }
-  }, [authState, dayFolder, onUnauthorized, passcode]);
-
-  useEffect(() => {
-    if (subTab === 'photos') {
-      void loadPhotos();
-    }
-  }, [subTab, loadPhotos]);
 
   const handleAddChecklist = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -156,7 +134,7 @@ export function PackingAndPhotosPage({
       itinerary: dayItinerary,
       accommodation: tonightHotel,
       expenses: dayExpenses,
-      photos,
+      photos: dayPhotos,
     });
   };
 
@@ -333,7 +311,7 @@ export function PackingAndPhotosPage({
         </div>
       ) : (
         <div className="space-y-4">
-          {/* Day selector & refresh */}
+          {/* Day selector & Upload / Refresh */}
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               {dayList.map((day) => (
@@ -351,17 +329,27 @@ export function PackingAndPhotosPage({
                 </button>
               ))}
             </div>
-            <button
-              type="button"
-              onClick={() => void loadPhotos()}
-              disabled={loadingPhotos}
-              className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
-            >
-              <RefreshCw
-                className={`h-3.5 w-3.5 ${loadingPhotos ? 'animate-spin' : ''}`}
-              />
-              重載
-            </button>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => onOpenPhotoUpload()}
+                className="inline-flex items-center gap-1 rounded-xl bg-teal-700 px-3 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-teal-800"
+              >
+                <Upload className="h-3.5 w-3.5" />
+                上傳
+              </button>
+              <button
+                type="button"
+                onClick={() => void onRefreshPhotos()}
+                disabled={loadingPhotos}
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                aria-label="重載相簿"
+              >
+                <RefreshCw
+                  className={`h-3.5 w-3.5 ${loadingPhotos ? 'animate-spin' : ''}`}
+                />
+              </button>
+            </div>
           </div>
 
           {/* One-click Markdown Journal Export */}
@@ -402,66 +390,73 @@ export function PackingAndPhotosPage({
               <div className="h-40 animate-pulse rounded-2xl bg-slate-200" />
               <div className="h-40 animate-pulse rounded-2xl bg-slate-200" />
             </div>
-          ) : photos.length === 0 ? (
+          ) : dayPhotos.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
               <ImageIcon className="mx-auto mb-2 h-8 w-8 text-slate-300" />
               <p className="text-xs font-semibold text-slate-600">
                 Google Drive 的 <code className="font-mono">{dayFolder}</code> 資料夾尚無照片
               </p>
-              <p className="mt-1 text-[11px] text-slate-400">
-                將精選照片上傳至 Travel_Daily_Photos/{dayFolder} 後點選重載即可顯示。
+              <p className="mt-1 mb-4 text-[11px] text-slate-400">
+                可直接點下方按鈕從手機拍照或選圖上傳，系統會自動建立資料夾。
               </p>
+              <button
+                type="button"
+                onClick={() => onOpenPhotoUpload()}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white hover:bg-teal-800"
+              >
+                <Camera className="h-4 w-4" />
+                上傳第一張 {dayFolder} 照片
+              </button>
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-2.5">
-              {photos.map((photo) => (
-                <button
-                  key={photo.id}
-                  type="button"
-                  onClick={() => setLightboxPhoto(photo)}
-                  className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 text-left shadow-xs"
-                >
-                  <img
-                    src={photo.thumbnailUrl}
-                    alt={photo.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent p-2.5">
-                    <p className="truncate text-[11px] font-medium text-white">
-                      {photo.name}
-                    </p>
-                  </div>
-                </button>
-              ))}
+              {dayPhotos.map((photo) => {
+                const linkedTitle = photo.itineraryId
+                  ? itineraryTitleMap.get(photo.itineraryId)
+                  : undefined;
+                return (
+                  <button
+                    key={photo.id}
+                    type="button"
+                    onClick={() => setLightboxPhoto(photo)}
+                    className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 text-left shadow-xs"
+                  >
+                    <img
+                      src={photo.thumbnailUrl}
+                      alt={photo.caption || photo.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                    />
+                    {linkedTitle && (
+                      <span className="absolute left-2 top-2 inline-flex max-w-[85%] items-center gap-1 truncate rounded-full bg-slate-900/75 px-2 py-0.5 text-[10px] font-semibold text-teal-200">
+                        <MapPin className="h-2.5 w-2.5 shrink-0" />
+                        <span className="truncate">{linkedTitle}</span>
+                      </span>
+                    )}
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-2.5">
+                      <p className="truncate text-[11px] font-medium text-white">
+                        {photo.caption || photo.name}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>
       )}
 
-      {/* Lightbox Modal */}
       {lightboxPhoto && (
-        <div
-          onClick={() => setLightboxPhoto(null)}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950/95 p-4"
-        >
-          <button
-            type="button"
-            onClick={() => setLightboxPhoto(null)}
-            className="absolute right-4 top-4 rounded-full bg-white/15 p-2 text-white hover:bg-white/25"
-            aria-label="關閉預覽"
-          >
-            <X className="h-6 w-6" />
-          </button>
-          <img
-            src={lightboxPhoto.thumbnailUrl}
-            alt={lightboxPhoto.name}
-            className="max-h-[80vh] max-w-full rounded-2xl object-contain"
-          />
-          <p className="mt-3 text-xs font-medium text-slate-200">
-            {lightboxPhoto.name}
-          </p>
-        </div>
+        <PhotoLightboxModal
+          photo={lightboxPhoto}
+          linkedTitle={
+            lightboxPhoto.itineraryId
+              ? itineraryTitleMap.get(lightboxPhoto.itineraryId)
+              : undefined
+          }
+          onClose={() => setLightboxPhoto(null)}
+          onDelete={onDeletePhoto}
+        />
       )}
     </div>
   );

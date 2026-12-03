@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Cloud,
   CloudOff,
@@ -10,6 +10,8 @@ import {
 } from 'lucide-react';
 import { BottomNav } from './components/BottomNav';
 import { LockScreen } from './components/LockScreen';
+import { PhotoUploadModal } from './components/PhotoUploadModal';
+import { useDayPhotos } from './hooks/useDayPhotos';
 import { useTravelData } from './hooks/useTravelData';
 import { AccommodationsPage } from './pages/AccommodationsPage';
 import { BudgetPage } from './pages/BudgetPage';
@@ -29,6 +31,7 @@ const TAB_TITLES: Record<TabKey, string> = {
 export function App() {
   const [activeTab, setActiveTab] = useState<TabKey>('itinerary');
   const [selectedDay, setSelectedDay] = useState<number>(1);
+  const [uploadModalTargetId, setUploadModalTargetId] = useState<string | null>(null);
 
   const {
     data,
@@ -58,6 +61,31 @@ export function App() {
     toggleChecklistItem,
     deleteChecklistItem,
   } = useTravelData();
+
+  const {
+    photos: dayPhotos,
+    loadingPhotos,
+    uploadingPhoto,
+    refreshPhotos,
+    uploadPhoto,
+    deletePhoto,
+  } = useDayPhotos({
+    selectedDay,
+    authState,
+    passcode,
+    onUnauthorized: handleUnauthorized,
+    onNotify: showToast,
+  });
+
+  const selectedDayItinerary = useMemo(() => {
+    return data.itinerary
+      .filter((it) => it.day_num === selectedDay)
+      .sort((a, b) => a.time_slot.localeCompare(b.time_slot));
+  }, [data.itinerary, selectedDay]);
+
+  const handleOpenPhotoUpload = (itineraryId?: string) => {
+    setUploadModalTargetId(itineraryId ?? '');
+  };
 
   if (authState === 'locked') {
     return (
@@ -163,8 +191,12 @@ export function App() {
           <ItineraryPage
             items={data.itinerary}
             accommodations={data.accommodations}
+            dayPhotos={dayPhotos}
+            loadingPhotos={loadingPhotos}
             selectedDay={selectedDay}
             onSelectDay={setSelectedDay}
+            onOpenPhotoUpload={handleOpenPhotoUpload}
+            onDeletePhoto={deletePhoto}
             onCreate={createItinerary}
             onUpdate={updateItinerary}
             onDelete={deleteItinerary}
@@ -204,18 +236,32 @@ export function App() {
             itinerary={data.itinerary}
             accommodations={data.accommodations}
             expenses={data.expenses}
+            dayPhotos={dayPhotos}
+            loadingPhotos={loadingPhotos}
             selectedDay={selectedDay}
-            authState={authState}
-            passcode={passcode}
             onSelectDay={setSelectedDay}
+            onRefreshPhotos={() => refreshPhotos(false)}
+            onOpenPhotoUpload={handleOpenPhotoUpload}
+            onDeletePhoto={deletePhoto}
             onCreateChecklist={createChecklistItem}
             onToggleChecklist={toggleChecklistItem}
             onDeleteChecklist={deleteChecklistItem}
-            onUnauthorized={handleUnauthorized}
             onNotify={showToast}
           />
         )}
       </main>
+
+      {/* Shared Photo Upload Modal */}
+      {uploadModalTargetId !== null && (
+        <PhotoUploadModal
+          dayNum={selectedDay}
+          dayItinerary={selectedDayItinerary}
+          defaultItineraryId={uploadModalTargetId}
+          uploading={uploadingPhoto}
+          onClose={() => setUploadModalTargetId(null)}
+          onUpload={uploadPhoto}
+        />
+      )}
 
       {/* Toast Notification */}
       {toast && (

@@ -137,6 +137,22 @@ function doPost(e) {
       });
     }
 
+    if (action === 'uploadPhoto') {
+      const uploaded = uploadDrivePhoto_(request);
+      return jsonResponse_({
+        status: 'success',
+        photo: uploaded,
+      });
+    }
+
+    if (action === 'deletePhoto') {
+      const deleted = deleteDrivePhoto_(request.fileId);
+      return jsonResponse_({
+        status: 'success',
+        result: deleted,
+      });
+    }
+
     if (action === 'verifyAuth') {
       return jsonResponse_({ status: 'success', authenticated: true });
     }
@@ -276,8 +292,40 @@ function deleteRowById_(sheetName, id) {
 }
 
 // ==========================================
-// 4. Google Drive 每日精選照片讀取
+// 4. Google Drive 每日精選照片讀取、上傳與刪除
 // ==========================================
+function parsePhotoMeta_(description) {
+  if (!description) return { itineraryId: '', caption: '' };
+  try {
+    const parsed = JSON.parse(description);
+    if (parsed && typeof parsed === 'object') {
+      return {
+        itineraryId: String(parsed.itineraryId || ''),
+        caption: String(parsed.caption || ''),
+      };
+    }
+  } catch (err) {
+    // 非 JSON 則視為純文字備註
+    return { itineraryId: '', caption: String(description) };
+  }
+  return { itineraryId: '', caption: '' };
+}
+
+function formatDrivePhoto_(file) {
+  const fileId = file.getId();
+  const meta = parsePhotoMeta_(file.getDescription());
+  return {
+    id: fileId,
+    name: file.getName(),
+    // 使用 Google Drive 官方縮圖端點，前端 <img> 可直接載入高畫質預覽
+    thumbnailUrl: 'https://drive.google.com/thumbnail?id=' + fileId + '&sz=w1200',
+    fullUrl: 'https://drive.google.com/uc?export=view&id=' + fileId,
+    createdAt: file.getDateCreated().toISOString(),
+    itineraryId: meta.itineraryId,
+    caption: meta.caption,
+  };
+}
+
 function getDrivePhotosByDayFolder_(dayFolderName) {
   const props = PropertiesService.getScriptProperties();
   const rootFolderId = props.getProperty('DRIVE_ROOT_FOLDER_ID');
@@ -300,21 +348,93 @@ function getDrivePhotosByDayFolder_(dayFolderName) {
     const file = files.next();
     const mime = file.getMimeType();
     if (mime && mime.startsWith('image/')) {
-      const fileId = file.getId();
-      photos.push({
-        id: fileId,
-        name: file.getName(),
-        // 使用 Google Drive 官方縮圖端點，前端 <img> 可直接載入高畫質預覽
-        thumbnailUrl: 'https://drive.google.com/thumbnail?id=' + fileId + '&sz=w1200',
-        fullUrl: 'https://drive.google.com/uc?export=view&id=' + fileId,
-        createdAt: file.getDateCreated().toISOString(),
-      });
+      photos.push(formatDrivePhoto_(file));
     }
   }
 
   // 依建立時間排序
   photos.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
   return photos;
+}
+
+function uploadDrivePhoto_(request) {
+  const props = PropertiesService.getScriptProperties();
+  const rootFolderId = props.getProperty('DRIVE_ROOT_FOLDER_ID');
+  if (!rootFolderId) {
+    throw new Error('尚未設定 Script Property: DRIVE_ROOT_FOLDER_ID');
+  }
+
+  const dayFolderName = String(request.dayFolder || 'Day1').replace(/[\\/:*?"<>|]/g, '');
+  const base64Data = String(request.base64Data || '');
+  const mimeType = String(request.mimeType || 'image/jpeg');
+  if (!base64Data) {
+    throw new Error('缺少圖片內容 (base64Data)');
+  }
+  if (!mimeType.startsWith('image/')) {
+    throw new Error('僅支援上傳圖片格式');
+  }
+
+  const rootFolder = DriveApp.getFolderById(rootFolderId);
+  const subFolders = rootFolder.getFoldersByName(dayFolderName);
+  const targetFolder = subFolders.hasNext()
+    ? subFolders.next()
+    : rootFolder.createFolder(dayFolderName);
+
+  const rawName = String(request.fileName || 'photo-' + new Date().getTime() + '.jpg');
+  const safeName = rawName.replace(/[\\/:*?"<>|]/g, '_');
+
+  const bytes = Utilities.base64Decode(base64Data);
+  const blob = Utilities.newBlob(bytes, mimeType, safeName);
+  const createdFile = targetFolder.createFile(blob);
+
+  const itineraryId = String(request.itineraryId || '').trim();
+  const caption = String(request.caption || '').trim();
+  if (itineraryId || caption) {
+    createdFile.setDescription(
+      JSON.stringify({ itineraryId: itineraryId, caption: caption })
+    );
+  }
+
+  return formatDrivePhoto_(createdFile);
+}
+
+function deleteDrivePhoto_(fileId) {
+  if (!fileId) {
+    throw new Error('刪除照片必須提供 fileId');
+  }
+
+  const props = PropertiesService.getScriptProperties();
+  const rootFolderId = props.getProperty('DRIVE_ROOT_FOLDER_ID');
+  if (!rootFolderId) {
+    throw new Error('尚未設定 Script Property: DRIVE_ROOT_FOLDER_ID');
+  }
+
+  const file = DriveApp.getFileById(String(fileId));
+  // 安全檢查：確認檔案確實位於 DRIVE_ROOT_FOLDER_ID 的子資料夾中才允許移至垃圾桶
+  let belongsToTravelRoot = false;
+  const parents = file.getParents();
+  while (parents.hasNext()) {
+    const parent = parents.next();
+    if (parent.getId() === rootFolderId) {
+      belongsToTravelRoot = true;
+      break;
+    }
+    const grandParents = parent.getParents();
+    while (grandParents.hasNext()) {
+      if (grandParents.next().getId() === rootFolderId) {
+        belongsToTravelRoot = true;
+        break;
+      }
+    }
+    if (belongsToTravelRoot) break;
+  }
+
+  if (!belongsToTravelRoot) {
+    throw new Error('拒絕刪除：目標檔案不在相簿根資料夾內');
+  }
+
+  file.setTrashed(true);
+  return { deletedId: String(fileId) };
 }
 
 // ==========================================

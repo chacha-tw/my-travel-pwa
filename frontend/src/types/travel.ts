@@ -83,6 +83,8 @@ export interface DrivePhoto {
   thumbnailUrl: string;
   fullUrl: string;
   createdAt: string;
+  itineraryId?: string;
+  caption?: string;
 }
 
 export interface TravelBootstrapData {
