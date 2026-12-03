@@ -1,13 +1,19 @@
 """
-自助旅行景點萃取管線 (Firecrawl Local v2 + Gemini Structured Outputs + Nominatim Geocoding)
+自助旅行景點萃取管線 v2.0 (Firecrawl Local v2 + Gemini Structured Outputs + Nominatim Geocoding)
+
+支援分類：景點 / 餐廳 / 飲料 / 購物 / 飯店 / 交通/其他
+支援多國合併：預設會與既有的 ../frontend/public/data/pois.json 合併去重（保留舊國家景點），
+若想清空重建可加上 `--replace` 參數。
 
 執行方式（推薦搭配 Firecrawl Local Rust 版與 uv）：
 1. 複製 .env.example 為 .env 並填入 GEMINI_API_KEY（FIRECRAWL_API_KEY=fc-local-dev 免申請）
 2. 終端機 1 啟動本機抓取服務：firecrawl-local serve
-3. 終端機 2 執行爬蟲管線：uv run --with-requirements requirements.txt scraper_pipeline.py
-4. 完成後自動去重、依國別鎖定查詢精準座標並輸出至 ../frontend/public/data/pois.json
+3. 終端機 2 執行爬蟲管線：
+   - 合併新文章至現有景點池（預設）：uv run --with-requirements requirements.txt scraper_pipeline.py
+   - 整份清空重新產生：uv run --with-requirements requirements.txt scraper_pipeline.py --replace
 """
 
+import argparse
 import os
 import re
 import time
@@ -35,7 +41,7 @@ load_dotenv()
 # 1. 定義結構化輸出格式 (Pydantic Schema)
 # ==========================================
 class TravelSpot(BaseModel):
-    name: str = Field(description="景點、餐廳、飲料店或飯店的繁體中文或常用顯示名稱")
+    name: str = Field(description="景點、餐廳、飲料店、購物點或飯店的繁體中文或常用顯示名稱")
     local_name: str = Field(
         default="",
         description="該地點的當地原文官方名稱（例如韓國填韓文 '부평깡통시장'、日本填日文 '清水寺'），用於地圖精準定位",
@@ -55,22 +61,28 @@ class TravelSpot(BaseModel):
         default="",
         description="ISO 3166-1 alpha-2 小寫兩碼國家代碼（例如韓國 'kr'、日本 'jp'、台灣 'tw'、泰國 'th'）",
     )
-    category: Literal["景點", "餐廳", "飲料/甜點", "飯店", "交通/其他"] = Field(
-        description="地點分類"
+    category: Literal["景點", "餐廳", "飲料", "購物", "飯店", "交通/其他"] = Field(
+        description="地點分類：景點、餐廳、飲料（咖啡廳/手搖/甜點）、購物（商圈/百貨/Outlet/超市/伴手禮）、飯店、交通/其他"
     )
     summary: str = Field(description="一句話特色亮點或推薦原因（限 30 字以內）")
     recommended_items: List[str] = Field(
         default_factory=list,
-        description="文章中提到的必點菜色、必拍角度或必體驗項目，若無則留空陣列",
+        description="文章中提到的必點菜色、必買伴手禮、必拍角度或必體驗項目，若無則留空陣列",
     )
     estimated_stay_minutes: int = Field(
         default=60,
-        description="根據文章內容推估的建議停留時間（分鐘），餐廳預設 60，景點預設 90",
+        description="根據文章內容推估的建議停留時間（分鐘），餐廳/飲料預設 60，景點/購物預設 90",
     )
 
 
 class ArticleExtractionResult(BaseModel):
     spots: List[TravelSpot] = Field(description="從文章中萃取出的所有旅遊地點清單")
+
+
+def normalize_category(cat: str) -> str:
+    if cat == "飲料/甜點":
+        return "飲料"
+    return cat or "景點"
 
 
 # ==========================================
@@ -130,10 +142,6 @@ def scrape_blog_to_markdown(fc_app: Any, url: str) -> Optional[str]:
 def fetch_coordinates(
     query: str, country_code: Optional[str] = None
 ) -> Tuple[Optional[float], Optional[float]]:
-    """
-    使用 OpenStreetMap Nominatim 免費 API 查詢經緯度。
-    強制帶入 countrycodes 鎖定目標國家，避免中文同名地標飛到其他國家。
-    """
     clean_q = query.strip()
     if not clean_q:
         return None, None
@@ -150,7 +158,7 @@ def fetch_coordinates(
         url = f"https://nominatim.openstreetmap.org/search?{urllib.parse.urlencode(params)}"
         req = urllib.request.Request(
             url,
-            headers={"User-Agent": "MyTravelPWAScraper/1.1 (personal-study-project)"},
+            headers={"User-Agent": "MyTravelPWAScraper/2.0 (personal-study-project)"},
         )
         with urllib.request.urlopen(req, timeout=10) as resp:
             data = json.loads(resp.read().decode("utf-8"))
@@ -162,10 +170,6 @@ def fetch_coordinates(
 
 
 def geocode_spot(spot: dict) -> Tuple[Optional[float], Optional[float], str]:
-    """
-    依優先順序嘗試多組查詢字詞（全程鎖定 country_code），
-    命中率遠高於純中文搜尋且不會誤標到其他國家。
-    """
     cc = (spot.get("country_code") or "").strip().lower() or None
     local_name = (spot.get("local_name") or "").strip()
     english_name = (spot.get("english_name") or "").strip()
@@ -185,10 +189,8 @@ def geocode_spot(spot: dict) -> Tuple[Optional[float], Optional[float], str]:
     if city_zh and name_zh:
         candidates.append(f"{city_zh} {name_zh}")
     if name_zh and cc:
-        # 僅在有鎖定國家代碼時才嘗試純中文名，避免飛到其他國家
         candidates.append(name_zh)
 
-    # 去除重複查詢字詞並保留順序
     seen = set()
     unique_candidates = []
     for q in candidates:
@@ -199,7 +201,7 @@ def geocode_spot(spot: dict) -> Tuple[Optional[float], Optional[float], str]:
 
     for idx, q in enumerate(unique_candidates):
         if idx > 0:
-            time.sleep(1.1)  # 遵守 Nominatim API 每秒 1 次速率限制
+            time.sleep(1.1)
         lat, lng = fetch_coordinates(q, country_code=cc)
         if lat is not None and lng is not None:
             return lat, lng, q
@@ -216,12 +218,13 @@ def extract_spots_with_llm(
     print("🧠 正在透過 Gemini 分析並萃取地點...")
     prompt = f"""
     你是一個專業的自助旅行資料整理員。請閱讀以下旅遊部落格文章（Markdown 格式），
-    將文章中明確推薦或介紹的「景點、餐廳、咖啡廳/飲料店、飯店」全部萃取出來。
+    將文章中明確推薦或介紹的「景點、餐廳、飲料（咖啡廳/茶飲/甜點）、購物（商圈/百貨/Outlet/超市/伴手禮店）、飯店」全部萃取出來。
 
     規則：
     1. 忽略只是一筆帶過、沒有實際介紹的地名（例如單純提到「從台北出發」的台北）。
-    2. 務必盡可能補齊每個地點的當地原文名稱 `local_name`（如韓文/日文官方名稱）、英文名稱 `english_name`、英文城市名 `city_english` 與兩碼小寫國家代碼 `country_code`（例如韓國填 `kr`、日本填 `jp`），這對後續地圖精準定位非常重要。
-    3. 嚴格依照指定的 JSON Schema 格式輸出。
+    2. 分類請嚴格使用：景點、餐廳、飲料、購物、飯店、交通/其他。
+    3. 務必盡可能補齊每個地點的當地原文名稱 `local_name`（如韓文/日文官方名稱）、英文名稱 `english_name`、英文城市名 `city_english` 與兩碼小寫國家代碼 `country_code`（例如韓國填 `kr`、日本填 `jp`）。
+    4. 嚴格依照指定的 JSON Schema 格式輸出。
 
     文章內容：
     {markdown_text[:25000]}
@@ -245,8 +248,8 @@ def extract_spots_with_llm(
             spots = parsed_data.get("spots", [])
 
             for spot in spots:
+                spot["category"] = normalize_category(spot.get("category", "景點"))
                 spot["source_url"] = source_url
-                # Google Maps 連結優先使用乾淨可讀地名，避免純座標變成 Plus Code
                 search_query = f"{spot['city_or_area']} {spot['name']}"
                 encoded_query = urllib.parse.quote(search_query)
                 spot["google_maps_url"] = (
@@ -263,7 +266,7 @@ def extract_spots_with_llm(
                 for code in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED", "OVERLOADED", "TIMEOUT")
             )
             if is_retryable and attempt < max_retries:
-                wait_sec = 4 * (2 ** (attempt - 1))  # 4s -> 8s -> 16s
+                wait_sec = 4 * (2 ** (attempt - 1))
                 print(
                     f"⏳ Gemini 暫時忙碌（第 {attempt}/{max_retries} 次失敗），"
                     f"等待 {wait_sec} 秒後自動重試..."
@@ -278,63 +281,101 @@ def extract_spots_with_llm(
 
 
 # ==========================================
-# 6. 資料去重、補齊精準座標並儲存為 JSON
+# 6. 多國合併去重、補齊精準座標並儲存為 JSON
 # ==========================================
+def build_spot_dedup_key(spot: dict) -> str:
+    cc = (spot.get("country_code") or "").strip().lower()
+    name = (spot.get("name") or "").strip().lower()
+    return f"{cc}::{name}"
+
+
 def deduplicate_and_save(
-    all_spots: List[dict], output_path: str = "../frontend/public/data/pois.json"
+    all_spots: List[dict],
+    output_path: str = "../frontend/public/data/pois.json",
+    merge_existing: bool = True,
 ):
-    unique_spots = {}
+    unique_spots: dict[str, dict] = {}
+
+    # 預設保留既有其他旅程／國家的景點池
+    if merge_existing and os.path.exists(output_path):
+        try:
+            with open(output_path, "r", encoding="utf-8") as f:
+                existing_list = json.load(f)
+            if isinstance(existing_list, list):
+                for old_spot in existing_list:
+                    old_spot["category"] = normalize_category(
+                        old_spot.get("category", "景點")
+                    )
+                    key = build_spot_dedup_key(old_spot)
+                    unique_spots[key] = old_spot
+                print(f"📚 已載入既有景點池 {len(unique_spots)} 筆，將與本次新爬取結果合併去重")
+        except Exception as e:
+            print(f"⚠️ 讀取既有 {output_path} 失敗，改以全新建立: {e}")
+
+    new_keys_needing_geocode: List[str] = []
 
     for spot in all_spots:
-        key = spot["name"].strip().lower()
+        key = build_spot_dedup_key(spot)
+        src = spot.pop("source_url", None)
+
         if key not in unique_spots:
             spot["id"] = f"poi-{abs(hash(key)) % 1000000}"
             spot["mention_count"] = 1
-            spot["sources"] = [spot.pop("source_url")]
+            spot["sources"] = [src] if src else []
             unique_spots[key] = spot
+            new_keys_needing_geocode.append(key)
         else:
-            unique_spots[key]["mention_count"] += 1
-            if spot["source_url"] not in unique_spots[key]["sources"]:
-                unique_spots[key]["sources"].append(spot["source_url"])
-            # 若原先缺少原文或英文名稱，趁合併時補齊
+            existing = unique_spots[key]
+            existing["category"] = normalize_category(spot.get("category", existing.get("category", "景點")))
+            if src and src not in existing.get("sources", []):
+                existing.setdefault("sources", []).append(src)
+                existing["mention_count"] = max(
+                    int(existing.get("mention_count", 1)) + 1,
+                    len(existing["sources"]),
+                )
             for field in ("local_name", "english_name", "city_english", "country_code"):
-                if not unique_spots[key].get(field) and spot.get(field):
-                    unique_spots[key][field] = spot[field]
+                if not existing.get(field) and spot.get(field):
+                    existing[field] = spot[field]
+            if existing.get("lat") is None or existing.get("lng") is None:
+                if key not in new_keys_needing_geocode:
+                    new_keys_needing_geocode.append(key)
 
-    # 依照被部落客提及的次數由高到低排序
+    # 僅為新加入或尚未取得座標的地點呼叫 Nominatim（省時間且不重複打 API）
+    if new_keys_needing_geocode:
+        print(
+            f"\n📍 正在為 {len(new_keys_needing_geocode)} 個新增／缺座標地點查詢精準經緯度（國別鎖定＋原文優先）..."
+        )
+        hit_count = 0
+        for idx, key in enumerate(new_keys_needing_geocode):
+            spot = unique_spots[key]
+            if idx > 0:
+                time.sleep(1.1)
+            lat, lng, matched_q = geocode_spot(spot)
+            spot["lat"] = lat
+            spot["lng"] = lng
+            if lat is not None:
+                hit_count += 1
+                print(f"   ✅ {spot['name']} [{spot['category']}] -> ({lat:.5f}, {lng:.5f}) [關鍵字: {matched_q}]")
+            else:
+                print(
+                    f"   ⚠️ {spot['name']} [{spot['category']}] -> 查無座標"
+                    f" (原文: {spot.get('local_name') or '-'}, 英文: {spot.get('english_name') or '-'})"
+                )
+        hit_rate = round((hit_count / len(new_keys_needing_geocode)) * 100)
+        print(f"   📊 本次查詢座標命中：{hit_count}/{len(new_keys_needing_geocode)} ({hit_rate}%)")
+
     sorted_spots = sorted(
         unique_spots.values(),
-        key=lambda x: x["mention_count"],
+        key=lambda x: (int(x.get("mention_count", 1)), 1 if x.get("lat") is not None else 0),
         reverse=True,
     )
-
-    print(
-        f"\n📍 正在為 {len(sorted_spots)} 個不重複地點查詢精準經緯度座標（已啟用國別鎖定＋原文優先）..."
-    )
-    hit_count = 0
-    for idx, spot in enumerate(sorted_spots):
-        if idx > 0:
-            time.sleep(1.1)  # 遵守 Nominatim API 速率限制
-        lat, lng, matched_q = geocode_spot(spot)
-        spot["lat"] = lat
-        spot["lng"] = lng
-        if lat is not None:
-            hit_count += 1
-            print(f"   ✅ {spot['name']} -> ({lat:.5f}, {lng:.5f}) [關鍵字: {matched_q}]")
-        else:
-            print(
-                f"   ⚠️ {spot['name']} -> 查無座標"
-                f" (原文: {spot.get('local_name') or '-'}, 英文: {spot.get('english_name') or '-'})"
-            )
 
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(sorted_spots, f, ensure_ascii=False, indent=2)
 
-    hit_rate = round((hit_count / len(sorted_spots)) * 100) if sorted_spots else 0
     print(
-        f"\n🎉 處理完成！共整理出 {len(sorted_spots)} 個不重複地點，"
-        f"座標命中 {hit_count}/{len(sorted_spots)} ({hit_rate}%)，已儲存至 {output_path}"
+        f"\n🎉 處理完成！景點池目前共 {len(sorted_spots)} 個不重複地點，已儲存至 {output_path}"
     )
 
 
@@ -349,14 +390,23 @@ def load_urls(file_path: str = "urls.txt") -> List[str]:
                 for line in f
                 if line.strip() and not line.strip().startswith("#")
             ]
-    return [
-        "https://example-travel-blog.com/kyoto-food-guide",
-        "https://example-travel-blog.com/kyoto-5-days-itinerary",
-    ]
+    return []
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="My Travel PWA 多國景點萃取管線")
+    parser.add_argument(
+        "--replace",
+        action="store_true",
+        help="覆蓋清空原本的 pois.json（預設為與既有景點池合併保留其他國家景點）",
+    )
+    args = parser.parse_args()
+
     target_urls = load_urls("urls.txt")
+    if not target_urls:
+        print("⚠️ urls.txt 中沒有有效的網址，請先新增旅遊文章網址後再執行。")
+        raise SystemExit(0)
+
     fc_app, gemini_client = init_clients()
     collected_spots = []
 
@@ -367,4 +417,4 @@ if __name__ == "__main__":
             collected_spots.extend(spots)
 
     if collected_spots:
-        deduplicate_and_save(collected_spots)
+        deduplicate_and_save(collected_spots, merge_existing=not args.replace)

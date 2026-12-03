@@ -1,15 +1,32 @@
+export type TripStatus = 'active' | 'archived';
+
+export interface TripItem {
+  id: string;
+  name: string;
+  destination: string;
+  country_code: string; // ISO 2-letter lowercase, e.g. 'kr', 'jp', 'tw'
+  timezone: string; // IANA timezone, e.g. 'Asia/Seoul', 'Asia/Tokyo'
+  default_currency: string; // e.g. 'KRW', 'JPY', 'TWD'
+  default_exchange_rate: number; // local -> TWD
+  start_date: string; // YYYY-MM-DD
+  end_date: string; // YYYY-MM-DD
+  status: TripStatus;
+}
+
 export type ItineraryStatus = 'planned' | 'done' | 'skipped';
 
 export type ItineraryCategory =
   | '景點'
   | '餐廳'
-  | '飲料/甜點'
+  | '飲料'
+  | '購物'
   | '飯店'
   | '交通'
   | '其他';
 
 export interface ItineraryItem {
   id: string;
+  trip_id: string;
   day_num: number;
   date: string; // YYYY-MM-DD
   time_slot: string; // HH:mm
@@ -26,6 +43,7 @@ export interface ItineraryItem {
 
 export interface AccommodationItem {
   id: string;
+  trip_id: string;
   check_in_date: string;
   check_out_date: string;
   hotel_name: string;
@@ -42,6 +60,7 @@ export type PaymentMethod = '現金' | '信用卡' | 'IC卡' | '行動支付';
 
 export interface ExpenseItem {
   id: string;
+  trip_id: string;
   date: string;
   day_num: number;
   item_name: string;
@@ -56,6 +75,7 @@ export type ChecklistCategory = '證件金錢' | '電子3C' | '衣物日用' | '
 
 export interface ChecklistItem {
   id: string;
+  trip_id: string;
   category: ChecklistCategory;
   item_name: string;
   is_packed: boolean;
@@ -65,8 +85,12 @@ export interface ChecklistItem {
 export interface PoiItem {
   id: string;
   name: string;
+  local_name?: string;
+  english_name?: string;
   category: string;
   city_or_area: string;
+  city_english?: string;
+  country_code?: string;
   summary: string;
   recommended_items: string[];
   estimated_stay_minutes: number;
@@ -88,6 +112,7 @@ export interface DrivePhoto {
 }
 
 export interface TravelBootstrapData {
+  trips: TripItem[];
   itinerary: ItineraryItem[];
   accommodations: AccommodationItem[];
   expenses: ExpenseItem[];
@@ -95,6 +120,11 @@ export interface TravelBootstrapData {
   lastSyncedAt?: string;
 }
 
-export type SheetName = 'Itinerary' | 'Accommodations' | 'Expenses' | 'Checklist';
+export type SheetName =
+  | 'Trips'
+  | 'Itinerary'
+  | 'Accommodations'
+  | 'Expenses'
+  | 'Checklist';
 export type CrudAction = 'create' | 'update' | 'delete';
 export type TabKey = 'itinerary' | 'map' | 'stays' | 'budget' | 'packing';

@@ -2,9 +2,9 @@ import { useMemo, useState } from 'react';
 import {
   AlertCircle,
   Check,
+  ChevronDown,
   Cloud,
   CloudOff,
-  Compass,
   Copy,
   KeyRound,
   LogOut,
@@ -15,6 +15,10 @@ import {
 import { BottomNav } from './components/BottomNav';
 import { LockScreen } from './components/LockScreen';
 import { PhotoUploadModal } from './components/PhotoUploadModal';
+import {
+  getCountryFlag,
+  TripManagerModal,
+} from './components/TripManagerModal';
 import { useDayPhotos } from './hooks/useDayPhotos';
 import { useTravelData } from './hooks/useTravelData';
 import { AccommodationsPage } from './pages/AccommodationsPage';
@@ -36,12 +40,18 @@ const TAB_TITLES: Record<TabKey, string> = {
 export function App() {
   const [activeTab, setActiveTab] = useState<TabKey>('itinerary');
   const [selectedDay, setSelectedDay] = useState<number>(1);
+  const [tripModalOpen, setTripModalOpen] = useState(false);
   const [uploadModalTargetId, setUploadModalTargetId] = useState<string | null>(null);
   const [persistentError, setPersistentError] = useState<string | null>(null);
   const [copiedBannerError, setCopiedBannerError] = useState(false);
 
   const {
-    data,
+    trips,
+    activeTrip,
+    activeItinerary,
+    activeAccommodations,
+    activeExpenses,
+    activeChecklist,
     pois,
     authState,
     passcode,
@@ -52,6 +62,10 @@ export function App() {
     pendingCount,
     toast,
     showToast,
+    selectTrip,
+    createTrip,
+    updateTrip,
+    deleteTrip,
     unlockWithPasscode,
     enterGuestDemo,
     openLockScreen,
@@ -80,6 +94,7 @@ export function App() {
     uploadPhoto,
     deletePhoto,
   } = useDayPhotos({
+    tripId: activeTrip.id,
     selectedDay,
     authState,
     passcode,
@@ -87,6 +102,15 @@ export function App() {
     onNotify: showToast,
     onError: (msg) => setPersistentError(msg),
   });
+
+  const handleSelectTrip = (tripId: string) => {
+    selectTrip(tripId);
+    setSelectedDay(1);
+  };
+
+  const handleChangeTripTimeZone = (tzId: string) => {
+    void updateTrip({ ...activeTrip, timezone: tzId });
+  };
 
   const handleCopyBannerError = async () => {
     if (!persistentError) return;
@@ -100,10 +124,10 @@ export function App() {
   };
 
   const selectedDayItinerary = useMemo(() => {
-    return data.itinerary
+    return activeItinerary
       .filter((it) => it.day_num === selectedDay)
       .sort((a, b) => a.time_slot.localeCompare(b.time_slot));
-  }, [data.itinerary, selectedDay]);
+  }, [activeItinerary, selectedDay]);
 
   const handleOpenPhotoUpload = (itineraryId?: string) => {
     setUploadModalTargetId(itineraryId ?? '');
@@ -122,24 +146,32 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 pb-24">
-      {/* Sticky App Header */}
+      {/* Sticky App Header with Multi-Trip Switcher */}
       <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-xl items-center justify-between px-4 py-3">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-700 text-white shadow-xs">
-              <Compass className="h-5 w-5" />
+        <div className="mx-auto flex max-w-xl items-center justify-between gap-2 px-4 py-3">
+          <button
+            type="button"
+            onClick={() => setTripModalOpen(true)}
+            className="flex min-w-0 items-center gap-2.5 rounded-2xl pr-2 text-left transition hover:bg-slate-100"
+            title="切換或管理旅程"
+          >
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-lg text-white shadow-xs">
+              {getCountryFlag(activeTrip.country_code)}
             </div>
-            <div>
-              <h1 className="text-sm font-extrabold leading-tight text-slate-900">
-                My Travel PWA
-              </h1>
-              <p className="text-[11px] font-medium text-slate-500">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1">
+                <h1 className="truncate text-sm font-extrabold leading-tight text-slate-900">
+                  {activeTrip.name}
+                </h1>
+                <ChevronDown className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+              </div>
+              <p className="truncate text-[11px] font-medium text-slate-500">
                 {TAB_TITLES[activeTab]}
               </p>
             </div>
-          </div>
+          </button>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5">
             <span
               className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                 syncMode === 'synced'
@@ -214,7 +246,6 @@ export function App() {
 
       {/* Main Content */}
       <main className="mx-auto max-w-xl px-4 py-4">
-        {/* Persistent Dismissible Error Banner (never auto-hides) */}
         {persistentError && (
           <div
             role="alert"
@@ -255,12 +286,14 @@ export function App() {
 
         {activeTab === 'itinerary' && (
           <ItineraryPage
-            items={data.itinerary}
-            accommodations={data.accommodations}
+            activeTrip={activeTrip}
+            items={activeItinerary}
+            accommodations={activeAccommodations}
             dayPhotos={dayPhotos}
             loadingPhotos={loadingPhotos}
             selectedDay={selectedDay}
             onSelectDay={setSelectedDay}
+            onChangeTripTimeZone={handleChangeTripTimeZone}
             onOpenPhotoUpload={handleOpenPhotoUpload}
             onDeletePhoto={deletePhoto}
             onCreate={createItinerary}
@@ -271,7 +304,8 @@ export function App() {
 
         {activeTab === 'map' && (
           <MapPoiPage
-            itinerary={data.itinerary}
+            activeTrip={activeTrip}
+            itinerary={activeItinerary}
             pois={pois}
             selectedDay={selectedDay}
             onSelectDay={setSelectedDay}
@@ -281,7 +315,7 @@ export function App() {
 
         {activeTab === 'stays' && (
           <AccommodationsPage
-            accommodations={data.accommodations}
+            accommodations={activeAccommodations}
             onCreate={createAccommodation}
             onUpdate={updateAccommodation}
             onDelete={deleteAccommodation}
@@ -290,7 +324,8 @@ export function App() {
 
         {activeTab === 'budget' && (
           <BudgetPage
-            expenses={data.expenses}
+            activeTrip={activeTrip}
+            expenses={activeExpenses}
             selectedDay={selectedDay}
             onCreate={createExpense}
             onUpdate={updateExpense}
@@ -300,10 +335,11 @@ export function App() {
 
         {activeTab === 'packing' && (
           <PackingAndPhotosPage
-            checklist={data.checklist}
-            itinerary={data.itinerary}
-            accommodations={data.accommodations}
-            expenses={data.expenses}
+            activeTrip={activeTrip}
+            checklist={activeChecklist}
+            itinerary={activeItinerary}
+            accommodations={activeAccommodations}
+            expenses={activeExpenses}
             dayPhotos={dayPhotos}
             loadingPhotos={loadingPhotos}
             selectedDay={selectedDay}
@@ -318,6 +354,25 @@ export function App() {
           />
         )}
       </main>
+
+      {/* Multi-Trip Manager Modal */}
+      {tripModalOpen && (
+        <TripManagerModal
+          trips={trips}
+          activeTripId={activeTrip.id}
+          onSelectTrip={handleSelectTrip}
+          onCreateTrip={async (trip, applyTpl) => {
+            await createTrip(trip, applyTpl);
+            setSelectedDay(1);
+          }}
+          onUpdateTrip={updateTrip}
+          onDeleteTrip={async (tripId) => {
+            await deleteTrip(tripId);
+            setSelectedDay(1);
+          }}
+          onClose={() => setTripModalOpen(false)}
+        />
+      )}
 
       {/* Shared Photo Upload Modal */}
       {uploadModalTargetId !== null && (

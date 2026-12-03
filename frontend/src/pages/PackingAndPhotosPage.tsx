@@ -21,6 +21,7 @@ import type {
   DrivePhoto,
   ExpenseItem,
   ItineraryItem,
+  TripItem,
 } from '../types/travel';
 import {
   downloadMarkdownFile,
@@ -29,6 +30,7 @@ import {
 import { getPhotoDisplayUrl } from '../utils/photoUrl';
 
 interface PackingAndPhotosPageProps {
+  activeTrip: TripItem;
   checklist: ChecklistItem[];
   itinerary: ItineraryItem[];
   accommodations: AccommodationItem[];
@@ -40,7 +42,7 @@ interface PackingAndPhotosPageProps {
   onRefreshPhotos: () => Promise<void>;
   onOpenPhotoUpload: (itineraryId?: string) => void;
   onDeletePhoto: (photo: DrivePhoto) => Promise<void>;
-  onCreateChecklist: (item: Omit<ChecklistItem, 'id'>) => Promise<void>;
+  onCreateChecklist: (item: Omit<ChecklistItem, 'id' | 'trip_id'>) => Promise<void>;
   onToggleChecklist: (item: ChecklistItem) => Promise<void>;
   onDeleteChecklist: (id: string) => Promise<void>;
   onNotify: (msg: string) => void;
@@ -57,6 +59,7 @@ const CHECKLIST_CATEGORIES: ChecklistCategory[] = [
 const PHOTOS_PER_PAGE = 12;
 
 export function PackingAndPhotosPage({
+  activeTrip,
   checklist,
   itinerary,
   accommodations,
@@ -137,6 +140,7 @@ export function PackingAndPhotosPage({
     );
 
     return generateDailyJournalMarkdown({
+      tripName: activeTrip.name,
       dayNum: selectedDay,
       date: dayDate,
       itinerary: dayItinerary,
@@ -148,7 +152,10 @@ export function PackingAndPhotosPage({
 
   const handleDownloadJournal = () => {
     const md = buildDayJournal();
-    downloadMarkdownFile(`travel-journal-${dayFolder.toLowerCase()}.md`, md);
+    downloadMarkdownFile(
+      `${activeTrip.id}-${dayFolder.toLowerCase()}.md`,
+      md
+    );
     onNotify(`已下載 ${dayFolder} 遊記 Markdown 檔案`);
   };
 
@@ -399,7 +406,7 @@ export function PackingAndPhotosPage({
               <p className="text-xs font-semibold text-slate-600">
                 {loadingPhotos
                   ? `正在載入 ${dayFolder} 相簿...`
-                  : `Google Drive 的 ${dayFolder} 資料夾尚無照片`}
+                  : `Google Drive 的 ${activeTrip.id}/${dayFolder} 資料夾尚無照片`}
               </p>
               <p className="mt-1 mb-4 text-[11px] text-slate-400">
                 可直接點下方按鈕從手機拍照或選圖上傳，系統會自動建立資料夾。

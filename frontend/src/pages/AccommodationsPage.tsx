@@ -19,7 +19,7 @@ import { buildGoogleMapsDirectionsUrl } from '../utils/geo';
 
 interface AccommodationsPageProps {
   accommodations: AccommodationItem[];
-  onCreate: (item: Omit<AccommodationItem, 'id'>) => Promise<void>;
+  onCreate: (item: Omit<AccommodationItem, 'id' | 'trip_id'>) => Promise<void>;
   onUpdate: (item: AccommodationItem) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
 }
@@ -85,7 +85,7 @@ export function AccommodationsPage({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!hotelName.trim() || !localAddress.trim()) return;
-    const basePayload: Omit<AccommodationItem, 'id'> = {
+    const basePayload: Omit<AccommodationItem, 'id' | 'trip_id'> = {
       hotel_name: hotelName.trim(),
       local_address: localAddress.trim(),
       check_in_date: checkIn,
@@ -98,7 +98,11 @@ export function AccommodationsPage({
     };
 
     if (editingItem) {
-      await onUpdate({ ...basePayload, id: editingItem.id });
+      await onUpdate({
+        ...basePayload,
+        id: editingItem.id,
+        trip_id: editingItem.trip_id,
+      });
     } else {
       await onCreate(basePayload);
     }

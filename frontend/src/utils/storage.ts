@@ -1,9 +1,10 @@
 import type { CrudAction, SheetName, TravelBootstrapData } from '../types/travel';
 
-const CACHE_KEY = 'my_travel_pwa_bootstrap_v1';
-const PHOTOS_CACHE_PREFIX = 'my_travel_pwa_photos_v1_';
+const CACHE_KEY = 'my_travel_pwa_bootstrap_v2';
+const PHOTOS_CACHE_PREFIX = 'my_travel_pwa_photos_v2_';
 const PASSCODE_KEY = 'my_travel_pwa_passcode_v1';
-const PENDING_QUEUE_KEY = 'my_travel_pwa_pending_queue_v1';
+const PENDING_QUEUE_KEY = 'my_travel_pwa_pending_queue_v2';
+const ACTIVE_TRIP_KEY = 'my_travel_pwa_active_trip_v2';
 
 export interface PendingMutation {
   id: string;
@@ -11,6 +12,23 @@ export interface PendingMutation {
   action: CrudAction;
   payload: Record<string, unknown>;
   queuedAt: string;
+}
+
+export function loadActiveTripId(): string | null {
+  try {
+    const val = localStorage.getItem(ACTIVE_TRIP_KEY);
+    return val && val.trim() ? val.trim() : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveActiveTripId(tripId: string): void {
+  try {
+    localStorage.setItem(ACTIVE_TRIP_KEY, tripId);
+  } catch {
+    // ignore
+  }
 }
 
 export function loadPasscode(): string | null {
@@ -71,6 +89,7 @@ export function loadCachedBootstrap(): TravelBootstrapData | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as TravelBootstrapData;
     if (
+      !Array.isArray(parsed.trips) ||
       !Array.isArray(parsed.itinerary) ||
       !Array.isArray(parsed.accommodations) ||
       !Array.isArray(parsed.expenses) ||
@@ -96,6 +115,7 @@ export function clearTravelCache(): void {
   try {
     localStorage.removeItem(CACHE_KEY);
     localStorage.removeItem(PENDING_QUEUE_KEY);
+    localStorage.removeItem(ACTIVE_TRIP_KEY);
     const keysToRemove: string[] = [];
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
@@ -109,9 +129,9 @@ export function clearTravelCache(): void {
   }
 }
 
-export function loadCachedPhotos<T>(dayFolder: string): T[] | null {
+export function loadCachedPhotos<T>(photoCacheKey: string): T[] | null {
   try {
-    const raw = localStorage.getItem(`${PHOTOS_CACHE_PREFIX}${dayFolder}`);
+    const raw = localStorage.getItem(`${PHOTOS_CACHE_PREFIX}${photoCacheKey}`);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? (parsed as T[]) : null;
@@ -120,9 +140,12 @@ export function loadCachedPhotos<T>(dayFolder: string): T[] | null {
   }
 }
 
-export function saveCachedPhotos<T>(dayFolder: string, photos: T[]): void {
+export function saveCachedPhotos<T>(photoCacheKey: string, photos: T[]): void {
   try {
-    localStorage.setItem(`${PHOTOS_CACHE_PREFIX}${dayFolder}`, JSON.stringify(photos));
+    localStorage.setItem(
+      `${PHOTOS_CACHE_PREFIX}${photoCacheKey}`,
+      JSON.stringify(photos)
+    );
   } catch (err) {
     console.warn('無法寫入相簿快取:', err);
   }

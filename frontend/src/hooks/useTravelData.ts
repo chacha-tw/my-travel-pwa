@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   fetchBootstrapFromGas,
   fetchLocalPois,
@@ -6,7 +6,10 @@ import {
   isGasConfigured,
   mutateGasSheet,
 } from '../api/gasClient';
-import { MOCK_BOOTSTRAP_DATA } from '../data/mockData';
+import {
+  DEFAULT_PACKING_TEMPLATE,
+  MOCK_BOOTSTRAP_DATA,
+} from '../data/mockData';
 import type {
   AccommodationItem,
   ChecklistItem,
@@ -15,14 +18,17 @@ import type {
   PoiItem,
   SheetName,
   TravelBootstrapData,
+  TripItem,
 } from '../types/travel';
 import {
   clearPasscode,
   clearPendingMutations,
   clearTravelCache,
+  loadActiveTripId,
   loadCachedBootstrap,
   loadPasscode,
   loadPendingMutations,
+  saveActiveTripId,
   saveCachedBootstrap,
   savePasscode,
   savePendingMutations,
@@ -32,7 +38,10 @@ import {
 export type SyncMode = 'synced' | 'offline' | 'demo';
 export type AuthState = 'demo_unconfigured' | 'locked' | 'guest' | 'authenticated';
 
+const FALLBACK_TRIP: TripItem = MOCK_BOOTSTRAP_DATA.trips[0];
+
 const EMPTY_DATA: TravelBootstrapData = {
+  trips: [],
   itinerary: [],
   accommodations: [],
   expenses: [],
@@ -60,6 +69,10 @@ export function useTravelData() {
     return MOCK_BOOTSTRAP_DATA;
   });
 
+  const [activeTripId, setActiveTripId] = useState<string>(() => {
+    return loadActiveTripId() ?? MOCK_BOOTSTRAP_DATA.trips[0].id;
+  });
+
   const [pendingQueue, setPendingQueue] = useState<PendingMutation[]>(() =>
     gasEnabled && loadPasscode() ? loadPendingMutations() : []
   );
@@ -72,6 +85,46 @@ export function useTravelData() {
   const [toast, setToast] = useState<string | null>(null);
   const flushingRef = useRef(false);
 
+  const activeTrip: TripItem = useMemo(() => {
+    if (data.trips.length === 0) return FALLBACK_TRIP;
+    return data.trips.find((t) => t.id === activeTripId) ?? data.trips[0];
+  }, [activeTripId, data.trips]);
+
+  // Keep activeTripId synchronized whenever trips load or active trip gets removed
+  useEffect(() => {
+    if (data.trips.length > 0 && !data.trips.some((t) => t.id === activeTripId)) {
+      const nextId = data.trips[0].id;
+      setActiveTripId(nextId);
+      saveActiveTripId(nextId);
+    }
+  }, [activeTripId, data.trips]);
+
+  const selectTrip = useCallback((tripId: string) => {
+    setActiveTripId(tripId);
+    saveActiveTripId(tripId);
+  }, []);
+
+  // Trip-scoped data views
+  const activeItinerary = useMemo(
+    () => data.itinerary.filter((it) => it.trip_id === activeTrip.id),
+    [activeTrip.id, data.itinerary]
+  );
+
+  const activeAccommodations = useMemo(
+    () => data.accommodations.filter((acc) => acc.trip_id === activeTrip.id),
+    [activeTrip.id, data.accommodations]
+  );
+
+  const activeExpenses = useMemo(
+    () => data.expenses.filter((exp) => exp.trip_id === activeTrip.id),
+    [activeTrip.id, data.expenses]
+  );
+
+  const activeChecklist = useMemo(
+    () => data.checklist.filter((chk) => chk.trip_id === activeTrip.id),
+    [activeTrip.id, data.checklist]
+  );
+
   const showToast = useCallback((message: string) => {
     setToast(message);
     window.setTimeout(() => {
@@ -82,7 +135,6 @@ export function useTravelData() {
   const persist = useCallback(
     (next: TravelBootstrapData) => {
       setData(next);
-      // 訪客示範模式不覆寫個人離線快取
       if (authState !== 'guest') {
         saveCachedBootstrap(next);
       }
@@ -107,10 +159,6 @@ export function useTravelData() {
     setAuthError(message || '通行碼已失效或錯誤，請重新解鎖');
   }, []);
 
-  /**
-   * Flush queued offline mutations FIFO to Google Sheets.
-   * Returns true if all pending items synced cleanly (or queue was empty).
-   */
   const flushPendingMutations = useCallback(
     async (activeToken: string, silent = false): Promise<boolean> => {
       if (flushingRef.current) return false;
@@ -165,9 +213,18 @@ export function useTravelData() {
         setPasscode(trimmed);
         saveCachedBootstrap(remote);
         setData(remote);
+        if (remote.trips.length > 0) {
+          const savedTrip = loadActiveTripId();
+          const chosen =
+            savedTrip && remote.trips.some((t) => t.id === savedTrip)
+              ? savedTrip
+              : remote.trips[0].id;
+          setActiveTripId(chosen);
+          saveActiveTripId(chosen);
+        }
         setAuthState('authenticated');
         setSyncMode('synced');
-        showToast('解鎖成功，已載入你的私人行程資料');
+        showToast('解鎖成功，已載入你的多旅程資料');
         return true;
       } catch (err) {
         if (err instanceof GasAuthError) {
@@ -188,7 +245,8 @@ export function useTravelData() {
     setAuthState('guest');
     setSyncMode('demo');
     setData(MOCK_BOOTSTRAP_DATA);
-    showToast('已進入訪客示範模式（所有操作僅為本機假資料）');
+    setActiveTripId(MOCK_BOOTSTRAP_DATA.trips[0].id);
+    showToast('已進入訪客示範模式（可自由切換釜山／京都示範旅程）');
   }, [showToast]);
 
   const openLockScreen = useCallback(() => {
@@ -225,7 +283,6 @@ export function useTravelData() {
 
       setIsSyncing(true);
       try {
-        // 先補送離線期間的本地異動，避免被雲端舊資料覆蓋
         const allFlushed = await flushPendingMutations(passcode, silent);
         if (!allFlushed) {
           setSyncMode('offline');
@@ -262,7 +319,6 @@ export function useTravelData() {
     void fetchLocalPois().then(setPois).catch(() => setPois([]));
   }, [authState, syncFromCloud]);
 
-  // 裝置恢復網路連線時自動補同步離線佇列
   useEffect(() => {
     if (!gasEnabled || authState !== 'authenticated' || !passcode) return;
     const handleOnline = () => {
@@ -280,7 +336,6 @@ export function useTravelData() {
     ) => {
       if (!gasEnabled || authState !== 'authenticated' || !passcode) return;
 
-      // 若已有未送出的離線佇列，維持順序加入佇列並嘗試依序送出
       const existingQueue = loadPendingMutations();
       if (existingQueue.length > 0 || !navigator.onLine) {
         const queuedItem: PendingMutation = {
@@ -337,15 +392,87 @@ export function useTravelData() {
     ]
   );
 
-  // --- Itinerary CRUD ---
+  // --- Trips CRUD ---
+  const createTrip = useCallback(
+    async (trip: Omit<TripItem, 'id'>, applyPackingTemplate = true) => {
+      const slug = trip.country_code || 'trip';
+      const newTrip: TripItem = {
+        ...trip,
+        id: `trip-${slug}-${Date.now().toString(36)}`,
+      };
+
+      const seededChecklist: ChecklistItem[] = applyPackingTemplate
+        ? DEFAULT_PACKING_TEMPLATE.map((tpl, idx) => ({
+            id: `chk-${Date.now()}-${idx}`,
+            trip_id: newTrip.id,
+            category: tpl.category,
+            item_name: tpl.item_name,
+            is_packed: false,
+            note: tpl.note,
+          }))
+        : [];
+
+      persist({
+        ...data,
+        trips: [...data.trips, newTrip],
+        checklist: [...data.checklist, ...seededChecklist],
+      });
+      selectTrip(newTrip.id);
+      showToast(`已建立新旅程：${newTrip.name}`);
+
+      await syncMutation('Trips', 'create', { ...newTrip });
+      for (const chk of seededChecklist) {
+        await syncMutation('Checklist', 'create', { ...chk });
+      }
+    },
+    [data, persist, selectTrip, showToast, syncMutation]
+  );
+
+  const updateTrip = useCallback(
+    async (trip: TripItem) => {
+      persist({
+        ...data,
+        trips: data.trips.map((t) => (t.id === trip.id ? trip : t)),
+      });
+      showToast(`已更新旅程設定：${trip.name}`);
+      await syncMutation('Trips', 'update', { ...trip });
+    },
+    [data, persist, showToast, syncMutation]
+  );
+
+  const deleteTrip = useCallback(
+    async (tripId: string) => {
+      const remainingTrips = data.trips.filter((t) => t.id !== tripId);
+      persist({
+        ...data,
+        trips: remainingTrips,
+        itinerary: data.itinerary.filter((it) => it.trip_id !== tripId),
+        accommodations: data.accommodations.filter((acc) => acc.trip_id !== tripId),
+        expenses: data.expenses.filter((exp) => exp.trip_id !== tripId),
+        checklist: data.checklist.filter((chk) => chk.trip_id !== tripId),
+      });
+      if (remainingTrips.length > 0 && activeTripId === tripId) {
+        selectTrip(remainingTrips[0].id);
+      }
+      showToast('已刪除該旅程與其行程紀錄');
+      await syncMutation('Trips', 'delete', { id: tripId });
+    },
+    [activeTripId, data, persist, selectTrip, showToast, syncMutation]
+  );
+
+  // --- Itinerary CRUD (auto-bound to activeTrip.id) ---
   const createItinerary = useCallback(
-    async (item: Omit<ItineraryItem, 'id'>) => {
-      const created: ItineraryItem = { ...item, id: `it-${Date.now()}` };
+    async (item: Omit<ItineraryItem, 'id' | 'trip_id'>) => {
+      const created: ItineraryItem = {
+        ...item,
+        id: `it-${Date.now()}`,
+        trip_id: activeTrip.id,
+      };
       persist({ ...data, itinerary: [...data.itinerary, created] });
       showToast(`已新增行程：${created.title}`);
       await syncMutation('Itinerary', 'create', { ...created });
     },
-    [data, persist, showToast, syncMutation]
+    [activeTrip.id, data, persist, showToast, syncMutation]
   );
 
   const updateItinerary = useCallback(
@@ -373,13 +500,17 @@ export function useTravelData() {
 
   // --- Accommodations CRUD ---
   const createAccommodation = useCallback(
-    async (item: Omit<AccommodationItem, 'id'>) => {
-      const created: AccommodationItem = { ...item, id: `acc-${Date.now()}` };
+    async (item: Omit<AccommodationItem, 'id' | 'trip_id'>) => {
+      const created: AccommodationItem = {
+        ...item,
+        id: `acc-${Date.now()}`,
+        trip_id: activeTrip.id,
+      };
       persist({ ...data, accommodations: [...data.accommodations, created] });
       showToast(`已新增住宿：${created.hotel_name}`);
       await syncMutation('Accommodations', 'create', { ...created });
     },
-    [data, persist, showToast, syncMutation]
+    [activeTrip.id, data, persist, showToast, syncMutation]
   );
 
   const updateAccommodation = useCallback(
@@ -410,13 +541,17 @@ export function useTravelData() {
 
   // --- Expenses CRUD ---
   const createExpense = useCallback(
-    async (item: Omit<ExpenseItem, 'id'>) => {
-      const created: ExpenseItem = { ...item, id: `exp-${Date.now()}` };
+    async (item: Omit<ExpenseItem, 'id' | 'trip_id'>) => {
+      const created: ExpenseItem = {
+        ...item,
+        id: `exp-${Date.now()}`,
+        trip_id: activeTrip.id,
+      };
       persist({ ...data, expenses: [created, ...data.expenses] });
       showToast(`已記錄花費：${created.item_name}`);
       await syncMutation('Expenses', 'create', { ...created });
     },
-    [data, persist, showToast, syncMutation]
+    [activeTrip.id, data, persist, showToast, syncMutation]
   );
 
   const updateExpense = useCallback(
@@ -445,13 +580,17 @@ export function useTravelData() {
 
   // --- Checklist CRUD ---
   const createChecklistItem = useCallback(
-    async (item: Omit<ChecklistItem, 'id'>) => {
-      const created: ChecklistItem = { ...item, id: `chk-${Date.now()}` };
+    async (item: Omit<ChecklistItem, 'id' | 'trip_id'>) => {
+      const created: ChecklistItem = {
+        ...item,
+        id: `chk-${Date.now()}`,
+        trip_id: activeTrip.id,
+      };
       persist({ ...data, checklist: [...data.checklist, created] });
       showToast(`已新增清單：${created.item_name}`);
       await syncMutation('Checklist', 'create', { ...created });
     },
-    [data, persist, showToast, syncMutation]
+    [activeTrip.id, data, persist, showToast, syncMutation]
   );
 
   const toggleChecklistItem = useCallback(
@@ -479,7 +618,12 @@ export function useTravelData() {
   );
 
   return {
-    data,
+    trips: data.trips,
+    activeTrip,
+    activeItinerary,
+    activeAccommodations,
+    activeExpenses,
+    activeChecklist,
     pois,
     authState,
     passcode,
@@ -490,6 +634,10 @@ export function useTravelData() {
     pendingCount: pendingQueue.length,
     toast,
     showToast,
+    selectTrip,
+    createTrip,
+    updateTrip,
+    deleteTrip,
     unlockWithPasscode,
     enterGuestDemo,
     openLockScreen,

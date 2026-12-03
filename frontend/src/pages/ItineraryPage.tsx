@@ -26,6 +26,7 @@ import type {
   DrivePhoto,
   ItineraryItem,
   ItineraryStatus,
+  TripItem,
 } from '../types/travel';
 import { getPhotoDisplayUrl } from '../utils/photoUrl';
 import {
@@ -42,20 +43,20 @@ import {
   formatLiveDualClock,
   getOffsetSummary,
   getTimeZoneOption,
-  loadDestinationTimeZone,
-  saveDestinationTimeZone,
 } from '../utils/timezone';
 
 interface ItineraryPageProps {
+  activeTrip: TripItem;
   items: ItineraryItem[];
   accommodations: AccommodationItem[];
   dayPhotos: DrivePhoto[];
   loadingPhotos: boolean;
   selectedDay: number;
   onSelectDay: (day: number) => void;
+  onChangeTripTimeZone: (tzId: string) => void;
   onOpenPhotoUpload: (itineraryId?: string) => void;
   onDeletePhoto: (photo: DrivePhoto) => Promise<void>;
-  onCreate: (item: Omit<ItineraryItem, 'id'>) => Promise<void>;
+  onCreate: (item: Omit<ItineraryItem, 'id' | 'trip_id'>) => Promise<void>;
   onUpdate: (item: ItineraryItem) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
 }
@@ -63,7 +64,8 @@ interface ItineraryPageProps {
 const CATEGORY_COLORS: Record<string, string> = {
   景點: 'bg-teal-50 text-teal-700 border-teal-200',
   餐廳: 'bg-orange-50 text-orange-700 border-orange-200',
-  '飲料/甜點': 'bg-pink-50 text-pink-700 border-pink-200',
+  飲料: 'bg-pink-50 text-pink-700 border-pink-200',
+  購物: 'bg-violet-50 text-violet-700 border-violet-200',
   交通: 'bg-sky-50 text-sky-700 border-sky-200',
   飯店: 'bg-indigo-50 text-indigo-700 border-indigo-200',
   其他: 'bg-slate-100 text-slate-700 border-slate-200',
@@ -79,12 +81,14 @@ const MAX_STRIP_PHOTOS = 6;
 const MAX_CARD_PHOTOS = 3;
 
 export function ItineraryPage({
+  activeTrip,
   items,
   accommodations,
   dayPhotos,
   loadingPhotos,
   selectedDay,
   onSelectDay,
+  onChangeTripTimeZone,
   onOpenPhotoUpload,
   onDeletePhoto,
   onCreate,
@@ -101,13 +105,12 @@ export function ItineraryPage({
   const [stripCollapsed, setStripCollapsed] = useState(false);
   const [stripExpandedAll, setStripExpandedAll] = useState(false);
 
+  const destTimeZone = activeTrip.timezone || 'Asia/Seoul';
+  const [nowTick, setNowTick] = useState<Date>(() => new Date());
+
   useEffect(() => {
     setStripExpandedAll(false);
-  }, [selectedDay]);
-  const [destTimeZone, setDestTimeZone] = useState<string>(() =>
-    loadDestinationTimeZone()
-  );
-  const [nowTick, setNowTick] = useState<Date>(() => new Date());
+  }, [activeTrip.id, selectedDay]);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNowTick(new Date()), 30_000);
@@ -125,8 +128,7 @@ export function ItineraryPage({
   );
 
   const handleTimeZoneChange = (tzId: string) => {
-    setDestTimeZone(tzId);
-    saveDestinationTimeZone(tzId);
+    onChangeTripTimeZone(tzId);
   };
 
   const dayList = useMemo(() => {
@@ -176,7 +178,9 @@ export function ItineraryPage({
     );
   }, [accommodations, selectedDayDate]);
 
-  const handleSave = async (payload: Omit<ItineraryItem, 'id'> | ItineraryItem) => {
+  const handleSave = async (
+    payload: Omit<ItineraryItem, 'id' | 'trip_id'> | ItineraryItem
+  ) => {
     if ('id' in payload) {
       await onUpdate(payload);
     } else {

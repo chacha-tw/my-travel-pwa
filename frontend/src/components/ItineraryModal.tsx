@@ -10,10 +10,12 @@ interface ItineraryModalProps {
   defaultDate: string;
   destTimeZone: string;
   onClose: () => void;
-  onSave: (item: Omit<ItineraryItem, 'id'> | ItineraryItem) => Promise<void>;
+  onSave: (
+    item: Omit<ItineraryItem, 'id' | 'trip_id'> | ItineraryItem
+  ) => Promise<void>;
 }
 
-const CATEGORIES = ['景點', '餐廳', '飲料/甜點', '交通', '飯店', '其他'];
+const CATEGORIES = ['景點', '餐廳', '飲料', '購物', '飯店', '交通', '其他'];
 
 export function ItineraryModal({
   initialItem,
@@ -56,7 +58,7 @@ export function ItineraryModal({
     const safeLat = lat !== null && Number.isFinite(lat) ? lat : null;
     const safeLng = lng !== null && Number.isFinite(lng) ? lng : null;
 
-    const payload: Omit<ItineraryItem, 'id'> = {
+    const payload: Omit<ItineraryItem, 'id' | 'trip_id'> = {
       day_num: Number(dayNum) || 1,
       date: date.trim(),
       time_slot: timeSlot || '09:00',
@@ -75,7 +77,11 @@ export function ItineraryModal({
 
     try {
       if (initialItem) {
-        await onSave({ ...payload, id: initialItem.id });
+        await onSave({
+          ...payload,
+          id: initialItem.id,
+          trip_id: initialItem.trip_id,
+        });
       } else {
         await onSave(payload);
       }

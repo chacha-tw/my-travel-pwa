@@ -6,7 +6,7 @@ import {
   isGasConfigured,
   uploadDrivePhotoToGas,
 } from '../api/gasClient';
-import { MOCK_PHOTOS_BY_DAY } from '../data/mockData';
+import { MOCK_PHOTOS_BY_TRIP_DAY } from '../data/mockData';
 import type { DrivePhoto } from '../types/travel';
 import { compressImageFile } from '../utils/imageCompress';
 import { loadCachedPhotos, saveCachedPhotos } from '../utils/storage';
@@ -18,6 +18,7 @@ export interface UploadPhotoResult {
 }
 
 interface UseDayPhotosOptions {
+  tripId: string;
   selectedDay: number;
   authState: AuthState;
   passcode: string | null;
@@ -27,6 +28,7 @@ interface UseDayPhotosOptions {
 }
 
 export function useDayPhotos({
+  tripId,
   selectedDay,
   authState,
   passcode,
@@ -35,63 +37,60 @@ export function useDayPhotos({
   onError,
 }: UseDayPhotosOptions) {
   const dayFolder = `Day${selectedDay}`;
+  const cacheKey = `${tripId}::${dayFolder}`;
   const isAuthenticatedCloud =
     isGasConfigured() && authState === 'authenticated' && Boolean(passcode);
 
-  const [photosByFolder, setPhotosByFolder] = useState<Record<string, DrivePhoto[]>>(
-    () => {
-      if (!isAuthenticatedCloud) {
-        return { ...MOCK_PHOTOS_BY_DAY };
-      }
-      const initialCached = loadCachedPhotos<DrivePhoto>('Day1');
-      return initialCached ? { Day1: initialCached } : {};
+  const [photosByKey, setPhotosByKey] = useState<Record<string, DrivePhoto[]>>(() => {
+    if (!isAuthenticatedCloud) {
+      return { ...MOCK_PHOTOS_BY_TRIP_DAY };
     }
-  );
+    const initialCached = loadCachedPhotos<DrivePhoto>(cacheKey);
+    return initialCached ? { [cacheKey]: initialCached } : {};
+  });
   const [refreshing, setRefreshing] = useState(false);
   const [uploading, setUploading] = useState(false);
 
-  // Stale-While-Revalidate: 若記憶體還沒有這一天的資料，立刻同步讀取 localStorage 快取（0ms 零閃爍）
   const cachedForDay =
-    isAuthenticatedCloud && photosByFolder[dayFolder] === undefined
-      ? loadCachedPhotos<DrivePhoto>(dayFolder)
+    isAuthenticatedCloud && photosByKey[cacheKey] === undefined
+      ? loadCachedPhotos<DrivePhoto>(cacheKey)
       : null;
 
   const photos: DrivePhoto[] =
-    photosByFolder[dayFolder] ??
+    photosByKey[cacheKey] ??
     cachedForDay ??
-    (!isAuthenticatedCloud ? (MOCK_PHOTOS_BY_DAY[dayFolder] ?? []) : []);
+    (!isAuthenticatedCloud ? (MOCK_PHOTOS_BY_TRIP_DAY[cacheKey] ?? []) : []);
 
   const refreshPhotos = useCallback(
     async (silent = false) => {
       if (!isGasConfigured() || authState !== 'authenticated' || !passcode) {
-        setPhotosByFolder((prev) =>
-          prev[dayFolder] !== undefined
+        setPhotosByKey((prev) =>
+          prev[cacheKey] !== undefined
             ? prev
-            : { ...prev, [dayFolder]: MOCK_PHOTOS_BY_DAY[dayFolder] ?? [] }
+            : { ...prev, [cacheKey]: MOCK_PHOTOS_BY_TRIP_DAY[cacheKey] ?? [] }
         );
         return;
       }
 
-      // 先把本機快取寫進 state，避免任何空框閃爍
-      const localCached = loadCachedPhotos<DrivePhoto>(dayFolder);
+      const localCached = loadCachedPhotos<DrivePhoto>(cacheKey);
       if (localCached) {
-        setPhotosByFolder((prev) =>
-          prev[dayFolder] !== undefined ? prev : { ...prev, [dayFolder]: localCached }
+        setPhotosByKey((prev) =>
+          prev[cacheKey] !== undefined ? prev : { ...prev, [cacheKey]: localCached }
         );
       }
 
       setRefreshing(true);
       try {
-        const remote = await fetchDrivePhotosFromGas(dayFolder, passcode);
-        setPhotosByFolder((prev) => ({ ...prev, [dayFolder]: remote }));
-        saveCachedPhotos(dayFolder, remote);
+        const remote = await fetchDrivePhotosFromGas(tripId, dayFolder, passcode);
+        setPhotosByKey((prev) => ({ ...prev, [cacheKey]: remote }));
+        saveCachedPhotos(cacheKey, remote);
       } catch (err) {
         if (err instanceof GasAuthError) {
           onUnauthorized(err.message);
           return;
         }
-        const fallback = loadCachedPhotos<DrivePhoto>(dayFolder) ?? [];
-        setPhotosByFolder((prev) => ({ ...prev, [dayFolder]: fallback }));
+        const fallback = loadCachedPhotos<DrivePhoto>(cacheKey) ?? [];
+        setPhotosByKey((prev) => ({ ...prev, [cacheKey]: fallback }));
         if (!silent) {
           onNotify('無法連線相簿，已顯示本機快取照片');
         }
@@ -99,7 +98,7 @@ export function useDayPhotos({
         setRefreshing(false);
       }
     },
-    [authState, dayFolder, onNotify, onUnauthorized, passcode]
+    [authState, cacheKey, dayFolder, onNotify, onUnauthorized, passcode, tripId]
   );
 
   useEffect(() => {
@@ -116,7 +115,6 @@ export function useDayPhotos({
       try {
         const compressed = await compressImageFile(params.file);
 
-        // 示範模式或尚未設定 GAS：本機即時預覽
         if (!isGasConfigured() || authState !== 'authenticated' || !passcode) {
           const demoPhoto: DrivePhoto = {
             id: `local-${Date.now()}`,
@@ -127,9 +125,9 @@ export function useDayPhotos({
             itineraryId: params.itineraryId || '',
             caption: params.caption?.trim() || '',
           };
-          setPhotosByFolder((prev) => ({
+          setPhotosByKey((prev) => ({
             ...prev,
-            [dayFolder]: [...(prev[dayFolder] ?? []), demoPhoto],
+            [cacheKey]: [...(prev[cacheKey] ?? []), demoPhoto],
           }));
           onNotify(`示範模式：已加入 ${dayFolder} 本機預覽（${compressed.sizeKb} KB）`);
           return { ok: true };
@@ -137,6 +135,7 @@ export function useDayPhotos({
 
         const uploaded = await uploadDrivePhotoToGas(
           {
+            tripId,
             dayFolder,
             fileName: compressed.fileName,
             mimeType: compressed.mimeType,
@@ -147,13 +146,13 @@ export function useDayPhotos({
           passcode
         );
 
-        setPhotosByFolder((prev) => {
-          const nextList = [...(prev[dayFolder] ?? []), uploaded];
-          saveCachedPhotos(dayFolder, nextList);
-          return { ...prev, [dayFolder]: nextList };
+        setPhotosByKey((prev) => {
+          const nextList = [...(prev[cacheKey] ?? []), uploaded];
+          saveCachedPhotos(cacheKey, nextList);
+          return { ...prev, [cacheKey]: nextList };
         });
 
-        onNotify(`已壓縮（${compressed.sizeKb} KB）並上傳至 Drive/${dayFolder}`);
+        onNotify(`已壓縮（${compressed.sizeKb} KB）並上傳至 Drive/${tripId}/${dayFolder}`);
         return { ok: true };
       } catch (err) {
         if (err instanceof GasAuthError) {
@@ -171,17 +170,17 @@ export function useDayPhotos({
         setUploading(false);
       }
     },
-    [authState, dayFolder, onError, onNotify, onUnauthorized, passcode]
+    [authState, cacheKey, dayFolder, onError, onNotify, onUnauthorized, passcode, tripId]
   );
 
   const deletePhoto = useCallback(
     async (photo: DrivePhoto): Promise<void> => {
-      setPhotosByFolder((prev) => {
-        const nextList = (prev[dayFolder] ?? []).filter((p) => p.id !== photo.id);
+      setPhotosByKey((prev) => {
+        const nextList = (prev[cacheKey] ?? []).filter((p) => p.id !== photo.id);
         if (authState === 'authenticated') {
-          saveCachedPhotos(dayFolder, nextList);
+          saveCachedPhotos(cacheKey, nextList);
         }
-        return { ...prev, [dayFolder]: nextList };
+        return { ...prev, [cacheKey]: nextList };
       });
 
       if (
@@ -209,7 +208,7 @@ export function useDayPhotos({
         void refreshPhotos(true);
       }
     },
-    [authState, dayFolder, onError, onNotify, onUnauthorized, passcode, refreshPhotos]
+    [authState, cacheKey, onError, onNotify, onUnauthorized, passcode, refreshPhotos]
   );
 
   return {

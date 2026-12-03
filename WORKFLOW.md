@@ -10,23 +10,23 @@
 flowchart TD
     Start(["✈️ 決定旅遊目的地"]) --> S1_1
 
-    subgraph Stage1["階段一：行前情報收集（本機自動化爬蟲）"]
+    subgraph Stage1["階段一：行前情報收集（本機多國爬蟲管線）"]
         S1_1["📝 將旅遊部落格網址貼入 scraper/urls.txt"]
         S1_2["🦀 啟動 firecrawl-local serve 抓取文章 Markdown"]
-        S1_3["🧠 Gemini 萃取景點、餐廳、原文名與國別碼"]
+        S1_3["🧠 Gemini 萃取景點/餐廳/飲料/購物/飯店、原文名與國別碼"]
         S1_4["📍 Nominatim 鎖定國別查詢精準經緯度"]
-        S1_5["📦 產出 frontend/public/data/pois.json 並 git push"]
+        S1_5["📦 合併去重寫入 pois.json（保留舊國家）並 git push"]
         S1_6["🚀 GitHub Actions 自動打包部署 GitHub Pages"]
         S1_1 --> S1_2 --> S1_3 --> S1_4 --> S1_5 --> S1_6
     end
 
-    subgraph Stage2["階段二：行前規劃與打包（PWA + Google Sheets）"]
-        S2_1["🔐 輸入 APP_PASSCODE 解鎖私人行程"]
-        S2_2["🗺️ 進入「地圖」瀏覽橘色推薦景點池"]
+    subgraph Stage2["階段二：開新旅程、排行程與打包（Multi-Trip PWA）"]
+        S2_1["🔐 輸入 APP_PASSCODE 解鎖 → 頁首建立／切換旅程"]
+        S2_2["🗺️ 進入「地圖」自動依該國篩選橘色推薦景點池"]
         S2_3["➕ 一鍵加入 Day 1 ~ Day N 每日行程"]
-        S2_4["🗓️ 在「行程」微調時間、交通接駁與雙時區對照"]
+        S2_4["🗓️ 在「行程」微調時間、交通接駁與該旅程專屬雙時區"]
         S2_5["🏨 在「住宿」填入飯店當地地址、訂房代號與 Wi-Fi"]
-        S2_6["🎒 在「打包」逐項勾選證件、3C、換匯與票券"]
+        S2_6["🎒 套用通用打包範本並勾選證件、3C、換匯與票券"]
         S2_1 --> S2_2 --> S2_3 --> S2_4 --> S2_5 --> S2_6
     end
 
@@ -93,8 +93,8 @@ flowchart LR
     Merge --> Compress["🗜️ 前端自動縮放壓縮至 1600px JPEG"]
     Compress --> Meta["🏷️ 選填關聯行程點與照片心得"]
     Meta --> Upload["☁️ POST 至 GAS 驗證 APP_PASSCODE"]
-    Upload --> Drive["📁 自動建立 Drive/DayN 資料夾並存檔"]
-    Drive --> SyncUI(["✅ 同步顯示於單日行程卡片與每日相簿"])
+    Upload --> Drive["📁 自動建立 Drive/{tripId}/DayN 資料夾並存檔"]
+    Drive --> SyncUI(["✅ 分級縮圖同步顯示於行程卡片（限3張）與分批相簿"])
 
     classDef startEnd fill:#0f766e,stroke:#042f2e,stroke-width:2px,color:#ffffff
     classDef step fill:#e0f2fe,stroke:#0369a1,stroke-width:2px,color:#0c4a6e
@@ -131,8 +131,8 @@ flowchart LR
 
     subgraph GoogleCloud["☁️ Google 免費個人服務（chacha.tw@gmail.com）"]
         GAS["⚙️ Google Apps Script（APP_PASSCODE 驗證）"]
-        Sheets[("📊 Google Sheets：Itinerary / Accommodations / Expenses / Checklist")]
-        Drive[("📁 Google Drive：Travel_Daily_Photos/DayN")]
+        Sheets[("📊 Google Sheets：Trips + 4 張業務表（trip_id 隔離）")]
+        Drive[("📁 Google Drive：Travel_Daily_Photos/{tripId}/DayN")]
         GAS <--> Sheets
         GAS <--> Drive
     end

@@ -8,6 +8,7 @@ import type {
   PoiItem,
   SheetName,
   TravelBootstrapData,
+  TripItem,
 } from '../types/travel';
 
 const GAS_API_URL = (import.meta.env.VITE_GAS_API_URL ?? '').trim();
@@ -38,15 +39,42 @@ function toBoolean(value: unknown): boolean {
   return Boolean(value);
 }
 
-function normalizeItinerary(raw: Record<string, unknown>[]): ItineraryItem[] {
+function normalizeCategory(raw: unknown): string {
+  const str = String(raw || '景點').trim();
+  if (str === '飲料/甜點') return '飲料';
+  return str;
+}
+
+const FALLBACK_TRIP_ID = 'trip-busan-2026';
+
+function normalizeTrips(raw: Record<string, unknown>[]): TripItem[] {
+  return raw.map((item, idx) => ({
+    id: String(item.id || `trip-${idx}`),
+    name: String(item.name || '我的自助旅行'),
+    destination: String(item.destination || ''),
+    country_code: String(item.country_code || 'kr').toLowerCase(),
+    timezone: String(item.timezone || 'Asia/Seoul'),
+    default_currency: String(item.default_currency || 'KRW').toUpperCase(),
+    default_exchange_rate: Number(item.default_exchange_rate) || 1,
+    start_date: String(item.start_date || ''),
+    end_date: String(item.end_date || ''),
+    status: item.status === 'archived' ? 'archived' : 'active',
+  }));
+}
+
+function normalizeItinerary(
+  raw: Record<string, unknown>[],
+  defaultTripId: string
+): ItineraryItem[] {
   return raw.map((item, idx) => ({
     id: String(item.id || `it-${idx}`),
+    trip_id: String(item.trip_id || defaultTripId),
     day_num: Number(item.day_num) || 1,
     date: String(item.date || ''),
     time_slot: String(item.time_slot || '09:00'),
     duration_min: Number(item.duration_min) || 60,
     title: String(item.title || '未命名行程'),
-    category: String(item.category || '景點'),
+    category: normalizeCategory(item.category),
     transit_note: String(item.transit_note || ''),
     note: String(item.note || ''),
     lat: toNumberOrNull(item.lat),
@@ -57,9 +85,13 @@ function normalizeItinerary(raw: Record<string, unknown>[]): ItineraryItem[] {
   }));
 }
 
-function normalizeAccommodations(raw: Record<string, unknown>[]): AccommodationItem[] {
+function normalizeAccommodations(
+  raw: Record<string, unknown>[],
+  defaultTripId: string
+): AccommodationItem[] {
   return raw.map((item, idx) => ({
     id: String(item.id || `acc-${idx}`),
+    trip_id: String(item.trip_id || defaultTripId),
     check_in_date: String(item.check_in_date || ''),
     check_out_date: String(item.check_out_date || ''),
     hotel_name: String(item.hotel_name || ''),
@@ -72,23 +104,31 @@ function normalizeAccommodations(raw: Record<string, unknown>[]): AccommodationI
   }));
 }
 
-function normalizeExpenses(raw: Record<string, unknown>[]): ExpenseItem[] {
+function normalizeExpenses(
+  raw: Record<string, unknown>[],
+  defaultTripId: string
+): ExpenseItem[] {
   return raw.map((item, idx) => ({
     id: String(item.id || `exp-${idx}`),
+    trip_id: String(item.trip_id || defaultTripId),
     date: String(item.date || ''),
     day_num: Number(item.day_num) || 1,
     item_name: String(item.item_name || ''),
     category: (item.category as ExpenseItem['category']) || '其他',
     amount_local: Number(item.amount_local) || 0,
-    currency: String(item.currency || 'JPY'),
+    currency: String(item.currency || 'KRW'),
     exchange_rate: Number(item.exchange_rate) || 1,
     payment_method: (item.payment_method as ExpenseItem['payment_method']) || '現金',
   }));
 }
 
-function normalizeChecklist(raw: Record<string, unknown>[]): ChecklistItem[] {
+function normalizeChecklist(
+  raw: Record<string, unknown>[],
+  defaultTripId: string
+): ChecklistItem[] {
   return raw.map((item, idx) => ({
     id: String(item.id || `chk-${idx}`),
+    trip_id: String(item.trip_id || defaultTripId),
     category: (item.category as ChecklistItem['category']) || '其他',
     item_name: String(item.item_name || ''),
     is_packed: toBoolean(item.is_packed),
@@ -96,14 +136,13 @@ function normalizeChecklist(raw: Record<string, unknown>[]): ChecklistItem[] {
   }));
 }
 
-async function postToGas<TResponse extends { status: string; code?: string; message?: string }>(
-  payload: Record<string, unknown>
-): Promise<TResponse> {
+async function postToGas<
+  TResponse extends { status: string; code?: string; message?: string },
+>(payload: Record<string, unknown>): Promise<TResponse> {
   if (!isGasConfigured()) {
     throw new Error('GAS_NOT_CONFIGURED');
   }
 
-  // 統一以 POST + text/plain;charset=utf-8 傳送，避開 CORS OPTIONS 且避免 token 曝光於 URL
   const response = await fetch(GAS_API_URL, {
     method: 'POST',
     headers: {
@@ -136,6 +175,7 @@ export async function fetchBootstrapFromGas(token: string): Promise<TravelBootst
     code?: string;
     message?: string;
     timestamp?: string;
+    trips?: Record<string, unknown>[];
     itinerary?: Record<string, unknown>[];
     accommodations?: Record<string, unknown>[];
     expenses?: Record<string, unknown>[];
@@ -145,11 +185,33 @@ export async function fetchBootstrapFromGas(token: string): Promise<TravelBootst
     token,
   });
 
+  let trips = normalizeTrips(json.trips ?? []);
+  if (trips.length === 0) {
+    // 向下相容尚未重建 Trips 表頭的舊版試算表
+    trips = [
+      {
+        id: FALLBACK_TRIP_ID,
+        name: '2026 韓國釜山 5 天自由行',
+        destination: '釜山',
+        country_code: 'kr',
+        timezone: 'Asia/Seoul',
+        default_currency: 'KRW',
+        default_exchange_rate: 0.024,
+        start_date: '2026-05-15',
+        end_date: '2026-05-19',
+        status: 'active',
+      },
+    ];
+  }
+
+  const defaultTripId = trips[0].id;
+
   return {
-    itinerary: normalizeItinerary(json.itinerary ?? []),
-    accommodations: normalizeAccommodations(json.accommodations ?? []),
-    expenses: normalizeExpenses(json.expenses ?? []),
-    checklist: normalizeChecklist(json.checklist ?? []),
+    trips,
+    itinerary: normalizeItinerary(json.itinerary ?? [], defaultTripId),
+    accommodations: normalizeAccommodations(json.accommodations ?? [], defaultTripId),
+    expenses: normalizeExpenses(json.expenses ?? [], defaultTripId),
+    checklist: normalizeChecklist(json.checklist ?? [], defaultTripId),
     lastSyncedAt: json.timestamp || new Date().toISOString(),
   };
 }
@@ -178,6 +240,7 @@ export async function mutateGasSheet<T extends Record<string, unknown>>(
 }
 
 export async function fetchDrivePhotosFromGas(
+  tripId: string,
   dayFolder: string,
   token: string
 ): Promise<DrivePhoto[]> {
@@ -188,6 +251,7 @@ export async function fetchDrivePhotosFromGas(
     photos?: DrivePhoto[];
   }>({
     action: 'getPhotos',
+    tripId,
     dayFolder,
     token,
   });
@@ -196,6 +260,7 @@ export async function fetchDrivePhotosFromGas(
 }
 
 export interface UploadPhotoPayload {
+  tripId: string;
   dayFolder: string;
   fileName: string;
   mimeType: string;
@@ -247,5 +312,9 @@ export async function fetchLocalPois(): Promise<PoiItem[]> {
     return [];
   }
   const data = (await response.json()) as PoiItem[];
-  return Array.isArray(data) ? data : [];
+  if (!Array.isArray(data)) return [];
+  return data.map((p) => ({
+    ...p,
+    category: normalizeCategory(p.category),
+  }));
 }

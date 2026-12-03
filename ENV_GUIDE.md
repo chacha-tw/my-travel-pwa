@@ -44,9 +44,9 @@ git config --local user.email "chacha.tw@gmail.com"
 
 | 服務項目 | 管理平台 / 識別資訊 | 關鍵設定與安全規範 |
 | :--- | :--- | :--- |
-| **Google Sheets** | Google Drive (`MyTravelPWA_DB`) | 內含 `Itinerary`、`Accommodations`、`Expenses`、`Checklist`、`POI_Pool` 五張工作表。 |
-| **Google Apps Script** | `MyTravelPWA_Web` | 部署為 Web App（執行身分：**我**、存取權限：**所有人**），產生 `/exec` API 端點。 |
-| **Google Drive** | `Travel_Daily_Photos` 資料夾 | 由 PWA 上傳時自動建立 `Day1`, `Day2`... 子資料夾並存檔；建議將根資料夾共用設為「知道連結的使用者 → 檢視者」避免未登入裝置破圖。 |
+| **Google Sheets** | Google Drive (`MyTravelPWA_DB`) | v2.0 多旅程架構，內含 `Trips`、`Itinerary`、`Accommodations`、`Expenses`、`Checklist`、`POI_Pool` 六張工作表（以 `trip_id` 隔離各趟旅程）。 |
+| **Google Apps Script** | `MyTravelPWA_Web` | 部署為 Web App（執行身分：**我**、存取權限：**所有人**），強制驗證 `APP_PASSCODE` 並提供多旅程 CRUD 與相簿 API。 |
+| **Google Drive** | `Travel_Daily_Photos` 資料夾 | 由 PWA 上傳時依 `{tripId}/DayN` 自動建立兩層子資料夾並存檔；建議將根資料夾共用設為「知道連結的使用者 → 檢視者」避免未登入裝置破圖。 |
 | **Google Maps API** | Google Cloud (`my-travel-pwa`) | **應用程式限制**：僅允許 `http://localhost:5173/*` 與 `https://chacha-tw.github.io/*`（務必含末尾 `/*`）。<br>**API 限制**：僅限縮允許 `Maps JavaScript API`。 |
 | **Gemini API** | Google AI Studio | 免費申請之 `GEMINI_API_KEY`，供本機 Python 爬蟲萃取結構化旅遊地點使用。 |
 | **LINE Messaging API** | LINE Developers (`MyTravelBot`) | **Channel ID**: `2012944808`。<br>需於官方帳號後台關閉「自動回應訊息」，並取得 `Channel access token` 與個人 `User ID`。 |

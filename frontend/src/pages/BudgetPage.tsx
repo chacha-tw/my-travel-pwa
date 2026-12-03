@@ -4,12 +4,14 @@ import type {
   ExpenseCategory,
   ExpenseItem,
   PaymentMethod,
+  TripItem,
 } from '../types/travel';
 
 interface BudgetPageProps {
+  activeTrip: TripItem;
   expenses: ExpenseItem[];
   selectedDay: number;
-  onCreate: (item: Omit<ExpenseItem, 'id'>) => Promise<void>;
+  onCreate: (item: Omit<ExpenseItem, 'id' | 'trip_id'>) => Promise<void>;
   onUpdate: (item: ExpenseItem) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
 }
@@ -26,11 +28,16 @@ const EXPENSE_CATEGORIES: ExpenseCategory[] = [
 const PAYMENT_METHODS: PaymentMethod[] = ['現金', '信用卡', 'IC卡', '行動支付'];
 
 const DEFAULT_RATES: Record<string, number> = {
+  KRW: 0.024,
   JPY: 0.215,
   TWD: 1,
-  KRW: 0.024,
+  THB: 0.95,
+  VND: 0.0013,
+  SGD: 24.2,
   USD: 32.5,
   EUR: 35.0,
+  GBP: 41.0,
+  AUD: 21.0,
 };
 
 const CATEGORY_BAR_COLORS: Record<ExpenseCategory, string> = {
@@ -43,6 +50,7 @@ const CATEGORY_BAR_COLORS: Record<ExpenseCategory, string> = {
 };
 
 export function BudgetPage({
+  activeTrip,
   expenses,
   selectedDay,
   onCreate,
@@ -56,8 +64,10 @@ export function BudgetPage({
   const [itemName, setItemName] = useState('');
   const [category, setCategory] = useState<ExpenseCategory>('食');
   const [amountLocal, setAmountLocal] = useState('');
-  const [currency, setCurrency] = useState('KRW');
-  const [exchangeRate, setExchangeRate] = useState('0.024');
+  const [currency, setCurrency] = useState(activeTrip.default_currency || 'KRW');
+  const [exchangeRate, setExchangeRate] = useState(
+    String(activeTrip.default_exchange_rate || 0.024)
+  );
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('現金');
   const [dayNum, setDayNum] = useState(selectedDay);
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
@@ -67,11 +77,11 @@ export function BudgetPage({
     setItemName('');
     setCategory('食');
     setAmountLocal('');
-    setCurrency('KRW');
-    setExchangeRate('0.024');
+    setCurrency(activeTrip.default_currency || 'KRW');
+    setExchangeRate(String(activeTrip.default_exchange_rate || 1));
     setPaymentMethod('現金');
     setDayNum(selectedDay);
-    setDate(new Date().toISOString().slice(0, 10));
+    setDate(activeTrip.start_date || new Date().toISOString().slice(0, 10));
     setShowModal(true);
   };
 
@@ -139,7 +149,7 @@ export function BudgetPage({
       return;
     }
 
-    const payload: Omit<ExpenseItem, 'id'> = {
+    const payload: Omit<ExpenseItem, 'id' | 'trip_id'> = {
       date,
       day_num: Number(dayNum) || 1,
       item_name: itemName.trim(),
@@ -151,7 +161,11 @@ export function BudgetPage({
     };
 
     if (editingExpense) {
-      await onUpdate({ ...payload, id: editingExpense.id });
+      await onUpdate({
+        ...payload,
+        id: editingExpense.id,
+        trip_id: editingExpense.trip_id,
+      });
     } else {
       await onCreate(payload);
     }

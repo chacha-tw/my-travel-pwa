@@ -6,6 +6,7 @@ import type {
 } from '../types/travel';
 
 interface JournalExportParams {
+  tripName?: string;
   dayNum: number;
   date: string;
   itinerary: ItineraryItem[];
@@ -15,6 +16,7 @@ interface JournalExportParams {
 }
 
 export function generateDailyJournalMarkdown({
+  tripName,
   dayNum,
   date,
   itinerary,
@@ -29,7 +31,8 @@ export function generateDailyJournalMarkdown({
   );
 
   const lines: string[] = [];
-  lines.push(`# Day ${dayNum} 旅遊日誌（${date || '未指定日期'}）`);
+  const prefix = tripName ? `${tripName} · ` : '';
+  lines.push(`# ${prefix}Day ${dayNum} 旅遊日誌（${date || '未指定日期'}）`);
   lines.push('');
 
   lines.push('## 📍 今日行程足跡');

@@ -16,7 +16,7 @@ import {
   PlusCircle,
   Sparkles,
 } from 'lucide-react';
-import type { ItineraryItem, PoiItem } from '../types/travel';
+import type { ItineraryItem, PoiItem, TripItem } from '../types/travel';
 import {
   buildGoogleMapsDirectionsUrl,
   calculateDistanceKm,
@@ -25,11 +25,12 @@ import {
 } from '../utils/geo';
 
 interface MapPoiPageProps {
+  activeTrip: TripItem;
   itinerary: ItineraryItem[];
   pois: PoiItem[];
   selectedDay: number;
   onSelectDay: (day: number) => void;
-  onAddPoiToDay: (item: Omit<ItineraryItem, 'id'>) => Promise<void>;
+  onAddPoiToDay: (item: Omit<ItineraryItem, 'id' | 'trip_id'>) => Promise<void>;
 }
 
 const GOOGLE_MAPS_API_KEY = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY ?? '').trim();
@@ -46,14 +47,14 @@ function MapAutoPan({
   triggerKey,
 }: {
   center: { lat: number; lng: number };
-  triggerKey: number;
+  triggerKey: string;
 }) {
   const map = useMap();
   useEffect(() => {
     if (map) {
       map.panTo(center);
     }
-    // Only auto-pan when switching day so user can freely drag/zoom the map
+    // Only auto-pan when switching trip or day so user can freely drag/zoom the map
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map, triggerKey]);
   return null;
@@ -64,6 +65,7 @@ type SelectedPin =
   | { type: 'poi'; item: PoiItem };
 
 export function MapPoiPage({
+  activeTrip,
   itinerary,
   pois,
   selectedDay,
@@ -71,6 +73,7 @@ export function MapPoiPage({
   onAddPoiToDay,
 }: MapPoiPageProps) {
   const [categoryFilter, setCategoryFilter] = useState<string>('全部');
+  const [onlyTripCountry, setOnlyTripCountry] = useState<boolean>(true);
   const [selectedPin, setSelectedPin] = useState<SelectedPin | null>(null);
 
   const dayList = useMemo(() => {
@@ -91,6 +94,14 @@ export function MapPoiPage({
     [dayItinerary]
   );
 
+  const countryScopedPois = useMemo(() => {
+    if (!onlyTripCountry || !activeTrip.country_code) return pois;
+    const targetCc = activeTrip.country_code.toLowerCase();
+    return pois.filter(
+      (p) => !p.country_code || p.country_code.toLowerCase() === targetCc
+    );
+  }, [activeTrip.country_code, onlyTripCountry, pois]);
+
   const mapCenter = useMemo(() => {
     if (mappedDayItems.length > 0) {
       return {
@@ -98,18 +109,18 @@ export function MapPoiPage({
         lng: mappedDayItems[0].lng as number,
       };
     }
-    const firstPoi = pois.find((p) => p.lat !== null && p.lng !== null);
+    const firstPoi = countryScopedPois.find((p) => p.lat !== null && p.lng !== null);
     if (firstPoi) {
       return { lat: firstPoi.lat as number, lng: firstPoi.lng as number };
     }
     return DEFAULT_CENTER;
-  }, [mappedDayItems, pois]);
+  }, [countryScopedPois, mappedDayItems]);
 
   const filteredPois = useMemo(() => {
     const base =
       categoryFilter === '全部'
-        ? pois
-        : pois.filter((p) => p.category === categoryFilter);
+        ? countryScopedPois
+        : countryScopedPois.filter((p) => p.category === categoryFilter);
 
     return base.map((poi) => {
       let nearestKm: number | null = null;
@@ -127,7 +138,7 @@ export function MapPoiPage({
       }
       return { poi, nearestKm };
     });
-  }, [pois, categoryFilter, mappedDayItems]);
+  }, [countryScopedPois, categoryFilter, mappedDayItems]);
 
   const handleQuickAdd = async (poi: PoiItem) => {
     const lastSlot = dayItinerary[dayItinerary.length - 1]?.time_slot ?? '14:00';
@@ -156,7 +167,7 @@ export function MapPoiPage({
     });
   };
 
-  const categories = ['全部', '景點', '餐廳', '飲料/甜點'];
+  const categories = ['全部', '景點', '餐廳', '飲料', '購物', '飯店'];
 
   return (
     <div className="space-y-4">
@@ -205,7 +216,10 @@ export function MapPoiPage({
                 gestureHandling="greedy"
                 disableDefaultUI={false}
               >
-                <MapAutoPan center={mapCenter} triggerKey={selectedDay} />
+                <MapAutoPan
+                  center={mapCenter}
+                  triggerKey={`${activeTrip.id}-${selectedDay}`}
+                />
 
                 {mappedDayItems.map((item, idx) => (
                   <AdvancedMarker
@@ -303,12 +317,24 @@ export function MapPoiPage({
 
       {/* POI Explorer List */}
       <section className="space-y-3">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <h2 className="flex items-center gap-1.5 text-sm font-bold text-slate-900">
             <Sparkles className="h-4 w-4 text-amber-500" />
             部落格爬蟲推薦景點池（{filteredPois.length}）
           </h2>
-          <span className="text-[11px] text-slate-500">來源：pois.json</span>
+          <button
+            type="button"
+            onClick={() => setOnlyTripCountry((prev) => !prev)}
+            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition ${
+              onlyTripCountry
+                ? 'border-teal-300 bg-teal-50 text-teal-800'
+                : 'border-slate-200 bg-white text-slate-500'
+            }`}
+          >
+            {onlyTripCountry
+              ? `僅顯示 ${activeTrip.country_code.toUpperCase()}`
+              : '全部國家'}
+          </button>
         </div>
 
         <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
