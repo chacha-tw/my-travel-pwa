@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Camera,
   Check,
@@ -26,6 +26,7 @@ import {
   downloadMarkdownFile,
   generateDailyJournalMarkdown,
 } from '../utils/markdownExport';
+import { getPhotoDisplayUrl } from '../utils/photoUrl';
 
 interface PackingAndPhotosPageProps {
   checklist: ChecklistItem[];
@@ -53,6 +54,8 @@ const CHECKLIST_CATEGORIES: ChecklistCategory[] = [
   '其他',
 ];
 
+const PHOTOS_PER_PAGE = 12;
+
 export function PackingAndPhotosPage({
   checklist,
   itinerary,
@@ -77,10 +80,15 @@ export function PackingAndPhotosPage({
   const [newCategory, setNewCategory] = useState<ChecklistCategory>('證件金錢');
   const [newNote, setNewNote] = useState('');
 
-  // Photos lightbox & export state
+  // Photos lightbox, pagination & export state
   const dayFolder = `Day${selectedDay}`;
-  const [lightboxPhoto, setLightboxPhoto] = useState<DrivePhoto | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [visiblePhotoCount, setVisiblePhotoCount] = useState(PHOTOS_PER_PAGE);
   const [copiedMd, setCopiedMd] = useState(false);
+
+  useEffect(() => {
+    setVisiblePhotoCount(PHOTOS_PER_PAGE);
+  }, [selectedDay]);
 
   const dayList = useMemo(() => {
     const maxDay = Math.max(3, selectedDay, ...itinerary.map((it) => it.day_num || 1));
@@ -384,17 +392,14 @@ export function PackingAndPhotosPage({
             </div>
           </div>
 
-          {/* Photo Grid */}
-          {loadingPhotos ? (
-            <div className="grid grid-cols-2 gap-2.5">
-              <div className="h-40 animate-pulse rounded-2xl bg-slate-200" />
-              <div className="h-40 animate-pulse rounded-2xl bg-slate-200" />
-            </div>
-          ) : dayPhotos.length === 0 ? (
+          {/* Photo Grid (Stale-While-Revalidate + 12-per-page pagination + w480 thumbnails) */}
+          {dayPhotos.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
               <ImageIcon className="mx-auto mb-2 h-8 w-8 text-slate-300" />
               <p className="text-xs font-semibold text-slate-600">
-                Google Drive 的 <code className="font-mono">{dayFolder}</code> 資料夾尚無照片
+                {loadingPhotos
+                  ? `正在載入 ${dayFolder} 相簿...`
+                  : `Google Drive 的 ${dayFolder} 資料夾尚無照片`}
               </p>
               <p className="mt-1 mb-4 text-[11px] text-slate-400">
                 可直接點下方按鈕從手機拍照或選圖上傳，系統會自動建立資料夾。
@@ -409,52 +414,64 @@ export function PackingAndPhotosPage({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-2.5">
-              {dayPhotos.map((photo) => {
-                const linkedTitle = photo.itineraryId
-                  ? itineraryTitleMap.get(photo.itineraryId)
-                  : undefined;
-                return (
-                  <button
-                    key={photo.id}
-                    type="button"
-                    onClick={() => setLightboxPhoto(photo)}
-                    className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 text-left shadow-xs"
-                  >
-                    <img
-                      src={photo.thumbnailUrl}
-                      alt={photo.caption || photo.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                    />
-                    {linkedTitle && (
-                      <span className="absolute left-2 top-2 inline-flex max-w-[85%] items-center gap-1 truncate rounded-full bg-slate-900/75 px-2 py-0.5 text-[10px] font-semibold text-teal-200">
-                        <MapPin className="h-2.5 w-2.5 shrink-0" />
-                        <span className="truncate">{linkedTitle}</span>
-                      </span>
-                    )}
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-2.5">
-                      <p className="truncate text-[11px] font-medium text-white">
-                        {photo.caption || photo.name}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
+            <div className="space-y-3">
+              <div className="grid grid-cols-2 gap-2.5">
+                {dayPhotos.slice(0, visiblePhotoCount).map((photo, idx) => {
+                  const linkedTitle = photo.itineraryId
+                    ? itineraryTitleMap.get(photo.itineraryId)
+                    : undefined;
+                  return (
+                    <button
+                      key={photo.id}
+                      type="button"
+                      onClick={() => setLightboxIndex(idx)}
+                      className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 text-left shadow-xs"
+                    >
+                      <img
+                        src={getPhotoDisplayUrl(photo, 'grid')}
+                        alt={photo.caption || photo.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                      {linkedTitle && (
+                        <span className="absolute left-2 top-2 inline-flex max-w-[85%] items-center gap-1 truncate rounded-full bg-slate-900/75 px-2 py-0.5 text-[10px] font-semibold text-teal-200">
+                          <MapPin className="h-2.5 w-2.5 shrink-0" />
+                          <span className="truncate">{linkedTitle}</span>
+                        </span>
+                      )}
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-2.5">
+                        <p className="truncate text-[11px] font-medium text-white">
+                          {photo.caption || photo.name}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {dayPhotos.length > visiblePhotoCount && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setVisiblePhotoCount((prev) => prev + PHOTOS_PER_PAGE)
+                  }
+                  className="w-full rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-teal-800 shadow-xs hover:bg-teal-50"
+                >
+                  載入更多照片（還有 {dayPhotos.length - visiblePhotoCount} 張）
+                </button>
+              )}
             </div>
           )}
         </div>
       )}
 
-      {lightboxPhoto && (
+      {lightboxIndex !== null && dayPhotos.length > 0 && (
         <PhotoLightboxModal
-          photo={lightboxPhoto}
-          linkedTitle={
-            lightboxPhoto.itineraryId
-              ? itineraryTitleMap.get(lightboxPhoto.itineraryId)
-              : undefined
-          }
-          onClose={() => setLightboxPhoto(null)}
+          photos={dayPhotos}
+          initialIndex={lightboxIndex}
+          getLinkedTitle={(id) => (id ? itineraryTitleMap.get(id) : undefined)}
+          onClose={() => setLightboxIndex(null)}
           onDelete={onDeletePhoto}
         />
       )}

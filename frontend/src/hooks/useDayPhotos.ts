@@ -35,13 +35,31 @@ export function useDayPhotos({
   onError,
 }: UseDayPhotosOptions) {
   const dayFolder = `Day${selectedDay}`;
+  const isAuthenticatedCloud =
+    isGasConfigured() && authState === 'authenticated' && Boolean(passcode);
+
   const [photosByFolder, setPhotosByFolder] = useState<Record<string, DrivePhoto[]>>(
-    () => ({ ...MOCK_PHOTOS_BY_DAY })
+    () => {
+      if (!isAuthenticatedCloud) {
+        return { ...MOCK_PHOTOS_BY_DAY };
+      }
+      const initialCached = loadCachedPhotos<DrivePhoto>('Day1');
+      return initialCached ? { Day1: initialCached } : {};
+    }
   );
-  const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [uploading, setUploading] = useState(false);
 
-  const photos = photosByFolder[dayFolder] ?? [];
+  // Stale-While-Revalidate: 若記憶體還沒有這一天的資料，立刻同步讀取 localStorage 快取（0ms 零閃爍）
+  const cachedForDay =
+    isAuthenticatedCloud && photosByFolder[dayFolder] === undefined
+      ? loadCachedPhotos<DrivePhoto>(dayFolder)
+      : null;
+
+  const photos: DrivePhoto[] =
+    photosByFolder[dayFolder] ??
+    cachedForDay ??
+    (!isAuthenticatedCloud ? (MOCK_PHOTOS_BY_DAY[dayFolder] ?? []) : []);
 
   const refreshPhotos = useCallback(
     async (silent = false) => {
@@ -54,7 +72,15 @@ export function useDayPhotos({
         return;
       }
 
-      setLoading(true);
+      // 先把本機快取寫進 state，避免任何空框閃爍
+      const localCached = loadCachedPhotos<DrivePhoto>(dayFolder);
+      if (localCached) {
+        setPhotosByFolder((prev) =>
+          prev[dayFolder] !== undefined ? prev : { ...prev, [dayFolder]: localCached }
+        );
+      }
+
+      setRefreshing(true);
       try {
         const remote = await fetchDrivePhotosFromGas(dayFolder, passcode);
         setPhotosByFolder((prev) => ({ ...prev, [dayFolder]: remote }));
@@ -64,13 +90,13 @@ export function useDayPhotos({
           onUnauthorized(err.message);
           return;
         }
-        const cached = loadCachedPhotos<DrivePhoto>(dayFolder) ?? [];
-        setPhotosByFolder((prev) => ({ ...prev, [dayFolder]: cached }));
+        const fallback = loadCachedPhotos<DrivePhoto>(dayFolder) ?? [];
+        setPhotosByFolder((prev) => ({ ...prev, [dayFolder]: fallback }));
         if (!silent) {
           onNotify('無法連線相簿，已顯示本機快取照片');
         }
       } finally {
-        setLoading(false);
+        setRefreshing(false);
       }
     },
     [authState, dayFolder, onNotify, onUnauthorized, passcode]
@@ -150,7 +176,6 @@ export function useDayPhotos({
 
   const deletePhoto = useCallback(
     async (photo: DrivePhoto): Promise<void> => {
-      // 樂觀移除
       setPhotosByFolder((prev) => {
         const nextList = (prev[dayFolder] ?? []).filter((p) => p.id !== photo.id);
         if (authState === 'authenticated') {
@@ -190,7 +215,7 @@ export function useDayPhotos({
   return {
     dayFolder,
     photos,
-    loadingPhotos: loading,
+    loadingPhotos: refreshing,
     uploadingPhoto: uploading,
     refreshPhotos,
     uploadPhoto,

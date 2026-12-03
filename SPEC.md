@@ -33,7 +33,7 @@ my-travel-pwa/
 │   │   ├── hooks/              # useTravelData (含離線待同步佇列)、useDayPhotos
 │   │   ├── pages/              # 五大分頁 (行程、地圖與景點池、住宿大字卡、預算記帳、打包與相簿)
 │   │   ├── types/              # TypeScript 核心型別定義
-│   │   └── utils/              # geo.ts、timezone.ts、storage.ts、imageCompress.ts、markdownExport.ts、pwaUpdate.ts
+│   │   └── utils/              # geo.ts、timezone.ts、storage.ts、imageCompress.ts、photoUrl.ts、markdownExport.ts、pwaUpdate.ts
 │   ├── .env.example            # VITE_GAS_API_URL, VITE_GOOGLE_MAPS_API_KEY
 │   ├── package.json
 │   └── vite.config.ts          # 設定 base 路徑與 VitePWA manifest
@@ -172,7 +172,7 @@ my-travel-pwa/
 * [x] 升級 `scraper/scraper_pipeline.py` 相容 Firecrawl Local (Rust v2 API) 與 `uv` 執行流程，加入 Gemini 503/429 自動重試與國別鎖定原文定位，完成實測並產出釜山 62 筆 `pois.json`。
 
 ### Phase 4：Google Drive 每日精選相簿、隨手拍貼圖編輯器與 LINE 晨間推播
-* [x] 實作 PWA 照片前端自動壓縮上傳／刪除、Google Drive 自動建立 `DayN` 資料夾、授權驗證函式（`authorizeDriveWritePermission`）與「一鍵匯出今日遊記 Markdown」。
+* [x] 實作 PWA 照片前端自動壓縮上傳／刪除、Google Drive 自動建立 `DayN` 資料夾、授權驗證函式（`authorizeDriveWritePermission`）、**分級縮圖效能最佳化**（`photoUrl.ts` 依場景載入 `w320`/`w480`/`w1200`、Stale-While-Revalidate 本機快取優先零閃爍、行程卡限 3 張 `+N`、頂部列限 6 張可收合、相簿 12 張分批載入、燈箱左右切換）與「一鍵匯出今日遊記 Markdown」。
 * [x] 實作**隨手拍貼圖與馬賽克編輯器（`PhotoEditorModal.tsx`，純原生 HTML5 Canvas 零依賴）**：
   * **局部馬賽克筆刷**：支援手指／滑鼠塗抹取區塊平均色打碼（保護路人、車牌、房號與護照個資），附可調筆刷大小、格距與多步復原（Undo）。
   * **旅行蓋章與泡泡對話框**：內建郵戳章、必吃推薦、DAY N 日期章、漫畫爆炸框、泡泡對話框與地標貼紙，支援拖曳移動、縮放、旋轉與自訂文字輸入。
