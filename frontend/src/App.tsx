@@ -1,6 +1,15 @@
 import { useState } from 'react';
-import { Cloud, CloudOff, Compass, RefreshCw, Sparkles } from 'lucide-react';
+import {
+  Cloud,
+  CloudOff,
+  Compass,
+  KeyRound,
+  LogOut,
+  RefreshCw,
+  Sparkles,
+} from 'lucide-react';
 import { BottomNav } from './components/BottomNav';
+import { LockScreen } from './components/LockScreen';
 import { useTravelData } from './hooks/useTravelData';
 import { AccommodationsPage } from './pages/AccommodationsPage';
 import { BudgetPage } from './pages/BudgetPage';
@@ -24,10 +33,19 @@ export function App() {
   const {
     data,
     pois,
+    authState,
+    passcode,
+    authError,
+    isUnlocking,
     syncMode,
     isSyncing,
     toast,
     showToast,
+    unlockWithPasscode,
+    enterGuestDemo,
+    openLockScreen,
+    lockAndLogout,
+    handleUnauthorized,
     syncFromCloud,
     createItinerary,
     updateItinerary,
@@ -40,6 +58,17 @@ export function App() {
     toggleChecklistItem,
     deleteChecklistItem,
   } = useTravelData();
+
+  if (authState === 'locked') {
+    return (
+      <LockScreen
+        error={authError}
+        isUnlocking={isUnlocking}
+        onUnlock={unlockWithPasscode}
+        onEnterGuestDemo={enterGuestDemo}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 pb-24">
@@ -60,7 +89,7 @@ export function App() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <span
               className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                 syncMode === 'synced'
@@ -84,18 +113,46 @@ export function App() {
                   : '示範資料'}
             </span>
 
-            <button
-              type="button"
-              onClick={() => void syncFromCloud(false)}
-              disabled={isSyncing}
-              title="重新與 Google Sheets 同步"
-              className="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 disabled:opacity-50"
-              aria-label="重新同步"
-            >
-              <RefreshCw
-                className={`h-4 w-4 ${isSyncing ? 'animate-spin text-teal-700' : ''}`}
-              />
-            </button>
+            {authState === 'authenticated' && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => void syncFromCloud(false)}
+                  disabled={isSyncing}
+                  title="重新與 Google Sheets 同步"
+                  className="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 disabled:opacity-50"
+                  aria-label="重新同步"
+                >
+                  <RefreshCw
+                    className={`h-4 w-4 ${isSyncing ? 'animate-spin text-teal-700' : ''}`}
+                  />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (window.confirm('確定要鎖定登出並清除此裝置的私人行程快取嗎？')) {
+                      lockAndLogout();
+                    }
+                  }}
+                  title="鎖定登出"
+                  className="rounded-xl border border-slate-200 p-2 text-slate-600 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+                  aria-label="鎖定登出"
+                >
+                  <LogOut className="h-4 w-4" />
+                </button>
+              </>
+            )}
+
+            {authState === 'guest' && (
+              <button
+                type="button"
+                onClick={openLockScreen}
+                className="inline-flex items-center gap-1 rounded-xl bg-teal-700 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-teal-800"
+              >
+                <KeyRound className="h-3.5 w-3.5" />
+                解鎖
+              </button>
+            )}
           </div>
         </div>
       </header>
@@ -147,10 +204,13 @@ export function App() {
             accommodations={data.accommodations}
             expenses={data.expenses}
             selectedDay={selectedDay}
+            authState={authState}
+            passcode={passcode}
             onSelectDay={setSelectedDay}
             onCreateChecklist={createChecklistItem}
             onToggleChecklist={toggleChecklistItem}
             onDeleteChecklist={deleteChecklistItem}
+            onUnauthorized={handleUnauthorized}
             onNotify={showToast}
           />
         )}
@@ -158,7 +218,7 @@ export function App() {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-20 inset-x-0 z-40 mx-auto flex max-w-md justify-center px-4 pointer-events-none">
+        <div className="pointer-events-none fixed bottom-20 inset-x-0 z-40 mx-auto flex max-w-md justify-center px-4">
           <div className="rounded-full bg-slate-900/95 px-4 py-2 text-xs font-semibold text-white shadow-lg">
             {toast}
           </div>

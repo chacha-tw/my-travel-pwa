@@ -12,6 +12,16 @@ import type {
 
 const GAS_API_URL = (import.meta.env.VITE_GAS_API_URL ?? '').trim();
 
+export class GasAuthError extends Error {
+  code: string;
+
+  constructor(message: string, code = 'UNAUTHORIZED') {
+    super(message);
+    this.name = 'GasAuthError';
+    this.code = code;
+  }
+}
+
 export function isGasConfigured(): boolean {
   return Boolean(GAS_API_URL && !GAS_API_URL.includes('YOUR_GAS_DEPLOYMENT_ID'));
 }
@@ -86,14 +96,20 @@ function normalizeChecklist(raw: Record<string, unknown>[]): ChecklistItem[] {
   }));
 }
 
-export async function fetchBootstrapFromGas(): Promise<TravelBootstrapData> {
+async function postToGas<TResponse extends { status: string; code?: string; message?: string }>(
+  payload: Record<string, unknown>
+): Promise<TResponse> {
   if (!isGasConfigured()) {
     throw new Error('GAS_NOT_CONFIGURED');
   }
 
-  const separator = GAS_API_URL.includes('?') ? '&' : '?';
-  const response = await fetch(`${GAS_API_URL}${separator}action=getBootstrap`, {
-    method: 'GET',
+  // 統一以 POST + text/plain;charset=utf-8 傳送，避開 CORS OPTIONS 且避免 token 曝光於 URL
+  const response = await fetch(GAS_API_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'text/plain;charset=utf-8',
+    },
+    body: JSON.stringify(payload),
     cache: 'no-store',
   });
 
@@ -101,19 +117,33 @@ export async function fetchBootstrapFromGas(): Promise<TravelBootstrapData> {
     throw new Error(`GAS API 請求失敗 (HTTP ${response.status})`);
   }
 
-  const json = (await response.json()) as {
+  const json = (await response.json()) as TResponse;
+
+  if (json.status === 'unauthorized') {
+    throw new GasAuthError(json.message || '通行碼錯誤或未授權存取', json.code);
+  }
+
+  if (json.status !== 'success') {
+    throw new Error(json.message || 'GAS 回傳錯誤狀態');
+  }
+
+  return json;
+}
+
+export async function fetchBootstrapFromGas(token: string): Promise<TravelBootstrapData> {
+  const json = await postToGas<{
     status: string;
+    code?: string;
     message?: string;
     timestamp?: string;
     itinerary?: Record<string, unknown>[];
     accommodations?: Record<string, unknown>[];
     expenses?: Record<string, unknown>[];
     checklist?: Record<string, unknown>[];
-  };
-
-  if (json.status !== 'success') {
-    throw new Error(json.message || 'GAS 回傳錯誤狀態');
-  }
+  }>({
+    action: 'getBootstrap',
+    token,
+  });
 
   return {
     itinerary: normalizeItinerary(json.itinerary ?? []),
@@ -127,58 +157,40 @@ export async function fetchBootstrapFromGas(): Promise<TravelBootstrapData> {
 export async function mutateGasSheet<T extends Record<string, unknown>>(
   sheet: SheetName,
   action: CrudAction,
-  data: T
+  data: T,
+  token: string
 ): Promise<{ status: string; result?: unknown; message?: string }> {
-  if (!isGasConfigured()) {
+  if (!isGasConfigured() || !token) {
     return { status: 'local_only', result: data };
   }
 
-  // 使用 text/plain;charset=utf-8 以避開 CORS OPTIONS Preflight
-  const response = await fetch(GAS_API_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'text/plain;charset=utf-8',
-    },
-    body: JSON.stringify({ action, sheet, data }),
-  });
-
-  if (!response.ok) {
-    throw new Error(`GAS 寫入失敗 (HTTP ${response.status})`);
-  }
-
-  const json = (await response.json()) as {
+  return postToGas<{
     status: string;
+    code?: string;
     result?: unknown;
     message?: string;
-  };
-  if (json.status !== 'success') {
-    throw new Error(json.message || 'GAS 寫入回應錯誤');
-  }
-  return json;
+  }>({
+    action,
+    sheet,
+    data,
+    token,
+  });
 }
 
-export async function fetchDrivePhotosFromGas(dayFolder: string): Promise<DrivePhoto[]> {
-  if (!isGasConfigured()) {
-    throw new Error('GAS_NOT_CONFIGURED');
-  }
-
-  const separator = GAS_API_URL.includes('?') ? '&' : '?';
-  const url = `${GAS_API_URL}${separator}action=getPhotos&dayFolder=${encodeURIComponent(dayFolder)}`;
-  const response = await fetch(url, { method: 'GET', cache: 'no-store' });
-
-  if (!response.ok) {
-    throw new Error(`無法載入相簿 (HTTP ${response.status})`);
-  }
-
-  const json = (await response.json()) as {
+export async function fetchDrivePhotosFromGas(
+  dayFolder: string,
+  token: string
+): Promise<DrivePhoto[]> {
+  const json = await postToGas<{
     status: string;
+    code?: string;
     message?: string;
     photos?: DrivePhoto[];
-  };
-
-  if (json.status !== 'success') {
-    throw new Error(json.message || 'GAS getPhotos 錯誤');
-  }
+  }>({
+    action: 'getPhotos',
+    dayFolder,
+    token,
+  });
 
   return json.photos ?? [];
 }

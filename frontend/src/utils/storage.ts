@@ -2,6 +2,32 @@ import type { TravelBootstrapData } from '../types/travel';
 
 const CACHE_KEY = 'my_travel_pwa_bootstrap_v1';
 const PHOTOS_CACHE_PREFIX = 'my_travel_pwa_photos_v1_';
+const PASSCODE_KEY = 'my_travel_pwa_passcode_v1';
+
+export function loadPasscode(): string | null {
+  try {
+    const val = localStorage.getItem(PASSCODE_KEY);
+    return val && val.trim() ? val.trim() : null;
+  } catch {
+    return null;
+  }
+}
+
+export function savePasscode(passcode: string): void {
+  try {
+    localStorage.setItem(PASSCODE_KEY, passcode.trim());
+  } catch (err) {
+    console.warn('無法儲存通行碼:', err);
+  }
+}
+
+export function clearPasscode(): void {
+  try {
+    localStorage.removeItem(PASSCODE_KEY);
+  } catch {
+    // ignore
+  }
+}
 
 export function loadCachedBootstrap(): TravelBootstrapData | null {
   try {
@@ -27,6 +53,22 @@ export function saveCachedBootstrap(data: TravelBootstrapData): void {
     localStorage.setItem(CACHE_KEY, JSON.stringify(data));
   } catch (err) {
     console.warn('無法寫入 localStorage 快取:', err);
+  }
+}
+
+export function clearTravelCache(): void {
+  try {
+    localStorage.removeItem(CACHE_KEY);
+    const keysToRemove: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith(PHOTOS_CACHE_PREFIX)) {
+        keysToRemove.push(key);
+      }
+    }
+    keysToRemove.forEach((key) => localStorage.removeItem(key));
+  } catch {
+    // ignore
   }
 }
 

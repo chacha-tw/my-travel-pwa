@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   fetchBootstrapFromGas,
   fetchLocalPois,
+  GasAuthError,
   isGasConfigured,
   mutateGasSheet,
 } from '../api/gasClient';
@@ -15,17 +16,49 @@ import type {
   SheetName,
   TravelBootstrapData,
 } from '../types/travel';
-import { loadCachedBootstrap, saveCachedBootstrap } from '../utils/storage';
+import {
+  clearPasscode,
+  clearTravelCache,
+  loadCachedBootstrap,
+  loadPasscode,
+  saveCachedBootstrap,
+  savePasscode,
+} from '../utils/storage';
 
 export type SyncMode = 'synced' | 'offline' | 'demo';
+export type AuthState = 'demo_unconfigured' | 'locked' | 'guest' | 'authenticated';
+
+const EMPTY_DATA: TravelBootstrapData = {
+  itinerary: [],
+  accommodations: [],
+  expenses: [],
+  checklist: [],
+};
 
 export function useTravelData() {
-  const [data, setData] = useState<TravelBootstrapData>(() => {
-    return loadCachedBootstrap() ?? MOCK_BOOTSTRAP_DATA;
+  const gasEnabled = isGasConfigured();
+
+  const [passcode, setPasscode] = useState<string | null>(() =>
+    gasEnabled ? loadPasscode() : null
+  );
+
+  const [authState, setAuthState] = useState<AuthState>(() => {
+    if (!gasEnabled) return 'demo_unconfigured';
+    return loadPasscode() ? 'authenticated' : 'locked';
   });
+
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [isUnlocking, setIsUnlocking] = useState(false);
+
+  const [data, setData] = useState<TravelBootstrapData>(() => {
+    if (!gasEnabled) return loadCachedBootstrap() ?? MOCK_BOOTSTRAP_DATA;
+    if (loadPasscode()) return loadCachedBootstrap() ?? EMPTY_DATA;
+    return MOCK_BOOTSTRAP_DATA;
+  });
+
   const [pois, setPois] = useState<PoiItem[]>([]);
   const [syncMode, setSyncMode] = useState<SyncMode>(
-    isGasConfigured() ? 'offline' : 'demo'
+    gasEnabled ? 'offline' : 'demo'
   );
   const [isSyncing, setIsSyncing] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -37,28 +70,114 @@ export function useTravelData() {
     }, 2800);
   }, []);
 
-  const persist = useCallback((next: TravelBootstrapData) => {
-    setData(next);
-    saveCachedBootstrap(next);
+  const persist = useCallback(
+    (next: TravelBootstrapData) => {
+      setData(next);
+      // 訪客示範模式不覆寫個人離線快取
+      if (authState !== 'guest') {
+        saveCachedBootstrap(next);
+      }
+    },
+    [authState]
+  );
+
+  const handleUnauthorized = useCallback(
+    (message?: string) => {
+      clearPasscode();
+      clearTravelCache();
+      setPasscode(null);
+      setAuthState('locked');
+      setSyncMode('offline');
+      setData(EMPTY_DATA);
+      setAuthError(message || '通行碼已失效或錯誤，請重新解鎖');
+    },
+    []
+  );
+
+  const unlockWithPasscode = useCallback(
+    async (candidate: string): Promise<boolean> => {
+      const trimmed = candidate.trim();
+      if (!trimmed) {
+        setAuthError('請輸入解鎖通行碼');
+        return false;
+      }
+
+      setIsUnlocking(true);
+      setAuthError(null);
+      try {
+        const remote = await fetchBootstrapFromGas(trimmed);
+        savePasscode(trimmed);
+        setPasscode(trimmed);
+        saveCachedBootstrap(remote);
+        setData(remote);
+        setAuthState('authenticated');
+        setSyncMode('synced');
+        showToast('解鎖成功，已載入你的私人行程資料');
+        return true;
+      } catch (err) {
+        if (err instanceof GasAuthError) {
+          setAuthError(err.message);
+        } else {
+          setAuthError('無法連線至 GAS 伺服器，請檢查網路或確認 GAS 已部署最新版 Code.gs');
+        }
+        return false;
+      } finally {
+        setIsUnlocking(false);
+      }
+    },
+    [showToast]
+  );
+
+  const enterGuestDemo = useCallback(() => {
+    setAuthError(null);
+    setAuthState('guest');
+    setSyncMode('demo');
+    setData(MOCK_BOOTSTRAP_DATA);
+    showToast('已進入訪客示範模式（所有操作僅為本機假資料）');
+  }, [showToast]);
+
+  const openLockScreen = useCallback(() => {
+    setAuthError(null);
+    setAuthState('locked');
   }, []);
+
+  const lockAndLogout = useCallback(() => {
+    clearPasscode();
+    clearTravelCache();
+    setPasscode(null);
+    setData(EMPTY_DATA);
+    setAuthError(null);
+    setAuthState('locked');
+    setSyncMode('offline');
+    showToast('已登出並清除此裝置的私人行程快取');
+  }, [showToast]);
 
   const syncFromCloud = useCallback(
     async (silent = false) => {
-      if (!isGasConfigured()) {
+      if (!gasEnabled || authState !== 'authenticated' || !passcode) {
         setSyncMode('demo');
         if (!silent) {
-          showToast('目前為示範模式（設定 VITE_GAS_API_URL 後即連線 Google Sheets）');
+          showToast(
+            authState === 'guest'
+              ? '目前為訪客示範模式，請先解鎖以同步個人 Google Sheets'
+              : '目前為示範模式（設定 VITE_GAS_API_URL 後即連線 Google Sheets）'
+          );
         }
         return;
       }
 
       setIsSyncing(true);
       try {
-        const remote = await fetchBootstrapFromGas();
-        persist(remote);
+        const remote = await fetchBootstrapFromGas(passcode);
+        setData(remote);
+        saveCachedBootstrap(remote);
         setSyncMode('synced');
         if (!silent) showToast('已與 Google Sheets 同步最新資料');
       } catch (err) {
+        if (err instanceof GasAuthError) {
+          handleUnauthorized(err.message);
+          return;
+        }
         console.warn('GAS 同步失敗，改用離線快取:', err);
         setSyncMode('offline');
         if (!silent) showToast('網路或 API 無法連線，已切換至離線快取模式');
@@ -66,13 +185,15 @@ export function useTravelData() {
         setIsSyncing(false);
       }
     },
-    [persist, showToast]
+    [authState, gasEnabled, handleUnauthorized, passcode, showToast]
   );
 
   useEffect(() => {
-    void syncFromCloud(true);
+    if (authState === 'authenticated') {
+      void syncFromCloud(true);
+    }
     void fetchLocalPois().then(setPois).catch(() => setPois([]));
-  }, [syncFromCloud]);
+  }, [authState, syncFromCloud]);
 
   const syncMutation = useCallback(
     async (
@@ -80,17 +201,21 @@ export function useTravelData() {
       action: 'create' | 'update' | 'delete',
       payload: Record<string, unknown>
     ) => {
-      if (!isGasConfigured()) return;
+      if (!gasEnabled || authState !== 'authenticated' || !passcode) return;
       try {
-        await mutateGasSheet(sheet, action, payload);
+        await mutateGasSheet(sheet, action, payload, passcode);
         setSyncMode('synced');
       } catch (err) {
+        if (err instanceof GasAuthError) {
+          handleUnauthorized(err.message);
+          return;
+        }
         console.warn('雲端寫入失敗，保留本地快取:', err);
         setSyncMode('offline');
         showToast('已暫存於本機（離線狀態，稍後可重新同步）');
       }
     },
-    [showToast]
+    [authState, gasEnabled, handleUnauthorized, passcode, showToast]
   );
 
   // --- Itinerary CRUD ---
@@ -237,10 +362,19 @@ export function useTravelData() {
   return {
     data,
     pois,
+    authState,
+    passcode,
+    authError,
+    isUnlocking,
     syncMode,
     isSyncing,
     toast,
     showToast,
+    unlockWithPasscode,
+    enterGuestDemo,
+    openLockScreen,
+    lockAndLogout,
+    handleUnauthorized,
     syncFromCloud,
     createItinerary,
     updateItinerary,

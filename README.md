@@ -41,3 +41,10 @@ python scraper_pipeline.py
 推送至 `main` 分支時，GitHub Actions 會自動執行 `frontend` 建置並部署至 GitHub Pages。請在 Repository **Settings → Secrets and variables → Actions** 中設定：
 - `VITE_GAS_API_URL`
 - `VITE_GOOGLE_MAPS_API_KEY`
+
+### 私人資料保護（Passcode 驗證）
+為避免公開的 GitHub Pages 暴露個人 Google Sheets 與 Drive 照片：
+1. 請將最新版 [gas/Code.gs](./gas/Code.gs) 貼入 Apps Script 並更新部署。
+2. 於 GAS **專案設定 → 指令碼屬性** 新增 `APP_PASSCODE`（自訂專屬通行碼）。
+3. 打開 PWA 時會顯示解鎖畫面：輸入正確通行碼後可同步個人資料（並快取於本機供離線使用）；未輸入通行碼的訪客僅能點擊「訪客示範模式」檢視假資料。
+

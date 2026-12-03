@@ -12,8 +12,9 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { fetchDrivePhotosFromGas, isGasConfigured } from '../api/gasClient';
+import { fetchDrivePhotosFromGas, GasAuthError, isGasConfigured } from '../api/gasClient';
 import { MOCK_PHOTOS_BY_DAY } from '../data/mockData';
+import type { AuthState } from '../hooks/useTravelData';
 import type {
   AccommodationItem,
   ChecklistCategory,
@@ -34,10 +35,13 @@ interface PackingAndPhotosPageProps {
   accommodations: AccommodationItem[];
   expenses: ExpenseItem[];
   selectedDay: number;
+  authState: AuthState;
+  passcode: string | null;
   onSelectDay: (day: number) => void;
   onCreateChecklist: (item: Omit<ChecklistItem, 'id'>) => Promise<void>;
   onToggleChecklist: (item: ChecklistItem) => Promise<void>;
   onDeleteChecklist: (id: string) => Promise<void>;
+  onUnauthorized: (message?: string) => void;
   onNotify: (msg: string) => void;
 }
 
@@ -55,10 +59,13 @@ export function PackingAndPhotosPage({
   accommodations,
   expenses,
   selectedDay,
+  authState,
+  passcode,
   onSelectDay,
   onCreateChecklist,
   onToggleChecklist,
   onDeleteChecklist,
+  onUnauthorized,
   onNotify,
 }: PackingAndPhotosPageProps) {
   const [subTab, setSubTab] = useState<'packing' | 'photos'>('packing');
@@ -94,20 +101,24 @@ export function PackingAndPhotosPage({
   const loadPhotos = useCallback(async () => {
     setLoadingPhotos(true);
     try {
-      if (!isGasConfigured()) {
+      if (!isGasConfigured() || authState !== 'authenticated' || !passcode) {
         setPhotos(MOCK_PHOTOS_BY_DAY[dayFolder] ?? []);
         return;
       }
-      const remote = await fetchDrivePhotosFromGas(dayFolder);
+      const remote = await fetchDrivePhotosFromGas(dayFolder, passcode);
       setPhotos(remote);
       saveCachedPhotos(dayFolder, remote);
-    } catch {
+    } catch (err) {
+      if (err instanceof GasAuthError) {
+        onUnauthorized(err.message);
+        return;
+      }
       const cached = loadCachedPhotos<DrivePhoto>(dayFolder);
-      setPhotos(cached ?? MOCK_PHOTOS_BY_DAY[dayFolder] ?? []);
+      setPhotos(cached ?? []);
     } finally {
       setLoadingPhotos(false);
     }
-  }, [dayFolder]);
+  }, [authState, dayFolder, onUnauthorized, passcode]);
 
   useEffect(() => {
     if (subTab === 'photos') {

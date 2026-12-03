@@ -1,20 +1,22 @@
 /**
  * 自助旅行 PWA 後端 API (Google Apps Script)
  * 功能：
- * 1. 讀取與寫入 Google Sheets (Itinerary, Accommodations, Expenses, Checklist, POI_Pool)
- * 2. 讀取 Google Drive 指定日期資料夾內的精選照片縮圖
- * 3. 每日早晨透過 LINE Messaging API 推播當日行程、住宿與花費摘要
+ * 1. 通行碼驗證 (APP_PASSCODE)：保護所有 Google Sheets 與 Drive 資料不被公開存取
+ * 2. 讀取與寫入 Google Sheets (Itinerary, Accommodations, Expenses, Checklist, POI_Pool)
+ * 3. 讀取 Google Drive 指定日期資料夾內的精選照片縮圖
+ * 4. 每日早晨透過 LINE Messaging API 推播當日行程、住宿與花費摘要
  *
  * 【設定步驟】
  * 1. 在 Google Sheets 擴充功能開啟 Apps Script，貼上本程式碼。
  * 2. 點擊左側「專案設定 (齒輪)」->「指令碼屬性 (Script Properties)」，新增以下屬性：
- *    - DRIVE_ROOT_FOLDER_ID : 存放每日照片資料夾的 Google Drive 根資料夾 ID
+ *    - APP_PASSCODE              : 你的專屬解鎖通行碼（必填，未設定將拒絕所有外部 API 請求）
+ *    - DRIVE_ROOT_FOLDER_ID      : 存放每日照片資料夾的 Google Drive 根資料夾 ID
  *    - LINE_CHANNEL_ACCESS_TOKEN : LINE Developers 取得的 Channel Access Token
- *    - LINE_USER_ID : 你的個人 LINE User ID (用於接收推播)
- * 3. 點擊右上角「部署」->「新增部署作業」-> 類型選「網頁應用程式 (Web App)」：
+ *    - LINE_USER_ID              : 你的個人 LINE User ID (用於接收推播)
+ * 3. 點擊右上角「部署」->「新增部署作業」（或「管理部署作業」更新版本）-> 類型選「網頁應用程式 (Web App)」：
  *    - 執行身分：我 (Me)
  *    - 誰可以存取：所有人 (Anyone)
- * 4. 複製產生的 Web App URL 填入前端 .env 的 VITE_GAS_API_URL。
+ * 4. 複製產生的 Web App URL（/exec 結尾）填入前端 .env.local 與 GitHub Secrets 的 VITE_GAS_API_URL。
  */
 
 const SHEET_NAMES = {
@@ -26,26 +28,64 @@ const SHEET_NAMES = {
 };
 
 // ==========================================
-// 1. HTTP GET 處理 (讀取資料與照片)
+// 0. 通行碼驗證 (Fail-Closed 安全機制)
+// ==========================================
+function verifyPasscode_(providedToken) {
+  const props = PropertiesService.getScriptProperties();
+  const expected = (props.getProperty('APP_PASSCODE') || '').trim();
+
+  if (!expected) {
+    return {
+      ok: false,
+      code: 'PASSCODE_NOT_CONFIGURED',
+      message: 'GAS 尚未設定指令碼屬性 APP_PASSCODE，已拒絕存取以保護資料安全。',
+    };
+  }
+
+  const candidate = String(providedToken || '').trim();
+  if (!safeEqual_(expected, candidate)) {
+    return {
+      ok: false,
+      code: 'INVALID_PASSCODE',
+      message: '通行碼錯誤或未授權存取',
+    };
+  }
+
+  return { ok: true };
+}
+
+function safeEqual_(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+// ==========================================
+// 1. HTTP GET 處理 (保留相容性，同樣強制驗證 token)
 // ==========================================
 function doGet(e) {
   const action = (e && e.parameter && e.parameter.action) || 'getBootstrap';
+  const token = (e && e.parameter && e.parameter.token) || '';
+
+  const auth = verifyPasscode_(token);
+  if (!auth.ok) {
+    return jsonResponse_({
+      status: 'unauthorized',
+      code: auth.code,
+      message: auth.message,
+    });
+  }
 
   try {
     if (action === 'getBootstrap') {
-      const payload = {
-        status: 'success',
-        timestamp: new Date().toISOString(),
-        itinerary: readSheetAsObjects_(SHEET_NAMES.ITINERARY),
-        accommodations: readSheetAsObjects_(SHEET_NAMES.ACCOMMODATIONS),
-        expenses: readSheetAsObjects_(SHEET_NAMES.EXPENSES),
-        checklist: readSheetAsObjects_(SHEET_NAMES.CHECKLIST),
-      };
-      return jsonResponse_(payload);
+      return jsonResponse_(buildBootstrapPayload_());
     }
 
     if (action === 'getPhotos') {
-      const dayFolder = e.parameter.dayFolder || 'Day1';
+      const dayFolder = (e && e.parameter && e.parameter.dayFolder) || 'Day1';
       const photos = getDrivePhotosByDayFolder_(dayFolder);
       return jsonResponse_({
         status: 'success',
@@ -61,7 +101,8 @@ function doGet(e) {
 }
 
 // ==========================================
-// 2. HTTP POST 處理 (通用資料表 CRUD)
+// 2. HTTP POST 處理 (安全讀取 + 通用資料表 CRUD)
+//    前端統一使用 POST + text/plain 傳遞 JSON（避免 CORS Preflight 且不讓 token 曝光於 URL）
 // ==========================================
 function doPost(e) {
   try {
@@ -70,7 +111,37 @@ function doPost(e) {
     }
 
     const request = JSON.parse(e.postData.contents);
-    const action = request.action; // 'create' | 'update' | 'delete'
+    const auth = verifyPasscode_(request.token);
+    if (!auth.ok) {
+      return jsonResponse_({
+        status: 'unauthorized',
+        code: auth.code,
+        message: auth.message,
+      });
+    }
+
+    const action = request.action;
+
+    // 安全讀取操作（透過 POST Body 傳遞 token）
+    if (action === 'getBootstrap') {
+      return jsonResponse_(buildBootstrapPayload_());
+    }
+
+    if (action === 'getPhotos') {
+      const dayFolder = request.dayFolder || 'Day1';
+      const photos = getDrivePhotosByDayFolder_(dayFolder);
+      return jsonResponse_({
+        status: 'success',
+        dayFolder: dayFolder,
+        photos: photos,
+      });
+    }
+
+    if (action === 'verifyAuth') {
+      return jsonResponse_({ status: 'success', authenticated: true });
+    }
+
+    // 通用資料表 CRUD 操作
     const sheetName = request.sheet; // 'Itinerary' | 'Accommodations' | 'Expenses' | 'Checklist'
     const data = request.data || {};
 
@@ -93,6 +164,17 @@ function doPost(e) {
   } catch (err) {
     return jsonResponse_({ status: 'error', message: err.toString() });
   }
+}
+
+function buildBootstrapPayload_() {
+  return {
+    status: 'success',
+    timestamp: new Date().toISOString(),
+    itinerary: readSheetAsObjects_(SHEET_NAMES.ITINERARY),
+    accommodations: readSheetAsObjects_(SHEET_NAMES.ACCOMMODATIONS),
+    expenses: readSheetAsObjects_(SHEET_NAMES.EXPENSES),
+    checklist: readSheetAsObjects_(SHEET_NAMES.CHECKLIST),
+  };
 }
 
 // ==========================================

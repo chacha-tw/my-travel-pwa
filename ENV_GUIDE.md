@@ -78,6 +78,7 @@ GEMINI_API_KEY=你的_GEMINI_API_KEY
 
 ### C. Google Apps Script 指令碼屬性 (`專案設定` -> `指令碼屬性`)
 請在 GAS 後台新增以下四組 Key-Value 屬性：
+* `APP_PASSCODE`：**前端解鎖與 API 存取通行碼（必填）**，建議設 8 碼以上英數混合；未設定時 GAS 會拒絕所有外部存取以保護個人資料
 * `DRIVE_ROOT_FOLDER_ID`：存放每日照片資料夾的 Google Drive 根資料夾 ID（網址 `/folders/` 後方字串）
 * `LINE_CHANNEL_ACCESS_TOKEN`：LINE Developers Messaging API 頁面核發的長字串 Token
 * `LINE_USER_ID`：LINE Developers Basic settings 頁面最下方的 `U` 開頭 33 碼 User ID
