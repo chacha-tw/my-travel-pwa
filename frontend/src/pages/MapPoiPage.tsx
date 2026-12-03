@@ -1,5 +1,12 @@
-import { useMemo, useState } from 'react';
-import { APIProvider, InfoWindow, Map as GoogleMap, Marker } from '@vis.gl/react-google-maps';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  AdvancedMarker,
+  APIProvider,
+  InfoWindow,
+  Map as GoogleMap,
+  Pin,
+  useMap,
+} from '@vis.gl/react-google-maps';
 import {
   Compass,
   ExternalLink,
@@ -26,11 +33,31 @@ interface MapPoiPageProps {
 }
 
 const GOOGLE_MAPS_API_KEY = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY ?? '').trim();
+const GOOGLE_MAPS_MAP_ID =
+  (import.meta.env.VITE_GOOGLE_MAPS_MAP_ID ?? '').trim() || 'DEMO_MAP_ID';
 const HAS_MAPS_KEY = Boolean(
   GOOGLE_MAPS_API_KEY && !GOOGLE_MAPS_API_KEY.includes('YOUR_GOOGLE_MAPS_API_KEY')
 );
 
 const DEFAULT_CENTER = { lat: 35.1587, lng: 129.1604 };
+
+function MapAutoPan({
+  center,
+  triggerKey,
+}: {
+  center: { lat: number; lng: number };
+  triggerKey: number;
+}) {
+  const map = useMap();
+  useEffect(() => {
+    if (map) {
+      map.panTo(center);
+    }
+    // Only auto-pan when switching day so user can freely drag/zoom the map
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map, triggerKey]);
+  return null;
+}
 
 type SelectedPin =
   | { type: 'itinerary'; item: ItineraryItem }
@@ -173,34 +200,44 @@ export function MapPoiPage({
             <APIProvider apiKey={GOOGLE_MAPS_API_KEY}>
               <GoogleMap
                 defaultCenter={mapCenter}
-                center={mapCenter}
-                defaultZoom={13}
+                defaultZoom={12}
+                mapId={GOOGLE_MAPS_MAP_ID}
                 gestureHandling="greedy"
                 disableDefaultUI={false}
               >
+                <MapAutoPan center={mapCenter} triggerKey={selectedDay} />
+
                 {mappedDayItems.map((item, idx) => (
-                  <Marker
+                  <AdvancedMarker
                     key={item.id}
                     position={{ lat: item.lat as number, lng: item.lng as number }}
-                    label={{
-                      text: String(idx + 1),
-                      color: '#ffffff',
-                      fontWeight: 'bold',
-                    }}
-                    icon="https://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+                    title={`${item.time_slot} ${item.title}`}
                     onClick={() => setSelectedPin({ type: 'itinerary', item })}
-                  />
+                  >
+                    <Pin
+                      background="#2563eb"
+                      borderColor="#1d4ed8"
+                      glyphColor="#ffffff"
+                      glyph={String(idx + 1)}
+                    />
+                  </AdvancedMarker>
                 ))}
 
                 {filteredPois
                   .filter(({ poi }) => poi.lat !== null && poi.lng !== null)
                   .map(({ poi }) => (
-                    <Marker
+                    <AdvancedMarker
                       key={poi.id}
                       position={{ lat: poi.lat as number, lng: poi.lng as number }}
-                      icon="https://maps.google.com/mapfiles/ms/icons/orange-dot.png"
+                      title={poi.name}
                       onClick={() => setSelectedPin({ type: 'poi', item: poi })}
-                    />
+                    >
+                      <Pin
+                        background="#f97316"
+                        borderColor="#c2410c"
+                        glyphColor="#ffffff"
+                      />
+                    </AdvancedMarker>
                   ))}
 
                 {selectedPin &&
