@@ -316,8 +316,22 @@ export function useTravelData() {
     if (authState === 'authenticated') {
       void syncFromCloud(true);
     }
-    void fetchLocalPois().then(setPois).catch(() => setPois([]));
   }, [authState, syncFromCloud]);
+
+  // 切換旅程時只載入該旅程專屬的景點池 data/pois/{tripId}.json，完全隔離不混雜
+  useEffect(() => {
+    let cancelled = false;
+    void fetchLocalPois(activeTrip.id)
+      .then((list) => {
+        if (!cancelled) setPois(list);
+      })
+      .catch(() => {
+        if (!cancelled) setPois([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTrip.id]);
 
   useEffect(() => {
     if (!gasEnabled || authState !== 'authenticated' || !passcode) return;

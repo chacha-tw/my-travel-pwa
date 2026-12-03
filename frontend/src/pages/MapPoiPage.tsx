@@ -73,7 +73,6 @@ export function MapPoiPage({
   onAddPoiToDay,
 }: MapPoiPageProps) {
   const [categoryFilter, setCategoryFilter] = useState<string>('全部');
-  const [onlyTripCountry, setOnlyTripCountry] = useState<boolean>(true);
   const [selectedPin, setSelectedPin] = useState<SelectedPin | null>(null);
 
   const dayList = useMemo(() => {
@@ -94,14 +93,6 @@ export function MapPoiPage({
     [dayItinerary]
   );
 
-  const countryScopedPois = useMemo(() => {
-    if (!onlyTripCountry || !activeTrip.country_code) return pois;
-    const targetCc = activeTrip.country_code.toLowerCase();
-    return pois.filter(
-      (p) => !p.country_code || p.country_code.toLowerCase() === targetCc
-    );
-  }, [activeTrip.country_code, onlyTripCountry, pois]);
-
   const mapCenter = useMemo(() => {
     if (mappedDayItems.length > 0) {
       return {
@@ -109,18 +100,18 @@ export function MapPoiPage({
         lng: mappedDayItems[0].lng as number,
       };
     }
-    const firstPoi = countryScopedPois.find((p) => p.lat !== null && p.lng !== null);
+    const firstPoi = pois.find((p) => p.lat !== null && p.lng !== null);
     if (firstPoi) {
       return { lat: firstPoi.lat as number, lng: firstPoi.lng as number };
     }
     return DEFAULT_CENTER;
-  }, [countryScopedPois, mappedDayItems]);
+  }, [pois, mappedDayItems]);
 
   const filteredPois = useMemo(() => {
     const base =
       categoryFilter === '全部'
-        ? countryScopedPois
-        : countryScopedPois.filter((p) => p.category === categoryFilter);
+        ? pois
+        : pois.filter((p) => p.category === categoryFilter);
 
     return base.map((poi) => {
       let nearestKm: number | null = null;
@@ -138,7 +129,7 @@ export function MapPoiPage({
       }
       return { poi, nearestKm };
     });
-  }, [countryScopedPois, categoryFilter, mappedDayItems]);
+  }, [pois, categoryFilter, mappedDayItems]);
 
   const handleQuickAdd = async (poi: PoiItem) => {
     const lastSlot = dayItinerary[dayItinerary.length - 1]?.time_slot ?? '14:00';
@@ -320,21 +311,11 @@ export function MapPoiPage({
         <div className="flex items-center justify-between gap-2">
           <h2 className="flex items-center gap-1.5 text-sm font-bold text-slate-900">
             <Sparkles className="h-4 w-4 text-amber-500" />
-            部落格爬蟲推薦景點池（{filteredPois.length}）
+            {activeTrip.destination || activeTrip.name} 推薦景點池（{filteredPois.length}）
           </h2>
-          <button
-            type="button"
-            onClick={() => setOnlyTripCountry((prev) => !prev)}
-            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition ${
-              onlyTripCountry
-                ? 'border-teal-300 bg-teal-50 text-teal-800'
-                : 'border-slate-200 bg-white text-slate-500'
-            }`}
-          >
-            {onlyTripCountry
-              ? `僅顯示 ${activeTrip.country_code.toUpperCase()}`
-              : '全部國家'}
-          </button>
+          <span className="font-mono text-[11px] text-slate-400">
+            pois/{activeTrip.id}.json
+          </span>
         </div>
 
         <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
@@ -355,8 +336,14 @@ export function MapPoiPage({
         </div>
 
         {filteredPois.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-xs text-slate-500">
-            尚無符合條件的推薦景點，請執行 <code className="font-mono">scraper/scraper_pipeline.py</code> 產生景點資料。
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-xs leading-relaxed text-slate-500">
+            此旅程尚未建立專屬景點池（或此分類無符合項目）。
+            <br />
+            可執行{' '}
+            <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-700">
+              scraper_pipeline.py --trip {activeTrip.id} --urls urls_xxx.txt
+            </code>{' '}
+            產生專屬景點資料。
           </div>
         ) : (
           <div className="space-y-2.5">

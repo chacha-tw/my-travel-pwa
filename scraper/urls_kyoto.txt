@@ -1,5 +1,5 @@
 # 🇯🇵 日本京都自由行攻略網址清單
-# 執行方式：uv run --with-requirements requirements.txt scraper_pipeline.py --urls urls_kyoto.txt
+# 執行方式：uv run --with-requirements requirements.txt scraper_pipeline.py --trip trip-kyoto-2026 --urls urls_kyoto.txt
 https://osaka.letsgojp.com/archives/344905/
 https://bobbytravel.tw/kyoto-travel/
 https://rebecca1003.pixnet.net/blog/posts/10350179624

@@ -305,9 +305,11 @@ export async function deleteDrivePhotoFromGas(
   });
 }
 
-export async function fetchLocalPois(): Promise<PoiItem[]> {
+export async function fetchLocalPois(tripId: string): Promise<PoiItem[]> {
+  if (!tripId) return [];
   const baseUrl = import.meta.env.BASE_URL || '/';
-  const response = await fetch(`${baseUrl}data/pois.json`);
+  const safeId = encodeURIComponent(tripId);
+  const response = await fetch(`${baseUrl}data/pois/${safeId}.json`);
   if (!response.ok) {
     return [];
   }

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "poi-jp-kyoto-01",
+    "name": "% Arabica 京都東山店",
+    "local_name": "% Arabica 京都東山",
+    "english_name": "% Arabica Kyoto Higashiyama",
+    "city_or_area": "京都東山",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "飲料",
+    "summary": "八坂之塔旁人氣網美咖啡廳，必喝京都拿鐵配古街景",
+    "recommended_items": [
+      "Kyoto Latte",
+      "西班牙拿鐵"
+    ],
+    "estimated_stay_minutes": 40,
+    "lat": 34.99854,
+    "lng": 135.77932,
+    "mention_count": 3,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%20%25%20Arabica%20%E6%9D%B1%E5%B1%B1%E5%BA%97",
+    "sources": []
+  },
+  {
+    "id": "poi-jp-kyoto-02",
+    "name": "中村藤吉 京都駅店",
+    "local_name": "中村藤吉 京都駅店",
+    "english_name": "Nakamura Tokichi Kyoto Station",
+    "city_or_area": "京都車站",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "飲料",
+    "summary": "宇治老字號抹茶專賣店，生茶果凍與抹茶聖代必吃",
+    "recommended_items": [
+      "生茶ゼリイ抹茶",
+      "抹茶蕎麥麵"
+    ],
+    "estimated_stay_minutes": 60,
+    "lat": 34.98585,
+    "lng": 135.75877,
+    "mention_count": 3,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%9D%91%E8%97%A4%E5%90%89%20%E4%BA%AC%E9%83%BD%E9%A7%85%E5%BA%97",
+    "sources": []
+  },
+  {
+    "id": "poi-jp-kyoto-03",
+    "name": "八坂神社",
+    "local_name": "八坂神社",
+    "english_name": "Yasaka Shrine",
+    "city_or_area": "京都祇園",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "24小時開放的京都指標神社，夜間提燈點燈氣氛絕佳",
+    "recommended_items": [
+      "舞殿提燈夜景",
+      "美御前社美容水"
+    ],
+    "estimated_stay_minutes": 45,
+    "lat": 35.00366,
+    "lng": 135.77855,
+    "mention_count": 2,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%20%E5%85%AB%E5%9D%82%E7%A5%9E%E7%A4%BE",
+    "sources": []
+  },
+  {
+    "id": "poi-jp-kyoto-04",
+    "name": "新京極商店街＆寺町京極",
+    "local_name": "新京極商店街",
+    "english_name": "Shinkyogoku Shopping Street",
+    "city_or_area": "京都河原町",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "購物",
+    "summary": "有遮雨棚的京都核心購物商店街，藥妝、伴手禮與扭蛋一應俱全",
+    "recommended_items": [
+      "藥妝免稅採買",
+      "京漬物伴手禮"
+    ],
+    "estimated_stay_minutes": 90,
+    "lat": 35.00521,
+    "lng": 135.76758,
+    "mention_count": 2,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%20%E6%96%B0%E4%BA%AC%E6%A5%B5%E5%95%86%E5%BA%97%E8%A1%97",
+    "sources": []
+  }
+]

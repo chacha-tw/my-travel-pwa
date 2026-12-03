@@ -8,7 +8,7 @@
 * **地圖與導航**：**Google Maps JavaScript API (`@vis.gl/react-google-maps` `AdvancedMarker`)**（依旅程國別自動篩選景點池與距離估算）＋ **Google Maps URL Scheme**（可讀地名與自動起點導航）。
 * **後端 / BFF (Backend for Frontend)**：**Google Apps Script (GAS)** 部署為 Web App，強制 `APP_PASSCODE` 驗證，提供多旅程 JSON API 並處理定時排程。
 * **資料庫 (Database)**：**Google Sheets**（6 張核心資料表：`Trips` 總表＋以 `trip_id` 隔離的 4 張業務表＋`POI_Pool`）。
-* **爬蟲與資料萃取管線**：本機執行 **Python (`uv`) + Firecrawl Local (Rust v2 API) + Gemini API (Structured Outputs) + Nominatim Geocoding**，支援分類 `景點 / 餐廳 / 飲料 / 購物 / 飯店 / 交通/其他` 與多國合併去重（`pois.json`）。
+* **爬蟲與資料萃取管線**：本機執行 **Python (`uv`) + Firecrawl Local (Rust v2 API) + Gemini API (Structured Outputs) + Nominatim Geocoding**，支援分類 `景點 / 餐廳 / 飲料 / 購物 / 飯店 / 交通/其他`，並依旅程 ID 獨立輸出至 `public/data/pois/{trip_id}.json`。
 * **每日精選照片與隨手拍貼圖**：**Google Drive 特定資料夾**（依 `{tripId}/DayN` 分層自動建立子資料夾；PWA 前端透過 HTML5 `<canvas>` 支援局部馬賽克打碼、旅行蓋章與自訂文字泡泡對話框後自動壓縮上傳）。
 * **通知推播**：**LINE Messaging API**（由 GAS 定時觸發器每日早晨自動依當日日期對應旅程，發送當日行程、住宿與**該趟旅程**累積預算摘要，另附 `testLineBriefing` 測試函式）。
 
@@ -24,7 +24,9 @@ my-travel-pwa/
 ├── frontend/                   # 前端 React PWA 專案根目錄
 │   ├── public/
 │   │   ├── data/
-│   │   │   └── pois.json       # 由 Python 爬蟲管線產出的景點池資料庫 (含經緯度)
+│   │   │   └── pois/
+│   │   │       ├── trip-busan-2026.json   # 釜山旅程專屬景點池 (含經緯度)
+│   │   │       └── trip-kyoto-2026.json   # 京都旅程專屬景點池 (含經緯度)
 │   │   └── icons/              # PWA 應用程式圖示 (192x192, 512x512)
 │   ├── src/
 │   │   ├── api/                # 串接 GAS Web App 的 POST/token fetch 封裝

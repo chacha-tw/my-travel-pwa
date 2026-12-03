@@ -1,16 +1,16 @@
 """
-自助旅行景點萃取管線 v2.0 (Firecrawl Local v2 + Gemini Structured Outputs + Nominatim Geocoding)
+自助旅行景點萃取管線 v2.1 (Firecrawl Local v2 + Gemini Structured Outputs + Nominatim Geocoding)
 
+每趟旅程獨立產出專屬景點池：../frontend/public/data/pois/{trip_id}.json
 支援分類：景點 / 餐廳 / 飲料 / 購物 / 飯店 / 交通/其他
-支援多國合併：預設會與既有的 ../frontend/public/data/pois.json 合併去重（保留舊國家景點），
-若想清空重建可加上 `--replace` 參數。
 
 執行方式（推薦搭配 Firecrawl Local Rust 版與 uv）：
 1. 複製 .env.example 為 .env 並填入 GEMINI_API_KEY（FIRECRAWL_API_KEY=fc-local-dev 免申請）
 2. 終端機 1 啟動本機抓取服務：firecrawl-local serve
-3. 終端機 2 執行爬蟲管線：
-   - 合併新文章至現有景點池（預設）：uv run --with-requirements requirements.txt scraper_pipeline.py
-   - 整份清空重新產生：uv run --with-requirements requirements.txt scraper_pipeline.py --replace
+3. 終端機 2 指定旅程 ID 與網址清單執行爬蟲（只覆寫該旅程自己的景點池，不影響其他旅程）：
+   - 爬京都：uv run --with-requirements requirements.txt scraper_pipeline.py --trip trip-kyoto-2026 --urls urls_kyoto.txt
+   - 爬釜山：uv run --with-requirements requirements.txt scraper_pipeline.py --trip trip-busan-2026 --urls urls_busan.txt
+   - 若想在「同一趟旅程」追加新文章而非覆寫，可加上 --merge
 """
 
 import argparse
@@ -291,8 +291,8 @@ def build_spot_dedup_key(spot: dict) -> str:
 
 def deduplicate_and_save(
     all_spots: List[dict],
-    output_path: str = "../frontend/public/data/pois.json",
-    merge_existing: bool = True,
+    output_path: str = "../frontend/public/data/pois/trip-kyoto-2026.json",
+    merge_existing: bool = False,
 ):
     unique_spots: dict[str, dict] = {}
 
@@ -394,24 +394,34 @@ def load_urls(file_path: str = "urls.txt") -> List[str]:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="My Travel PWA 多國景點萃取管線")
+    parser = argparse.ArgumentParser(description="My Travel PWA 分旅程景點萃取管線")
+    parser.add_argument(
+        "--trip",
+        required=False,
+        default="trip-kyoto-2026",
+        help="目標旅程 ID（對應 Trips 工作表 id，輸出至 ../frontend/public/data/pois/{trip}.json）",
+    )
     parser.add_argument(
         "--urls",
         default="urls.txt",
         help="指定待爬取網址清單檔（預設 urls.txt，例如 --urls urls_kyoto.txt）",
     )
     parser.add_argument(
-        "--replace",
+        "--merge",
         action="store_true",
-        help="覆蓋清空原本的 pois.json（預設為與既有景點池合併保留其他國家景點）",
+        help="與同一趟旅程既有的 pois/{trip}.json 合併追加（預設為乾淨覆寫該旅程景點池，不動其他旅程）",
     )
     args = parser.parse_args()
+
+    safe_trip_id = re.sub(r'[\\/:*?"<>|]', "_", args.trip.strip()) or "default-trip"
+    output_file = f"../frontend/public/data/pois/{safe_trip_id}.json"
 
     target_urls = load_urls(args.urls)
     if not target_urls:
         print(f"⚠️ {args.urls} 中沒有有效的網址，請先新增旅遊文章網址後再執行。")
         raise SystemExit(0)
 
+    print(f"🧳 目標旅程：{safe_trip_id} → 輸出檔案：{output_file}")
     print(f"📋 讀取網址清單：{args.urls}（共 {len(target_urls)} 篇）")
     fc_app, gemini_client = init_clients()
     collected_spots = []
@@ -423,4 +433,8 @@ if __name__ == "__main__":
             collected_spots.extend(spots)
 
     if collected_spots:
-        deduplicate_and_save(collected_spots, merge_existing=not args.replace)
+        deduplicate_and_save(
+            collected_spots,
+            output_path=output_file,
+            merge_existing=args.merge,
+        )

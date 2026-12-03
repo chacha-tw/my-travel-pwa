@@ -7,7 +7,7 @@
 ## 核心功能
 - **多旅程管理中心（Multi-Trip）**：點擊頁首旅程選單即可建立／編輯／切換不同趟旅行（例如韓國釜山、日本京都），切換時**行程、專屬時區、地圖國別景點池、住宿、記帳預設幣別與總支出、行前打包清單、Google Drive 相簿（`{tripId}/DayN`）**全部自動隔離切換；建立新旅程可一鍵套用通用打包範本。
 - **行程時間軸（每週總覽 / 單日時間軸）**：支援當地與台灣**雙時區同步顯示**（依旅程時區自動切換，含即時雙時區小鐘與跨日標記）、交通接駁提醒、站點距離估算、**自動帶入起點的 Google Maps 導航**（從飯店出發／從上一站導航／目前位置導航）、可讀地標資訊卡片與完整 CRUD（分類含景點／餐廳／飲料／購物／飯店／交通／其他）。
-- **地圖與景點探索池**：整合 Google Maps (`@vis.gl/react-google-maps` `AdvancedMarker`)，藍／橘雙色區分當日已排行程與部落格爬蟲推薦景點（`pois.json`），自動依當前旅程國別篩選（可切換全部國家）並依 `景點 / 餐廳 / 飲料 / 購物 / 飯店` 篩選，支援一鍵加入單日行程。
+- **地圖與景點探索池**：整合 Google Maps (`@vis.gl/react-google-maps` `AdvancedMarker`)，藍／橘雙色區分當日已排行程與部落格爬蟲推薦景點；每趟旅程讀取各自獨立的 `public/data/pois/{trip_id}.json`（完全不混雜其他旅程景點），並支援依 `景點 / 餐廳 / 飲料 / 購物 / 飯店` 篩選及一鍵加入單日行程。
 - **住宿與司機大字卡**：集中管理訂房代號、Wi-Fi／門禁密碼、全螢幕「給司機看」當地語言地址大字卡，支援新增／編輯／刪除。
 - **背包客預算記帳**：多幣別快記（支援 KRW / JPY / TWD / USD / EUR）、即時換算台幣總支出與各類別佔比長條圖，支援新增／編輯／刪除。
 - **行前打包、隨手拍貼圖與每日相簿**：分類打包進度清單、PWA 直接拍照／選圖上傳至 Google Drive（可選「直接原圖上傳」或開啟原生 HTML5 Canvas **隨手拍貼圖與馬賽克編輯器**進行路人打碼、蓋郵戳章、加自訂文字泡泡對話框，自動壓縮並建立 `DayN` 資料夾）；採用**分級縮圖（`w320`/`w480`/`w1200`）＋快取優先零閃爍＋行程卡 3 張 `+N`／頂部 6 張可收合／相簿 12 張分批載入＋燈箱左右切圖**，並支援一鍵匯出當日遊記 Markdown。
@@ -45,16 +45,16 @@ npm run dev
    ```powershell
    firecrawl-local serve
    ```
-3. 開啟第二個終端機使用 `uv` 直接執行爬蟲（預設會**合併保留**其他國家的既有景點，可搭配 `--urls` 指定旅程清單檔，想整份清空重爬可加 `--replace`）：
+3. 開啟第二個終端機使用 `uv` 指定旅程 ID 與網址清單執行爬蟲（預設只覆寫該旅程自己的 `pois/{trip_id}.json`，完全不影響其他旅程；同旅程想追加新文章時再加 `--merge`）：
    ```powershell
    cd scraper
-   # 依預設 urls.txt 執行
-   uv run --with-requirements requirements.txt scraper_pipeline.py
-   # 或指定單一旅程清單（例如 urls_kyoto.txt / urls_busan.txt）
-   uv run --with-requirements requirements.txt scraper_pipeline.py --urls urls_kyoto.txt
+   # 爬京都 → 產出 frontend/public/data/pois/trip-kyoto-2026.json
+   uv run --with-requirements requirements.txt scraper_pipeline.py --trip trip-kyoto-2026 --urls urls_kyoto.txt
+   # 爬釜山 → 產出 frontend/public/data/pois/trip-busan-2026.json
+   uv run --with-requirements requirements.txt scraper_pipeline.py --trip trip-busan-2026 --urls urls_busan.txt
    ```
-   *(若未使用 `uv`，亦可用傳統 `pip install -r requirements.txt && python scraper_pipeline.py`)*
-4. 執行完畢會自動分類為 `景點 / 餐廳 / 飲料 / 購物 / 飯店 / 交通/其他` 並更新 `frontend/public/data/pois.json`。
+   *(若未使用 `uv`，亦可用傳統 `pip install -r requirements.txt && python scraper_pipeline.py --trip ... --urls ...`)*
+4. 執行完畢會自動分類為 `景點 / 餐廳 / 飲料 / 購物 / 飯店 / 交通/其他` 並輸出至 `frontend/public/data/pois/{trip_id}.json`。
 
 ## 建置、部署與 GAS 初始化
 

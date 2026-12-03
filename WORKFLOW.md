@@ -15,14 +15,14 @@ flowchart TD
         S1_2["🦀 啟動 firecrawl-local serve 抓取文章 Markdown"]
         S1_3["🧠 Gemini 萃取景點/餐廳/飲料/購物/飯店、原文名與國別碼"]
         S1_4["📍 Nominatim 鎖定國別查詢精準經緯度"]
-        S1_5["📦 合併去重寫入 pois.json（保留舊國家）並 git push"]
+        S1_5["📦 獨立產出 pois/{trip_id}.json（每趟旅程分檔不混雜）並 git push"]
         S1_6["🚀 GitHub Actions 自動打包部署 GitHub Pages"]
         S1_1 --> S1_2 --> S1_3 --> S1_4 --> S1_5 --> S1_6
     end
 
     subgraph Stage2["階段二：開新旅程、排行程與打包（Multi-Trip PWA）"]
         S2_1["🔐 輸入 APP_PASSCODE 解鎖 → 頁首建立／切換旅程"]
-        S2_2["🗺️ 進入「地圖」自動依該國篩選橘色推薦景點池"]
+        S2_2["🗺️ 進入「地圖」只讀取該旅程專屬 pois/{trip_id}.json 推薦景點池"]
         S2_3["➕ 一鍵加入 Day 1 ~ Day N 每日行程"]
         S2_4["🗓️ 在「行程」微調時間、交通接駁與該旅程專屬雙時區"]
         S2_5["🏨 在「住宿」填入飯店當地地址、訂房代號與 Wi-Fi"]
@@ -120,7 +120,7 @@ flowchart LR
     end
 
     subgraph Hosting["🌐 靜態託管（免費）"]
-        GHPages["📄 GitHub Pages（React TS PWA + pois.json）"]
+        GHPages["📄 GitHub Pages（React TS PWA + pois/{trip_id}.json）"]
     end
 
     subgraph Phone["📱 使用者手機 / 瀏覽器"]
