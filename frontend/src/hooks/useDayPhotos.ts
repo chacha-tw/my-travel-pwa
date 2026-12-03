@@ -12,12 +12,18 @@ import { compressImageFile } from '../utils/imageCompress';
 import { loadCachedPhotos, saveCachedPhotos } from '../utils/storage';
 import type { AuthState } from './useTravelData';
 
+export interface UploadPhotoResult {
+  ok: boolean;
+  error?: string;
+}
+
 interface UseDayPhotosOptions {
   selectedDay: number;
   authState: AuthState;
   passcode: string | null;
   onUnauthorized: (message?: string) => void;
   onNotify: (message: string) => void;
+  onError: (message: string) => void;
 }
 
 export function useDayPhotos({
@@ -26,6 +32,7 @@ export function useDayPhotos({
   passcode,
   onUnauthorized,
   onNotify,
+  onError,
 }: UseDayPhotosOptions) {
   const dayFolder = `Day${selectedDay}`;
   const [photosByFolder, setPhotosByFolder] = useState<Record<string, DrivePhoto[]>>(
@@ -78,7 +85,7 @@ export function useDayPhotos({
       file: File;
       itineraryId?: string;
       caption?: string;
-    }): Promise<boolean> => {
+    }): Promise<UploadPhotoResult> => {
       setUploading(true);
       try {
         const compressed = await compressImageFile(params.file);
@@ -99,7 +106,7 @@ export function useDayPhotos({
             [dayFolder]: [...(prev[dayFolder] ?? []), demoPhoto],
           }));
           onNotify(`示範模式：已加入 ${dayFolder} 本機預覽（${compressed.sizeKb} KB）`);
-          return true;
+          return { ok: true };
         }
 
         const uploaded = await uploadDrivePhotoToGas(
@@ -121,20 +128,24 @@ export function useDayPhotos({
         });
 
         onNotify(`已壓縮（${compressed.sizeKb} KB）並上傳至 Drive/${dayFolder}`);
-        return true;
+        return { ok: true };
       } catch (err) {
         if (err instanceof GasAuthError) {
           onUnauthorized(err.message);
-          return false;
+          return { ok: false, error: err.message };
         }
-        const message = err instanceof Error ? err.message : '上傳失敗，請確認 GAS 已更新部署最新版 Code.gs';
-        onNotify(`照片上傳失敗：${message}`);
-        return false;
+        const message =
+          err instanceof Error
+            ? err.message
+            : '上傳失敗，請確認 GAS 已更新部署最新版 Code.gs';
+        const fullError = `照片上傳失敗：${message}`;
+        onError(fullError);
+        return { ok: false, error: fullError };
       } finally {
         setUploading(false);
       }
     },
-    [authState, dayFolder, onNotify, onUnauthorized, passcode]
+    [authState, dayFolder, onError, onNotify, onUnauthorized, passcode]
   );
 
   const deletePhoto = useCallback(
@@ -167,11 +178,13 @@ export function useDayPhotos({
           onUnauthorized(err.message);
           return;
         }
-        onNotify('刪除雲端照片失敗，請重新整理確認');
+        const message =
+          err instanceof Error ? err.message : '刪除雲端照片失敗，請重新整理確認';
+        onError(`刪除照片失敗：${message}`);
         void refreshPhotos(true);
       }
     },
-    [authState, dayFolder, onNotify, onUnauthorized, passcode, refreshPhotos]
+    [authState, dayFolder, onError, onNotify, onUnauthorized, passcode, refreshPhotos]
   );
 
   return {

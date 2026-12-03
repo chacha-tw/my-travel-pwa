@@ -294,6 +294,25 @@ function deleteRowById_(sheetName, id) {
 // ==========================================
 // 4. Google Drive 每日精選照片讀取、上傳與刪除
 // ==========================================
+
+/**
+ * 首次啟用「照片上傳」功能時，請在 Apps Script 編輯器上方選擇本函式並按一次「執行」，
+ * 以觸發 Google Drive 完整讀寫權限授權，並同時驗證 DRIVE_ROOT_FOLDER_ID 設定是否正確。
+ */
+function authorizeDriveWritePermission() {
+  const props = PropertiesService.getScriptProperties();
+  const rootFolderId = props.getProperty('DRIVE_ROOT_FOLDER_ID');
+  if (!rootFolderId) {
+    throw new Error('尚未設定 Script Property: DRIVE_ROOT_FOLDER_ID');
+  }
+  const rootFolder = DriveApp.getFolderById(rootFolderId);
+  const subFolders = rootFolder.getFoldersByName('Day1');
+  const day1Folder = subFolders.hasNext()
+    ? subFolders.next()
+    : rootFolder.createFolder('Day1');
+  Logger.log('✅ Drive 讀寫權限授權成功！根資料夾：' + rootFolder.getName() + '，已確認子資料夾：' + day1Folder.getName());
+}
+
 function parsePhotoMeta_(description) {
   if (!description) return { itineraryId: '', caption: '' };
   try {

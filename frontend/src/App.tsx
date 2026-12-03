@@ -1,12 +1,16 @@
 import { useMemo, useState } from 'react';
 import {
+  AlertCircle,
+  Check,
   Cloud,
   CloudOff,
   Compass,
+  Copy,
   KeyRound,
   LogOut,
   RefreshCw,
   Sparkles,
+  X,
 } from 'lucide-react';
 import { BottomNav } from './components/BottomNav';
 import { LockScreen } from './components/LockScreen';
@@ -32,6 +36,8 @@ export function App() {
   const [activeTab, setActiveTab] = useState<TabKey>('itinerary');
   const [selectedDay, setSelectedDay] = useState<number>(1);
   const [uploadModalTargetId, setUploadModalTargetId] = useState<string | null>(null);
+  const [persistentError, setPersistentError] = useState<string | null>(null);
+  const [copiedBannerError, setCopiedBannerError] = useState(false);
 
   const {
     data,
@@ -75,7 +81,19 @@ export function App() {
     passcode,
     onUnauthorized: handleUnauthorized,
     onNotify: showToast,
+    onError: (msg) => setPersistentError(msg),
   });
+
+  const handleCopyBannerError = async () => {
+    if (!persistentError) return;
+    try {
+      await navigator.clipboard.writeText(persistentError);
+      setCopiedBannerError(true);
+      setTimeout(() => setCopiedBannerError(false), 2000);
+    } catch {
+      // ignore
+    }
+  };
 
   const selectedDayItinerary = useMemo(() => {
     return data.itinerary
@@ -187,6 +205,45 @@ export function App() {
 
       {/* Main Content */}
       <main className="mx-auto max-w-xl px-4 py-4">
+        {/* Persistent Dismissible Error Banner (never auto-hides) */}
+        {persistentError && (
+          <div
+            role="alert"
+            className="mb-4 space-y-2 rounded-2xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-900 shadow-xs"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-start gap-2">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+                <p className="select-all break-all font-medium leading-relaxed">
+                  {persistentError}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPersistentError(null)}
+                className="shrink-0 rounded-lg p-1 text-rose-400 hover:bg-rose-100 hover:text-rose-700"
+                aria-label="關閉錯誤訊息"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={handleCopyBannerError}
+                className="inline-flex items-center gap-1 rounded-lg border border-rose-300 bg-white px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100"
+              >
+                {copiedBannerError ? (
+                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" />
+                )}
+                {copiedBannerError ? '已複製' : '複製錯誤訊息'}
+              </button>
+            </div>
+          </div>
+        )}
+
         {activeTab === 'itinerary' && (
           <ItineraryPage
             items={data.itinerary}
