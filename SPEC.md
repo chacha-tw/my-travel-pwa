@@ -9,7 +9,7 @@
 * **後端 / BFF (Backend for Frontend)**：**Google Apps Script (GAS)** 部署為 Web App，強制 `APP_PASSCODE` 驗證，提供 JSON API 並處理定時排程。
 * **資料庫 (Database)**：**Google Sheets**（5 張核心資料表，免架設資料庫且方便手動微調）。
 * **爬蟲與資料萃取管線**：本機執行 **Python (`uv`) + Firecrawl Local (Rust v2 API) + Gemini API (Structured Outputs) + Nominatim Geocoding**，將旅遊部落格轉為含經緯度座標的標準 `pois.json`。
-* **每日精選照片**：**Google Drive 特定資料夾**（由 PWA 前端自動壓縮上傳並自動建立 `Day1`, `Day2` 子資料夾，透過 GAS 讀取高畫質縮圖、刪除與行程關聯）。
+* **每日精選照片與隨手拍貼圖**：**Google Drive 特定資料夾**（由 PWA 前端透過 HTML5 `<canvas>` 支援**局部馬賽克打碼、旅行蓋章與自訂文字泡泡對話框**後自動壓縮上傳，並自動建立 `Day1`, `Day2` 子資料夾；透過 GAS 讀取高畫質縮圖、刪除與行程關聯）。
 * **通知推播**：**LINE Messaging API**（由 GAS 定時觸發器每日早晨發送當日行程、住宿與預算摘要，另附 `testLineBriefing` 測試函式）。
 
 ---
@@ -28,7 +28,7 @@ my-travel-pwa/
 │   │   └── icons/              # PWA 應用程式圖示 (192x192, 512x512)
 │   ├── src/
 │   │   ├── api/                # 串接 GAS Web App 的 POST/token fetch 封裝
-│   │   ├── components/         # UI 元件 (底部導覽、行程彈窗、大字住宿卡、解鎖頁、照片上傳與燈箱)
+│   │   ├── components/         # UI 元件 (底部導覽、行程彈窗、大字住宿卡、解鎖頁、照片上傳、Canvas 貼圖馬賽克編輯器與燈箱)
 │   │   ├── data/               # 內建釜山五天四夜示範資料 (mockData.ts)
 │   │   ├── hooks/              # useTravelData (含離線待同步佇列)、useDayPhotos
 │   │   ├── pages/              # 五大分頁 (行程、地圖與景點池、住宿大字卡、預算記帳、打包與相簿)
@@ -168,11 +168,14 @@ my-travel-pwa/
 * [x] 完成行程、住宿、記帳與打包清單的完整新增、修改與刪除。
 
 ### Phase 3：Firecrawl Local + Gemini + Geocoding 自動化管線
-* [x] 升級 `scraper/scraper_pipeline.py` 相容 Firecrawl Local (Rust v2 API) 與 `uv` 執行流程，並建立 `urls.txt` 與初始釜山 `pois.json`。
-* [ ] 本機執行 `firecrawl-local serve` 與 `uv run --with-requirements requirements.txt scraper_pipeline.py` 實測抓取最新旅遊文章。
+* [x] 升級 `scraper/scraper_pipeline.py` 相容 Firecrawl Local (Rust v2 API) 與 `uv` 執行流程，加入 Gemini 503/429 自動重試與國別鎖定原文定位，完成實測並產出釜山 62 筆 `pois.json`。
 
-### Phase 4：Google Drive 每日精選相簿與 LINE 晨間推播
+### Phase 4：Google Drive 每日精選相簿、隨手拍貼圖編輯器與 LINE 晨間推播
 * [x] 實作 PWA 照片前端自動壓縮上傳／刪除、Google Drive 自動建立 `DayN` 資料夾、授權驗證函式（`authorizeDriveWritePermission`）與「一鍵匯出今日遊記 Markdown」。
+* [x] 實作**隨手拍貼圖與馬賽克編輯器（`PhotoEditorModal.tsx`，純原生 HTML5 Canvas 零依賴）**：
+  * **局部馬賽克筆刷**：支援手指／滑鼠塗抹取區塊平均色打碼（保護路人、車牌、房號與護照個資），附可調筆刷大小、格距與多步復原（Undo）。
+  * **旅行蓋章與泡泡對話框**：內建郵戳章、必吃推薦、DAY N 日期章、漫畫爆炸框、泡泡對話框與地標貼紙，支援拖曳移動、縮放、旋轉與自訂文字輸入。
+  * **無縫整合上傳流程**：於 `PhotoUploadModal.tsx` 提供「直接原圖上傳」或「編輯貼圖 / 馬賽克」雙路徑（含一鍵還原原圖），合成 JPEG 後直接複用既有 `uploadPhoto` GAS API（免改後端）。
 * [x] 完成 GAS `sendDailyMorningLineBriefing` 與 `testLineBriefing` 推播函式及每日定時觸發器設定。
 
 ---
