@@ -1,205 +1,1315 @@
 [
   {
-    "id": "poi-busan-01",
-    "name": "海雲台藍線公園 天空膠囊列車（尾浦站）",
-    "category": "景點",
+    "name": "Busan X The Sky",
+    "local_name": "부산엑스더스카이",
+    "english_name": "Busan X The Sky",
     "city_or_area": "釜山海雲台",
-    "summary": "超人氣彩色空中膠囊小火車，沿海高架飽覽海雲台至青沙浦無敵海景",
-    "recommended_items": ["尾浦→青沙浦單程票（務必提前官網預訂）", "傍晚夕陽時段最搶手"],
-    "estimated_stay_minutes": 60,
-    "lat": 35.1597,
-    "lng": 129.1726,
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "俯瞰海雲台絕美海岸線與拍網美照的高空觀景台",
+    "recommended_items": [
+      "高空透明步道"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20Busan%20X%20The%20Sky",
+    "id": "poi-695891",
     "mention_count": 2,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E6%B5%B7%E9%9B%B2%E5%8F%B0%E8%97%8D%E7%B7%9A%E5%85%AC%E5%9C%92%20%E5%B0%BE%E6%B5%A6%E7%AB%99",
     "sources": [
       "https://alinalife.tw/busan5days/",
       "https://bobbytravel.tw/busan-travel/"
-    ]
+    ],
+    "lat": 35.1598316,
+    "lng": 129.1697374
   },
   {
-    "id": "poi-busan-02",
-    "name": "BUSAN X the SKY 觀景台",
-    "category": "景點",
-    "city_or_area": "釜山海雲台",
-    "summary": "LCT 100 樓高空觀景台，360度俯瞰海雲台沙灘與廣安大橋，含全球最高星巴克",
-    "recommended_items": ["Visit Busan Pass 免費入場", "99樓星巴克打卡", "透明玻璃天空步道"],
-    "estimated_stay_minutes": 75,
-    "lat": 35.1601,
-    "lng": 129.1695,
-    "mention_count": 2,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=BUSAN%20X%20the%20SKY%20%E6%B5%B7%E9%9B%B2%E5%8F%B0",
-    "sources": [
-      "https://alinalife.tw/busan5days/",
-      "https://bobbytravel.tw/busan-travel/"
-    ]
-  },
-  {
-    "id": "poi-busan-03",
-    "name": "白淺灘文化村（影島）",
-    "category": "景點",
+    "name": "白淺灘文化村",
+    "local_name": "흰여울문화마을",
+    "english_name": "Huinnyeoul Culture Village",
     "city_or_area": "釜山影島",
-    "summary": "依山崖而建的蔚藍海岸步道與純白老屋，被譽為韓國聖托里尼",
-    "recommended_items": ["海崖彩虹階梯", "海岸隧道打卡", "影島海景咖啡廳"],
-    "estimated_stay_minutes": 120,
-    "lat": 35.0789,
-    "lng": 129.0452,
-    "mention_count": 2,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E5%BD%B1%E5%B3%B6%20%E7%99%BD%E6%B7%BA%E7%81%98%E6%96%87%E5%8C%96%E6%9D%91",
-    "sources": [
-      "https://alinalife.tw/busan5days/",
-      "https://bobbytravel.tw/busan-travel/"
-    ]
-  },
-  {
-    "id": "poi-busan-04",
-    "name": "甘川洞文化村",
+    "city_english": "Busan",
+    "country_code": "kr",
     "category": "景點",
-    "city_or_area": "釜山沙下區",
-    "summary": "層層疊疊的彩色階梯山城，必拍小王子與狐狸背影俯瞰釜山港",
-    "recommended_items": ["小王子雕像合照", "集章明信片散步", "穿韓服拍彩色屋"],
+    "summary": "依傍蔚藍海崖的純白浪漫文青聚落與海岸步道",
+    "recommended_items": [
+      "沿海白色步道",
+      "海景拍照點"
+    ],
     "estimated_stay_minutes": 120,
-    "lat": 35.0975,
-    "lng": 129.0106,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E5%BD%B1%E5%B3%B6%20%E7%99%BD%E6%B7%BA%E7%81%98%E6%96%87%E5%8C%96%E6%9D%91",
+    "id": "poi-392774",
     "mention_count": 2,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E7%94%98%E5%B7%9D%E6%B4%9E%E6%96%87%E5%8C%96%E6%9D%91",
     "sources": [
       "https://alinalife.tw/busan5days/",
       "https://bobbytravel.tw/busan-travel/"
-    ]
+    ],
+    "lat": 35.0773961,
+    "lng": 129.0456513
   },
   {
-    "id": "poi-busan-05",
-    "name": "海東龍宮寺",
-    "category": "景點",
-    "city_or_area": "釜山機張",
-    "summary": "罕見蓋在海岸礁石上的絕美古寺，伴隨海浪聲祈福與觀日出",
-    "recommended_items": ["108階梯", "海景大雄寶殿", "許願池投幣"],
-    "estimated_stay_minutes": 90,
-    "lat": 35.1884,
-    "lng": 129.2233,
-    "mention_count": 2,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E6%B5%B7%E6%9D%B1%E9%BE%8D%E5%AE%AE%E5%AF%BA",
-    "sources": [
-      "https://alinalife.tw/busan5days/",
-      "https://bobbytravel.tw/busan-travel/"
-    ]
-  },
-  {
-    "id": "poi-busan-06",
-    "name": "機張市場（松葉蟹／帝王蟹）",
-    "category": "餐廳",
-    "city_or_area": "釜山機張",
-    "summary": "釜山高CP值現撈海鮮市場，現挑活體松葉蟹清蒸搭配蟹膏炒飯超銷魂",
-    "recommended_items": ["現蒸松葉蟹／帝王蟹", "蟹膏海苔炒飯", "魚板串"],
-    "estimated_stay_minutes": 90,
-    "lat": 35.2446,
-    "lng": 129.2179,
-    "mention_count": 2,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E6%A9%9F%E5%BC%B5%E5%B8%82%E5%A0%B4",
-    "sources": [
-      "https://alinalife.tw/busan5days/",
-      "https://bobbytravel.tw/busan-travel/"
-    ]
-  },
-  {
-    "id": "poi-busan-07",
-    "name": "密陽血腸豬肉湯飯（海雲台店）",
-    "category": "餐廳",
+    "name": "海雲台溫德姆華美達安可飯店",
+    "local_name": "라마다앙코르 바이윈덤 해운대",
+    "english_name": "Ramada Encore by Wyndham Haeundae",
     "city_or_area": "釜山海雲台",
-    "summary": "24小時營業的人氣釜山代表美食，濃郁乳白大骨湯配蝦醬與韭菜",
-    "recommended_items": ["豬肉湯飯", "水煮白切肉定食", "手工血腸"],
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "飯店",
+    "summary": "鄰近地鐵交通便利，是探索海雲台的理想住宿選擇",
+    "recommended_items": [],
     "estimated_stay_minutes": 60,
-    "lat": 35.1615,
-    "lng": 129.1602,
-    "mention_count": 2,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E5%AF%86%E9%99%BD%E8%A1%80%E8%85%B8%E8%B1%AC%E8%82%89%E6%B9%AF%E9%A3%AF%20%E6%B5%B7%E9%9B%B2%E5%8F%B0%E5%BA%97",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E6%B5%B7%E9%9B%B2%E5%8F%B0%E6%BA%AB%E5%BE%B7%E5%A7%86%E8%8F%AF%E7%BE%8E%E9%81%94%E5%AE%89%E5%8F%AF%E9%A3%AF%E5%BA%97",
+    "id": "poi-520174",
+    "mention_count": 1,
     "sources": [
-      "https://alinalife.tw/busan5days/",
-      "https://bobbytravel.tw/busan-travel/"
-    ]
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": null,
+    "lng": null
   },
   {
-    "id": "poi-busan-08",
-    "name": "BIFF廣場 堅果黑糖餅（元祖種格餅）",
-    "category": "飲料/甜點",
-    "city_or_area": "釜山南浦洞",
-    "summary": "南浦洞必吃排隊街頭點心，半煎炸金黃酥脆外皮塞滿葵花籽與南瓜籽",
-    "recommended_items": ["堅果黑糖餅（씨앗호떡）", "現炸魚糕串"],
-    "estimated_stay_minutes": 30,
-    "lat": 35.0987,
-    "lng": 129.0289,
-    "mention_count": 2,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E5%8D%97%E6%B5%A6%E6%B4%9E%20BIFF%E5%BB%A3%E5%A0%B4",
-    "sources": [
-      "https://alinalife.tw/busan5days/",
-      "https://bobbytravel.tw/busan-travel/"
-    ]
-  },
-  {
-    "id": "poi-busan-09",
-    "name": "SPA LAND Centum City 五星汗蒸幕",
+    "name": "青沙浦天空步道、紅白燈塔",
+    "local_name": "청사포",
+    "english_name": "Cheongsapo",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
     "category": "景點",
-    "city_or_area": "釜山海雲台 Centum City",
-    "summary": "位於世界最大新世界百貨內的頂級汗蒸幕，擁有多種主題桑拿與足湯",
-    "recommended_items": ["Visit Busan Pass 免費4小時體驗", "甜米露配烤雞蛋", "戶外溫泉足湯"],
+    "summary": "欣賞海岸風光與獨特紅白燈塔的文青散步景點",
+    "recommended_items": [
+      "紅白燈塔",
+      "青沙浦天空步道"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E9%9D%92%E6%B2%99%E6%B5%A6%E5%A4%A9%E7%A9%BA%E6%AD%A5%E9%81%93%E3%80%81%E7%B4%85%E7%99%BD%E7%87%88%E5%A1%94",
+    "id": "poi-670360",
+    "mention_count": 1,
+    "sources": [
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": 35.1612578,
+    "lng": 129.1913842
+  },
+  {
+    "name": "PURADAK CHICKEN 釜山海雲台店",
+    "local_name": "푸라닭 부산해운대점",
+    "english_name": "Puradak Chicken Haeundae",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "酥脆多汁的超人氣美味韓式炸雞",
+    "recommended_items": [
+      "黑蒜炸雞"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20PURADAK%20CHICKEN%20%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%E5%BA%97",
+    "id": "poi-963205",
+    "mention_count": 1,
+    "sources": [
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "Ttuk 馬鈴薯排骨湯",
+    "local_name": "뚝감자탕",
+    "english_name": "Ttuk Gamjatang",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "適合作為暖胃早餐的濃郁馬鈴薯排骨湯",
+    "recommended_items": [
+      "馬鈴薯排骨湯"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20Ttuk%20%E9%A6%AC%E9%88%B4%E8%96%AF%E6%8E%92%E9%AA%A8%E6%B9%AF",
+    "id": "poi-941712",
+    "mention_count": 1,
+    "sources": [
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "海雲台藍線公園天空膠囊小火車",
+    "local_name": "해운대블루라인파크",
+    "english_name": "Haeundae Blue Line Park",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "沿著海岸線緩慢行駛，飽覽無敵海景的熱門可愛小火車",
+    "recommended_items": [
+      "天空膠囊小火車",
+      "海岸列車"
+    ],
+    "estimated_stay_minutes": 120,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E6%B5%B7%E9%9B%B2%E5%8F%B0%E8%97%8D%E7%B7%9A%E5%85%AC%E5%9C%92%E5%A4%A9%E7%A9%BA%E8%86%A0%E5%9B%8A%E5%B0%8F%E7%81%AB%E8%BB%8A",
+    "id": "poi-225567",
+    "mention_count": 1,
+    "sources": [
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": 35.1612404,
+    "lng": 129.1913814
+  },
+  {
+    "name": "錦繡河豚",
+    "local_name": "금수복국",
+    "english_name": "Geumsu Bokguk",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "米其林指南推薦的清甜特色河豚料理",
+    "recommended_items": [
+      "河豚湯"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E9%8C%A6%E7%B9%A1%E6%B2%B3%E8%B1%9A",
+    "id": "poi-445348",
+    "mention_count": 1,
+    "sources": [
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": 35.2021034,
+    "lng": 129.0821268
+  },
+  {
+    "name": "Club D Oasis 海景汗蒸幕",
+    "local_name": "클럽디오아시스",
+    "english_name": "Club D Oasis",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "一邊泡足湯SPA一邊欣賞海雲台夕陽的奢華水上樂園與汗蒸幕",
+    "recommended_items": [
+      "海景足湯",
+      "汗蒸幕"
+    ],
     "estimated_stay_minutes": 180,
-    "lat": 35.1689,
-    "lng": 129.1296,
-    "mention_count": 2,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20SPA%20LAND%20Centum%20City",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20Club%20D%20Oasis%20%E6%B5%B7%E6%99%AF%E6%B1%97%E8%92%B8%E5%B9%95",
+    "id": "poi-276785",
+    "mention_count": 1,
     "sources": [
-      "https://alinalife.tw/busan5days/",
-      "https://bobbytravel.tw/busan-travel/"
-    ]
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": null,
+    "lng": null
   },
   {
-    "id": "poi-busan-10",
-    "name": "松島海上纜車（水晶車廂）",
-    "category": "景點",
-    "city_or_area": "釜山松島",
-    "summary": "橫跨松島海灣的高空透明底纜車，直達岩南公園與龍宮雲橋",
-    "recommended_items": ["水晶透明車廂（Visit Busan Pass 可換來回票）", "龍宮雲橋散步"],
-    "estimated_stay_minutes": 90,
-    "lat": 35.0762,
-    "lng": 129.0235,
-    "mention_count": 2,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E6%9D%BE%E5%B3%B6%E6%B5%B7%E4%B8%8A%E7%BA%9C%E8%BB%8A",
+    "name": "彥陽烤牛肉釜山家",
+    "local_name": "언양불고기부산집",
+    "english_name": "Eonyang Bulgogi Busanjib",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "連韓星玄彬也愛吃的知名美味烤牛肉",
+    "recommended_items": [
+      "彥陽烤牛肉"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E5%BD%A5%E9%99%BD%E7%83%A4%E7%89%9B%E8%82%89%E9%87%9C%E5%B1%B1%E5%AE%B6",
+    "id": "poi-579768",
+    "mention_count": 1,
     "sources": [
-      "https://bobbytravel.tw/busan-travel/"
-    ]
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": null,
+    "lng": null
   },
   {
-    "id": "poi-busan-11",
-    "name": "青沙浦 海景咖啡廳＆紅白燈塔",
+    "name": "五福豬肉湯飯",
+    "local_name": "오복돼지국밥",
+    "english_name": "Obok Dwaeji Gukbap",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "湯頭濃郁暖胃的在地經典豬肉湯飯",
+    "recommended_items": [
+      "豬肉湯飯"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E4%BA%94%E7%A6%8F%E8%B1%AC%E8%82%89%E6%B9%AF%E9%A3%AF",
+    "id": "poi-729380",
+    "mention_count": 1,
+    "sources": [
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "太宗台烤貝村",
+    "local_name": "태종대조개구이촌",
+    "english_name": "Taejongdae Grilled Clams Village",
+    "city_or_area": "釜山影島",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "在大海旁大啖新鮮美味烤貝的特色聚落",
+    "recommended_items": [
+      "烤貝拼盤"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E5%BD%B1%E5%B3%B6%20%E5%A4%AA%E5%AE%97%E5%8F%B0%E7%83%A4%E8%B2%9D%E6%9D%91",
+    "id": "poi-919480",
+    "mention_count": 1,
+    "sources": [
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "P.ARK 玻璃咖啡廳",
+    "local_name": "피아크",
+    "english_name": "P.ARK",
+    "city_or_area": "釜山影島",
+    "city_english": "Busan",
+    "country_code": "kr",
     "category": "飲料/甜點",
-    "city_or_area": "釜山海雲台青沙浦",
-    "summary": "天空膠囊列車終點站小漁村，韓版灌籃高手平交道與滿滿海景咖啡廳",
-    "recommended_items": ["H.US Coffee 海景窗位", "青沙浦烤貝殼", "平交道拍列車"],
-    "estimated_stay_minutes": 75,
-    "lat": 35.1613,
-    "lng": 129.1916,
-    "mention_count": 2,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E9%9D%92%E6%B2%99%E6%B5%A6%E7%B4%85%E7%99%BD%E7%87%88%E5%A1%94",
+    "summary": "擁有壯麗海景與精緻甜點的大型玻璃觀海咖啡廳",
+    "recommended_items": [
+      "海景下午茶甜點"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E5%BD%B1%E5%B3%B6%20P.ARK%20%E7%8E%BB%E7%92%83%E5%92%96%E5%95%A1%E5%BB%B3",
+    "id": "poi-910728",
+    "mention_count": 1,
     "sources": [
-      "https://alinalife.tw/busan5days/",
-      "https://bobbytravel.tw/busan-travel/"
-    ]
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": 35.0864287,
+    "lng": 129.0767313
   },
   {
-    "id": "poi-busan-12",
-    "name": "廣安里海水浴場＆廣安大橋夜景",
-    "category": "景點",
-    "city_or_area": "釜山廣安里",
-    "summary": "釜山最美夜景沙灘，週六夜晚還有免費無人機燈光秀",
-    "recommended_items": ["廣安大橋倒影夜景", "沙灘旁海景酒吧／烤肉"],
-    "estimated_stay_minutes": 90,
-    "lat": 35.1532,
-    "lng": 129.1189,
-    "mention_count": 2,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%20%E5%BB%A3%E5%AE%89%E9%87%8C%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4",
+    "name": "西面站釜山烤肋排",
+    "local_name": "서면쪽갈비",
+    "english_name": "Seomyeon Ribs",
+    "city_or_area": "釜山西面",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "鹽烤與醬烤風味皆出色的西面人氣烤肋排",
+    "recommended_items": [
+      "鹽烤肋排",
+      "醬烤肋排"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E8%A5%BF%E9%9D%A2%20%E8%A5%BF%E9%9D%A2%E7%AB%99%E9%87%9C%E5%B1%B1%E7%83%A4%E8%82%8B%E6%8E%92",
+    "id": "poi-764844",
+    "mention_count": 1,
     "sources": [
-      "https://alinalife.tw/busan5days/",
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "海雲台元祖奶奶牛肉湯飯",
+    "local_name": "해운대원조할매국밥",
+    "english_name": "Haeundae Grandma Gukbap",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "暖心又美味的傳統牛肉湯飯老店",
+    "recommended_items": [
+      "牛肉湯飯"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E6%B5%B7%E9%9B%B2%E5%8F%B0%E5%85%83%E7%A5%96%E5%A5%B6%E5%A5%B6%E7%89%9B%E8%82%89%E6%B9%AF%E9%A3%AF",
+    "id": "poi-727056",
+    "mention_count": 1,
+    "sources": [
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": 35.1619971,
+    "lng": 129.1633399
+  },
+  {
+    "name": "釜山樂天冒險世界",
+    "local_name": "롯데월드 어드벤처 부산",
+    "english_name": "Lotte World Adventure Busan",
+    "city_or_area": "釜山東釜山",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "充滿童趣與刺激戶外遊樂設施的主題樂園",
+    "recommended_items": [
+      "戶外雲霄飛車",
+      "城堡拍照"
+    ],
+    "estimated_stay_minutes": 240,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%9D%B1%E9%87%9C%E5%B1%B1%20%E9%87%9C%E5%B1%B1%E6%A8%82%E5%A4%A9%E5%86%92%E9%9A%AA%E4%B8%96%E7%95%8C",
+    "id": "poi-662769",
+    "mention_count": 1,
+    "sources": [
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "斜坡滑車滑索",
+    "local_name": "스카이라인 루지 부산",
+    "english_name": "Skyline Luge Busan",
+    "city_or_area": "釜山東釜山",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "結合速度與刺激感的戶外斜坡滑車體驗",
+    "recommended_items": [
+      "斜坡滑車"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%9D%B1%E9%87%9C%E5%B1%B1%20%E6%96%9C%E5%9D%A1%E6%BB%91%E8%BB%8A%E6%BB%91%E7%B4%A2",
+    "id": "poi-643089",
+    "mention_count": 1,
+    "sources": [
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": 35.1941296,
+    "lng": 129.2191333
+  },
+  {
+    "name": "東釜山樂天購物中心",
+    "local_name": "롯데프리미엄아울렛 동부산점",
+    "english_name": "Lotte Premium Outlet East Busan",
+    "city_or_area": "釜山東釜山",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "結合Outlet血拼與樂天超市零食補貨的好去處",
+    "recommended_items": [
+      "服飾折扣",
+      "樂天超市零食"
+    ],
+    "estimated_stay_minutes": 120,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%9D%B1%E9%87%9C%E5%B1%B1%20%E6%9D%B1%E9%87%9C%E5%B1%B1%E6%A8%82%E5%A4%A9%E8%B3%BC%E7%89%A9%E4%B8%AD%E5%BF%83",
+    "id": "poi-26925",
+    "mention_count": 1,
+    "sources": [
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": 35.192307,
+    "lng": 129.2125516
+  },
+  {
+    "name": "機張市場",
+    "local_name": "기장시장",
+    "english_name": "Gijang Market",
+    "city_or_area": "釜山機張",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "品嚐肥美新鮮松葉蟹與濃郁蟹膏拌飯的知名市場",
+    "recommended_items": [
+      "松葉蟹",
+      "蟹膏拌飯"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%A9%9F%E5%BC%B5%20%E6%A9%9F%E5%BC%B5%E5%B8%82%E5%A0%B4",
+    "id": "poi-911852",
+    "mention_count": 1,
+    "sources": [
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": 35.2435334,
+    "lng": 129.2152334
+  },
+  {
+    "name": "ha:nok 하녹 韓屋咖啡廳",
+    "local_name": "하녹",
+    "english_name": "Ha:nok",
+    "city_or_area": "釜山機張",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "飲料/甜點",
+    "summary": "氣氛絕佳且甜點可愛的質感韓屋咖啡廳",
+    "recommended_items": [
+      "特色韓屋甜點",
+      "咖啡"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%A9%9F%E5%BC%B5%20ha%3Anok%20%ED%95%98%EB%85%B9%20%E9%9F%93%E5%B1%8B%E5%92%96%E5%95%A1%E5%BB%B3",
+    "id": "poi-14784",
+    "mention_count": 1,
+    "sources": [
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": 37.5813448,
+    "lng": 126.9855018
+  },
+  {
+    "name": "味贊王鹽烤肉",
+    "local_name": "맛찬들왕소금구이",
+    "english_name": "Matchandnl Wangsogumgui",
+    "city_or_area": "釜山西面",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "3.5公分超厚切豬五花與專人代烤服務的人氣烤肉店",
+    "recommended_items": [
+      "厚切豬五花"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E8%A5%BF%E9%9D%A2%20%E5%91%B3%E8%B4%8A%E7%8E%8B%E9%B9%BD%E7%83%A4%E8%82%89",
+    "id": "poi-790347",
+    "mention_count": 1,
+    "sources": [
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": 37.5591041,
+    "lng": 126.8378637
+  },
+  {
+    "name": "陝川湯飯家",
+    "local_name": "합천국밥집",
+    "english_name": "Hapcheon Gukbapjip",
+    "city_or_area": "釜山南區",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "米其林必比登推薦的代表性美味豬肉湯飯",
+    "recommended_items": [
+      "招牌豬肉湯飯"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E5%8D%97%E5%8D%80%20%E9%99%9D%E5%B7%9D%E6%B9%AF%E9%A3%AF%E5%AE%B6",
+    "id": "poi-510180",
+    "mention_count": 1,
+    "sources": [
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": 35.1570792,
+    "lng": 129.0486172
+  },
+  {
+    "name": "阿班酒店",
+    "local_name": "아반호텔",
+    "english_name": "Arban Hotel",
+    "city_or_area": "釜山西面",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "飯店",
+    "summary": "位於西面站附近，逛街與交通極為便利的舒適飯店",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E8%A5%BF%E9%9D%A2%20%E9%98%BF%E7%8F%AD%E9%85%92%E5%BA%97",
+    "id": "poi-666351",
+    "mention_count": 1,
+    "sources": [
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "亞雲樹酒店",
+    "local_name": "호텔 아벤트리 부산",
+    "english_name": "Hotel Aventree Busan",
+    "city_or_area": "釜山南浦洞",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "飯店",
+    "summary": "鄰近BIFF廣場與市場，逛南浦洞血拼的便利住宿",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E5%8D%97%E6%B5%A6%E6%B4%9E%20%E4%BA%9E%E9%9B%B2%E6%A8%B9%E9%85%92%E5%BA%97",
+    "id": "poi-984692",
+    "mention_count": 1,
+    "sources": [
+      "https://alinalife.tw/busan5days/"
+    ],
+    "lat": 35.0994996,
+    "lng": 129.0269941
+  },
+  {
+    "name": "富平罐頭市場",
+    "local_name": "부평깡통시장",
+    "english_name": "Bupyeong Kkangtong Market",
+    "city_or_area": "釜山南浦洞",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "大啖在地小吃與美食的傳統市場",
+    "recommended_items": [
+      "Mil Got艾草糕"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E5%8D%97%E6%B5%A6%E6%B4%9E%20%E5%AF%8C%E5%B9%B3%E7%BD%90%E9%A0%AD%E5%B8%82%E5%A0%B4",
+    "id": "poi-733726",
+    "mention_count": 1,
+    "sources": [
       "https://bobbytravel.tw/busan-travel/"
-    ]
+    ],
+    "lat": 35.1013814,
+    "lng": 129.0257392
+  },
+  {
+    "name": "國際市場",
+    "local_name": "국제시장",
+    "english_name": "Gukje Market",
+    "city_or_area": "釜山南浦洞",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "買棉被與尋寶的熱鬧傳統市場",
+    "recommended_items": [
+      "棉被"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E5%8D%97%E6%B5%A6%E6%B4%9E%20%E5%9C%8B%E9%9A%9B%E5%B8%82%E5%A0%B4",
+    "id": "poi-138815",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.1011643,
+    "lng": 129.0281925
+  },
+  {
+    "name": "南浦雪濃湯",
+    "local_name": "남포설렁탕",
+    "english_name": "Nampo Seolleongtang",
+    "city_or_area": "釜山南浦洞",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "南浦洞人氣雪濃湯餐館",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E5%8D%97%E6%B5%A6%E6%B4%9E%20%E5%8D%97%E6%B5%A6%E9%9B%AA%E6%BF%83%E6%B9%AF",
+    "id": "poi-164954",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "BIFF廣場",
+    "local_name": "BIFF광장",
+    "english_name": "BIFF Square",
+    "city_or_area": "釜山南浦洞",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "品嚐美味糖餅與逛街血拼的地標",
+    "recommended_items": [
+      "昇基堅果黑糖餅"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E5%8D%97%E6%B5%A6%E6%B4%9E%20BIFF%E5%BB%A3%E5%A0%B4",
+    "id": "poi-822724",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.0987648,
+    "lng": 129.0289801
+  },
+  {
+    "name": "光復路時尚街",
+    "local_name": "광복로 패션거리",
+    "english_name": "Gwangbokro Fashion Street",
+    "city_or_area": "釜山南浦洞",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "美妝藥妝林立的流行購物街",
+    "recommended_items": [],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E5%8D%97%E6%B5%A6%E6%B4%9E%20%E5%85%89%E5%BE%A9%E8%B7%AF%E6%99%82%E5%B0%9A%E8%A1%97",
+    "id": "poi-870634",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.0993015,
+    "lng": 129.0296718
+  },
+  {
+    "name": "釜山斯坦福飯店",
+    "local_name": "스탠포드 호텔 부산",
+    "english_name": "Stanford Hotel Busan",
+    "city_or_area": "釜山南浦洞",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "飯店",
+    "summary": "位於南浦洞商圈的便利舒適飯店",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E5%8D%97%E6%B5%A6%E6%B4%9E%20%E9%87%9C%E5%B1%B1%E6%96%AF%E5%9D%A6%E7%A6%8F%E9%A3%AF%E5%BA%97",
+    "id": "poi-701747",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "甘川洞文化村",
+    "local_name": "감천문화마을",
+    "english_name": "Gamcheon Culture Village",
+    "city_or_area": "釜山甘川洞",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "擁有彩色小屋與小王子拍照點的網美聖地",
+    "recommended_items": [
+      "韓服租賃",
+      "相簿手翻書"
+    ],
+    "estimated_stay_minutes": 120,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E7%94%98%E5%B7%9D%E6%B4%9E%20%E7%94%98%E5%B7%9D%E6%B4%9E%E6%96%87%E5%8C%96%E6%9D%91",
+    "id": "poi-117039",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.0963371,
+    "lng": 129.0087897
+  },
+  {
+    "name": "Arte Museum Busan",
+    "local_name": "아르떼뮤지엄 부산",
+    "english_name": "Arte Museum Busan",
+    "city_or_area": "釜山影島",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "人氣高漲的沉浸式光影藝術展館",
+    "recommended_items": [],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E5%BD%B1%E5%B3%B6%20Arte%20Museum%20Busan",
+    "id": "poi-433165",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.0865249,
+    "lng": 129.0759058
+  },
+  {
+    "name": "樂天百貨光復店／樂天超市",
+    "local_name": "롯데백화점 광복점",
+    "english_name": "Lotte Department Store Gwangbok Branch",
+    "city_or_area": "釜山南浦洞",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "可購物血拼與欣賞海景的知名百貨",
+    "recommended_items": [],
+    "estimated_stay_minutes": 120,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E5%8D%97%E6%B5%A6%E6%B4%9E%20%E6%A8%82%E5%A4%A9%E7%99%BE%E8%B2%A8%E5%85%89%E5%BE%A9%E5%BA%97%EF%BC%8F%E6%A8%82%E5%A4%A9%E8%B6%85%E5%B8%82",
+    "id": "poi-675689",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.0970651,
+    "lng": 129.0363674
+  },
+  {
+    "name": "李在模披薩",
+    "local_name": "이재모피자",
+    "english_name": "Lee Jaemo Pizza",
+    "city_or_area": "釜山南浦洞",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "人氣爆棚、起司濃郁的排隊披薩名店",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E5%8D%97%E6%B5%A6%E6%B4%9E%20%E6%9D%8E%E5%9C%A8%E6%A8%A1%E6%8A%AB%E8%96%A9",
+    "id": "poi-741328",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.1150503,
+    "lng": 129.0391293
+  },
+  {
+    "name": "札嘎其市場",
+    "local_name": "자갈치시장",
+    "english_name": "Jagalchi Market",
+    "city_or_area": "釜山南浦洞",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "體驗在地生活與品嚐新鮮海鮮的魚市",
+    "recommended_items": [],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E5%8D%97%E6%B5%A6%E6%B4%9E%20%E6%9C%AD%E5%98%8E%E5%85%B6%E5%B8%82%E5%A0%B4",
+    "id": "poi-206173",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.095744,
+    "lng": 129.0251226
+  },
+  {
+    "name": "松島天空步道",
+    "local_name": "송도하늘산책로",
+    "english_name": "Songdo Skywalk",
+    "city_or_area": "釜山松島",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "可漫步海面之上的絕美觀景步道",
+    "recommended_items": [],
+    "estimated_stay_minutes": 45,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%9D%BE%E5%B3%B6%20%E6%9D%BE%E5%B3%B6%E5%A4%A9%E7%A9%BA%E6%AD%A5%E9%81%93",
+    "id": "poi-732681",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "松島海上纜車",
+    "local_name": "송도해상케이블카",
+    "english_name": "Songdo Air Cruise",
+    "city_or_area": "釜山松島",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "能橫跨大海、療癒感十足的高空纜車",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%9D%BE%E5%B3%B6%20%E6%9D%BE%E5%B3%B6%E6%B5%B7%E4%B8%8A%E7%BA%9C%E8%BB%8A",
+    "id": "poi-335759",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.0689247,
+    "lng": 129.0220234
+  },
+  {
+    "name": "松島龍宮雲橋",
+    "local_name": "송도용궁구름다리",
+    "english_name": "Songdo Yonggung Suspension Bridge",
+    "city_or_area": "釜山松島",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "連接岩島的刺激懸空雲橋",
+    "recommended_items": [],
+    "estimated_stay_minutes": 45,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%9D%BE%E5%B3%B6%20%E6%9D%BE%E5%B3%B6%E9%BE%8D%E5%AE%AE%E9%9B%B2%E6%A9%8B",
+    "id": "poi-252976",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.0619206,
+    "lng": 129.0219475
+  },
+  {
+    "name": "松島海水浴場",
+    "local_name": "송도해수욕장",
+    "english_name": "Songdo Beach",
+    "city_or_area": "釜山松島",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "適合散步欣賞海景的美麗沙灘",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%9D%BE%E5%B3%B6%20%E6%9D%BE%E5%B3%B6%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4",
+    "id": "poi-806412",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.0755128,
+    "lng": 129.0173082
+  },
+  {
+    "name": "釜山塔",
+    "local_name": "부산타워",
+    "english_name": "Busan Tower",
+    "city_or_area": "釜山南浦洞",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "俯瞰釜山市景與欣賞夕陽夜景的地標",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E5%8D%97%E6%B5%A6%E6%B4%9E%20%E9%87%9C%E5%B1%B1%E5%A1%94",
+    "id": "poi-366378",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.1013015,
+    "lng": 129.0322296
+  },
+  {
+    "name": "味贊王鹽烤肉 富平店",
+    "local_name": "맛찬들왕소금구이 부평점",
+    "english_name": "Matchandeul Wangsogumgui Bupyeong",
+    "city_or_area": "釜山南浦洞",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "專人代烤、肉汁飽滿的美味厚切烤肉",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E5%8D%97%E6%B5%A6%E6%B4%9E%20%E5%91%B3%E8%B4%8A%E7%8E%8B%E9%B9%BD%E7%83%A4%E8%82%89%20%E5%AF%8C%E5%B9%B3%E5%BA%97",
+    "id": "poi-795476",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "海雲台藍線公園（天空膠囊列車、海岸列車）",
+    "local_name": "해운대블루라인파크",
+    "english_name": "Haeundae Blueline Park",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "爆紅無敵海景復古小火車與膠囊列車",
+    "recommended_items": [
+      "天空膠囊列車",
+      "海岸列車"
+    ],
+    "estimated_stay_minutes": 120,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E6%B5%B7%E9%9B%B2%E5%8F%B0%E8%97%8D%E7%B7%9A%E5%85%AC%E5%9C%92%EF%BC%88%E5%A4%A9%E7%A9%BA%E8%86%A0%E5%9B%8A%E5%88%97%E8%BB%8A%E3%80%81%E6%B5%B7%E5%B2%B8%E5%88%97%E8%BB%8A%EF%BC%89",
+    "id": "poi-56785",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.1581707,
+    "lng": 129.1728278
+  },
+  {
+    "name": "青沙浦天空步道",
+    "local_name": "청사포다릿돌전망대",
+    "english_name": "Cheongsapo Daritdol Observatory",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "懸挑於海面上的透明玻璃景觀步道",
+    "recommended_items": [],
+    "estimated_stay_minutes": 45,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E9%9D%92%E6%B2%99%E6%B5%A6%E5%A4%A9%E7%A9%BA%E6%AD%A5%E9%81%93",
+    "id": "poi-904510",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.1638919,
+    "lng": 129.1961296
+  },
+  {
+    "name": "海雲台31cm海鮮刀削麵（松亭店）",
+    "local_name": "해운대31cm해물칼국수",
+    "english_name": "Haeundae 31cm Haemul Kalguksu",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "滿滿大份量新鮮海鮮的超人氣刀削麵",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E6%B5%B7%E9%9B%B2%E5%8F%B031cm%E6%B5%B7%E9%AE%AE%E5%88%80%E5%89%8A%E9%BA%B5%EF%BC%88%E6%9D%BE%E4%BA%AD%E5%BA%97%EF%BC%89",
+    "id": "poi-952921",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "海東龍宮寺",
+    "local_name": "해동용궁사",
+    "english_name": "Haedong Yonggungsa Temple",
+    "city_or_area": "釜山機張",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "依海而建、聽著海浪聲祈福的特色寺廟",
+    "recommended_items": [],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%A9%9F%E5%BC%B5%20%E6%B5%B7%E6%9D%B1%E9%BE%8D%E5%AE%AE%E5%AF%BA",
+    "id": "poi-895561",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.1884335,
+    "lng": 129.2229764
+  },
+  {
+    "name": "海雲台母牛肋排家",
+    "local_name": "해운대암소갈비집",
+    "english_name": "Haeundae Amso Galbi Jip",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "香氣迷人的排隊頂級烤牛肋排名店",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E6%B5%B7%E9%9B%B2%E5%8F%B0%E6%AF%8D%E7%89%9B%E8%82%8B%E6%8E%92%E5%AE%B6",
+    "id": "poi-544186",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "最佳西方飯店－海雲台店",
+    "local_name": "베스트웨스턴 호텔 해운대",
+    "english_name": "Best Western Haeundae Hotel",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "飯店",
+    "summary": "鄰近海雲台沙灘的便利舒適住宿",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E6%9C%80%E4%BD%B3%E8%A5%BF%E6%96%B9%E9%A3%AF%E5%BA%97%EF%BC%8D%E6%B5%B7%E9%9B%B2%E5%8F%B0%E5%BA%97",
+    "id": "poi-245141",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "海雲台海水浴場",
+    "local_name": "해운대해수욕장",
+    "english_name": "Haeundae Beach",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "韓國最具代表性、看海踏浪的美麗沙灘",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E6%B5%B7%E9%9B%B2%E5%8F%B0%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4",
+    "id": "poi-997982",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.1592859,
+    "lng": 129.1586091
+  },
+  {
+    "name": "SEA LIFE釜山水族館",
+    "local_name": "씨라이프 부산아쿠아리움",
+    "english_name": "SEA LIFE Busan Aquarium",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "適合親子同遊並欣賞美人魚秀的水族館",
+    "recommended_items": [
+      "美人魚秀"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20SEA%20LIFE%E9%87%9C%E5%B1%B1%E6%B0%B4%E6%97%8F%E9%A4%A8",
+    "id": "poi-420903",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.1591884,
+    "lng": 129.1610222
+  },
+  {
+    "name": "舒暢鱈魚湯",
+    "local_name": "속시원한대구탕",
+    "english_name": "Soksiwonhan Daegutang",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "湯頭清甜鮮美暖胃的在地鱈魚湯",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E8%88%92%E6%9A%A2%E9%B1%88%E9%AD%9A%E6%B9%AF",
+    "id": "poi-943808",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 37.4905779,
+    "lng": 127.0335666
+  },
+  {
+    "name": "海雲台傳統市場",
+    "local_name": "해운대시장",
+    "english_name": "Haeundae Traditional Market",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "聚集眾多道地小吃與糖餅的熱鬧市場",
+    "recommended_items": [
+      "名品糖餅"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E6%B5%B7%E9%9B%B2%E5%8F%B0%E5%82%B3%E7%B5%B1%E5%B8%82%E5%A0%B4",
+    "id": "poi-412355",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.1603535,
+    "lng": 129.1620271
+  },
+  {
+    "name": "密陽血腸豬肉湯飯",
+    "local_name": "밀양순대돼지국밥",
+    "english_name": "Miryang Sundae Dwaeji Gukbap",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "湯頭濃郁暖心的在地代表豬肉湯飯",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E5%AF%86%E9%99%BD%E8%A1%80%E8%85%B8%E8%B1%AC%E8%82%89%E6%B9%AF%E9%A3%AF",
+    "id": "poi-530725",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.1618349,
+    "lng": 129.1601213
+  },
+  {
+    "name": "The Bay 101",
+    "local_name": "더베이 101",
+    "english_name": "The Bay 101",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "能拍攝夢幻城市大樓倒影的夜景勝地",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20The%20Bay%20101",
+    "id": "poi-467419",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.1565941,
+    "lng": 129.1520866
+  },
+  {
+    "name": "Skyline Luge Busan斜坡滑車",
+    "local_name": "스카이라인 루지 부산",
+    "english_name": "Skyline Luge Busan",
+    "city_or_area": "釜山機張",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "像真實版賽車一樣刺激好玩的極速下坡滑車",
+    "recommended_items": [],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%A9%9F%E5%BC%B5%20Skyline%20Luge%20Busan%E6%96%9C%E5%9D%A1%E6%BB%91%E8%BB%8A",
+    "id": "poi-728180",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.1941296,
+    "lng": 129.2191333
+  },
+  {
+    "name": "釜山樂天世界冒險樂園",
+    "local_name": "롯데월드 어드벤처 부산",
+    "english_name": "Lotte World Adventure Busan",
+    "city_or_area": "釜山機張",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "充滿童話氛圍與刺激遊樂設施的主題樂園",
+    "recommended_items": [],
+    "estimated_stay_minutes": 180,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%A9%9F%E5%BC%B5%20%E9%87%9C%E5%B1%B1%E6%A8%82%E5%A4%A9%E4%B8%96%E7%95%8C%E5%86%92%E9%9A%AA%E6%A8%82%E5%9C%92",
+    "id": "poi-871622",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "Lotte Premium Outlets東釜山店",
+    "local_name": "롯데프리미엄아울렛 동부산점",
+    "english_name": "Lotte Premium Outlets East Busan",
+    "city_or_area": "釜山機張",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "非常好逛且品牌齊全的大型購物商場",
+    "recommended_items": [],
+    "estimated_stay_minutes": 120,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%A9%9F%E5%BC%B5%20Lotte%20Premium%20Outlets%E6%9D%B1%E9%87%9C%E5%B1%B1%E5%BA%97",
+    "id": "poi-434392",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.192307,
+    "lng": 129.2125516
+  },
+  {
+    "name": "新世界百貨公司Centum City店",
+    "local_name": "신세계백화점 센텀시티점",
+    "english_name": "Shinsegae Department Store Centum City",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "號稱全世界最大、品牌極多的超大型百貨",
+    "recommended_items": [],
+    "estimated_stay_minutes": 150,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E6%96%B0%E4%B8%96%E7%95%8C%E7%99%BE%E8%B2%A8%E5%85%AC%E5%8F%B8Centum%20City%E5%BA%97",
+    "id": "poi-876958",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.1687608,
+    "lng": 129.1296435
+  },
+  {
+    "name": "SPA LAND汗蒸幕",
+    "local_name": "스파랜드 센텀시티",
+    "english_name": "Spa Land Centum City",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "景點",
+    "summary": "擁有13種特色烤房的頂級五星級汗蒸幕",
+    "recommended_items": [],
+    "estimated_stay_minutes": 120,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20SPA%20LAND%E6%B1%97%E8%92%B8%E5%B9%95",
+    "id": "poi-284009",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.1687198,
+    "lng": 129.1293987
+  },
+  {
+    "name": "松亭三代豬肉湯飯",
+    "local_name": "송정삼대국밥",
+    "english_name": "Songjeong Samdae Gukbap",
+    "city_or_area": "釜山西面",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "西面傳承80年的老字號豬肉湯飯名店",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E8%A5%BF%E9%9D%A2%20%E6%9D%BE%E4%BA%AD%E4%B8%89%E4%BB%A3%E8%B1%AC%E8%82%89%E6%B9%AF%E9%A3%AF",
+    "id": "poi-46354",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "60炸雞",
+    "local_name": "60계치킨",
+    "english_name": "60 Chicken",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "BTS柾國加持、酥脆美味的人氣炸雞店",
+    "recommended_items": [
+      "CCC炸雞"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%2060%E7%82%B8%E9%9B%9E",
+    "id": "poi-99187",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 37.5909885,
+    "lng": 127.0532362
+  },
+  {
+    "name": "Fingers & Chat Dining Pub",
+    "local_name": "핑거스앤챗",
+    "english_name": "Fingers & Chat Dining Pub",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "餐廳",
+    "summary": "位於The Bay 101旁的熱門炸魚薯條餐廳",
+    "recommended_items": [
+      "炸魚薯條"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20Fingers%20%26%20Chat%20Dining%20Pub",
+    "id": "poi-476969",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "古來思魚糕",
+    "local_name": "고래사어묵",
+    "english_name": "Goraesa Fish Cake",
+    "city_or_area": "釜山海雲台",
+    "city_english": "Busan",
+    "country_code": "kr",
+    "category": "飲料/甜點",
+    "summary": "種類豐富、口感彈牙的知名釜山魚糕店",
+    "recommended_items": [],
+    "estimated_stay_minutes": 30,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E5%B1%B1%E6%B5%B7%E9%9B%B2%E5%8F%B0%20%E5%8F%A4%E4%BE%86%E6%80%9D%E9%AD%9A%E7%B3%95",
+    "id": "poi-357966",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/busan-travel/"
+    ],
+    "lat": 35.1625088,
+    "lng": 129.1594819
   }
 ]
