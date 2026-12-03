@@ -1,0 +1,72 @@
+[
+  {
+    "id": "poi-100001",
+    "name": "% Arabica 京都東山店",
+    "category": "飲料/甜點",
+    "city_or_area": "京都東山",
+    "summary": "八坂之塔旁人氣網美咖啡廳，必喝京都拿鐵配古街景",
+    "recommended_items": ["Kyoto Latte", "西班牙拿鐵"],
+    "estimated_stay_minutes": 40,
+    "lat": 34.99854,
+    "lng": 135.77932,
+    "mention_count": 5,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%25%20Arabica%20%E4%BA%AC%E9%83%BD%E6%9D%B1%E5%B1%B1%E5%BA%97",
+    "sources": ["https://example-travel-blog.com/kyoto-food-guide"]
+  },
+  {
+    "id": "poi-100002",
+    "name": "八坂神社",
+    "category": "景點",
+    "city_or_area": "京都祇園",
+    "summary": "24小時開放的京都指標神社，夜間提燈點燈氣氛絕佳",
+    "recommended_items": ["舞殿提燈夜景", "美御前社美容水"],
+    "estimated_stay_minutes": 45,
+    "lat": 35.003656,
+    "lng": 135.778553,
+    "mention_count": 4,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E7%A5%87%E5%9C%92%20%E5%85%AB%E5%9D%82%E7%A5%9E%E7%A4%BE",
+    "sources": ["https://example-travel-blog.com/kyoto-5-days-itinerary"]
+  },
+  {
+    "id": "poi-100003",
+    "name": "中村藤吉 京都駅店",
+    "category": "飲料/甜點",
+    "city_or_area": "京都車站",
+    "summary": "宇治老字號抹茶專賣店，生茶果凍與抹茶聖代必吃",
+    "recommended_items": ["生茶ゼリイ抹茶", "抹茶蕎麥麵"],
+    "estimated_stay_minutes": 60,
+    "lat": 34.985849,
+    "lng": 135.758767,
+    "mention_count": 4,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%9D%91%E8%97%A4%E5%90%89%20%E4%BA%AC%E9%83%BD%E9%A7%85%E5%BA%97",
+    "sources": ["https://example-travel-blog.com/kyoto-food-guide"]
+  },
+  {
+    "id": "poi-100004",
+    "name": "京都勝牛 先斗町本店",
+    "category": "餐廳",
+    "city_or_area": "京都先斗町",
+    "summary": "60秒高溫炸出的外酥內嫩炸牛排，可搭配山椒鹽與溫泉蛋",
+    "recommended_items": ["黑毛和牛炸牛排定食", "半熟溫泉蛋沾醬"],
+    "estimated_stay_minutes": 60,
+    "lat": 35.00634,
+    "lng": 135.77105,
+    "mention_count": 3,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%8B%9D%E7%89%9B%20%E5%85%88%E6%96%97%E7%94%BA%E6%9C%AC%E5%BA%97",
+    "sources": ["https://example-travel-blog.com/kyoto-food-guide"]
+  },
+  {
+    "id": "poi-100005",
+    "name": "南禪寺 水路閣",
+    "category": "景點",
+    "city_or_area": "京都左京區",
+    "summary": "明治時代紅磚拱橋水道，與周圍楓葉及古寺形成獨特畫面",
+    "recommended_items": ["水路閣拱門拍人像", "三門登高眺望"],
+    "estimated_stay_minutes": 75,
+    "lat": 35.01125,
+    "lng": 135.79374,
+    "mention_count": 3,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%8D%97%E7%A6%AA%E5%AF%BA%20%E6%B0%B4%E8%B7%AF%E9%96%A3",
+    "sources": ["https://example-travel-blog.com/kyoto-5-days-itinerary"]
+  }
+]

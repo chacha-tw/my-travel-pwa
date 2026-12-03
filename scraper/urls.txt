@@ -1,0 +1,3 @@
+# 在此填入待爬取的旅遊部落格文章網址（一行一個，# 開頭為註解）
+# https://example-travel-blog.com/kyoto-food-guide
+# https://example-travel-blog.com/kyoto-5-days-itinerary
