@@ -39,9 +39,11 @@ my-travel-pwa/
 │   ├── .env.example            # VITE_GAS_API_URL, VITE_GOOGLE_MAPS_API_KEY
 │   ├── package.json
 │   └── vite.config.ts          # 設定 base 路徑與 VitePWA manifest
-├── scraper/                    # 本機資料萃取管線
-│   ├── scraper_pipeline.py     # Firecrawl Local (v2) + Gemini + Geocoding 景點萃取腳本
-│   ├── urls.txt                # 待爬取的旅遊文章網址清單
+├── scraper/                    # 本機資料萃取管線（依 trip_id 從源頭分檔）
+│   ├── trips/
+│   │   ├── trip-busan-2026.txt # 釜山旅程攻略網址清單
+│   │   └── trip-kyoto-2026.txt # 京都旅程攻略網址清單
+│   ├── scraper_pipeline.py     # Firecrawl Local (v2) + Gemini + Geocoding 分旅程景點萃取腳本
 │   ├── requirements.txt        # Python 依賴套件
 │   └── .env.example            # FIRECRAWL_API_URL, FIRECRAWL_API_KEY, GEMINI_API_KEY
 ├── gas/                        # Google Apps Script 後端程式碼
@@ -135,8 +137,8 @@ my-travel-pwa/
 * [x] 前端啟動時呼叫 `getBootstrap` 寫入 `localStorage`；斷網時自動讀取快取並將異動存入待同步佇列，連網後自動補寫回 Google Sheets。
 * [x] 完成行程、住宿、記帳與打包清單的完整新增、修改與刪除。
 
-### Phase 3：Firecrawl Local + Gemini + Geocoding 自動化管線
-* [x] 升級 `scraper/scraper_pipeline.py` 相容 Firecrawl Local (Rust v2 API) 與 `uv` 執行流程，加入 Gemini 503/429 自動重試與國別鎖定原文定位，完成實測並產出釜山 62 筆 `pois.json`。
+### Phase 3：Firecrawl Local + Gemini + Geocoding 分旅程自動化管線
+* [x] 升級 `scraper/scraper_pipeline.py` 相容 Firecrawl Local (Rust v2 API) 與 `uv` 執行流程，加入 Gemini 503/429 自動重試、國別鎖定原文定位、分類 `景點 / 餐廳 / 飲料 / 購物 / 飯店 / 交通/其他`，並以 `trip_id` 從源頭隔離網址清單（`scraper/trips/{trip_id}.txt`）與景點池（`frontend/public/data/pois/{trip_id}.json`）。
 
 ### Phase 4：Google Drive 每日精選相簿、隨手拍貼圖編輯器與 LINE 晨間推播
 * [x] 實作 PWA 照片前端自動壓縮上傳／刪除、Google Drive 自動建立 `DayN` 資料夾、授權驗證函式（`authorizeDriveWritePermission`）、**分級縮圖效能最佳化**（`photoUrl.ts` 依場景載入 `w320`/`w480`/`w1200`、Stale-While-Revalidate 本機快取優先零閃爍、行程卡限 3 張 `+N`、頂部列限 6 張可收合、相簿 12 張分批載入、燈箱左右切換）與「一鍵匯出今日遊記 Markdown」。

@@ -10,8 +10,8 @@
 flowchart TD
     Start(["✈️ 決定旅遊目的地"]) --> S1_1
 
-    subgraph Stage1["階段一：行前情報收集（本機多國爬蟲管線）"]
-        S1_1["📝 將旅遊部落格網址貼入 scraper/urls.txt"]
+    subgraph Stage1["階段一：行前情報收集（依 trip_id 獨立爬蟲管線）"]
+        S1_1["📝 建立該旅程網址清單 scraper/trips/{trip_id}.txt"]
         S1_2["🦀 啟動 firecrawl-local serve 抓取文章 Markdown"]
         S1_3["🧠 Gemini 萃取景點/餐廳/飲料/購物/飯店、原文名與國別碼"]
         S1_4["📍 Nominatim 鎖定國別查詢精準經緯度"]
@@ -165,7 +165,7 @@ flowchart LR
 
 | 階段 | 要做什麼 | 操作入口 / 指令 |
 | :--- | :--- | :--- |
-| **1. 抓景點池** | 貼上想參考的旅遊部落格網址 | 編輯 `scraper/urls.txt` → 終端機 1 跑 `firecrawl-local serve` → 終端機 2 跑 `uv run --with-requirements requirements.txt scraper_pipeline.py` → `git push` |
+| **1. 抓景點池** | 建立該趟旅程的旅遊部落格網址清單 | 建立 `scraper/trips/{trip_id}.txt` → 終端機 1 跑 `firecrawl-local serve` → 終端機 2 跑 `uv run --with-requirements requirements.txt scraper_pipeline.py --trip {trip_id}` → `git push` |
 | **2. 排每日行程** | 從推薦景點池挑景點排進 Day 1 ~ N | PWA「**地圖**」分頁點橘色景點 → 按「**一鍵加入 Day N**」→ 到「**行程**」調整時間與交通備註（同步看當地／台灣雙時區） |
 | **3. 管住宿** | 集中訂房代號、Wi-Fi 與司機大字地址 | PWA「**住宿**」分頁新增／編輯飯店，搭計程車時點「**給司機看（大字卡）**」 |
 | **4. 行前打包** | 確認證件、網卡、票券與日用品 | PWA「**打包/相簿 → 行前打包清單**」勾選確認完成進度條 |

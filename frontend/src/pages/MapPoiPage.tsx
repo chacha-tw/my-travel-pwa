@@ -339,9 +339,9 @@ export function MapPoiPage({
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-xs leading-relaxed text-slate-500">
             此旅程尚未建立專屬景點池（或此分類無符合項目）。
             <br />
-            可執行{' '}
+            請建立 <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[11px]">scraper/trips/{activeTrip.id}.txt</code> 後執行{' '}
             <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-700">
-              scraper_pipeline.py --trip {activeTrip.id} --urls urls_xxx.txt
+              scraper_pipeline.py --trip {activeTrip.id}
             </code>{' '}
             產生專屬景點資料。
           </div>

@@ -1,15 +1,17 @@
 """
-自助旅行景點萃取管線 v2.1 (Firecrawl Local v2 + Gemini Structured Outputs + Nominatim Geocoding)
+自助旅行景點萃取管線 v2.2 (Firecrawl Local v2 + Gemini Structured Outputs + Nominatim Geocoding)
 
-每趟旅程獨立產出專屬景點池：../frontend/public/data/pois/{trip_id}.json
+從源頭以 trip_id 徹底隔離每趟旅程：
+- 網址清單輸入：scraper/trips/{trip_id}.txt
+- 景點池輸出：../frontend/public/data/pois/{trip_id}.json
 支援分類：景點 / 餐廳 / 飲料 / 購物 / 飯店 / 交通/其他
 
 執行方式（推薦搭配 Firecrawl Local Rust 版與 uv）：
 1. 複製 .env.example 為 .env 並填入 GEMINI_API_KEY（FIRECRAWL_API_KEY=fc-local-dev 免申請）
 2. 終端機 1 啟動本機抓取服務：firecrawl-local serve
-3. 終端機 2 指定旅程 ID 與網址清單執行爬蟲（只覆寫該旅程自己的景點池，不影響其他旅程）：
-   - 爬京都：uv run --with-requirements requirements.txt scraper_pipeline.py --trip trip-kyoto-2026 --urls urls_kyoto.txt
-   - 爬釜山：uv run --with-requirements requirements.txt scraper_pipeline.py --trip trip-busan-2026 --urls urls_busan.txt
+3. 終端機 2 指定旅程 ID 執行爬蟲（自動讀取 trips/{trip_id}.txt 並覆寫 pois/{trip_id}.json）：
+   - 爬京都：uv run --with-requirements requirements.txt scraper_pipeline.py --trip trip-kyoto-2026
+   - 爬釜山：uv run --with-requirements requirements.txt scraper_pipeline.py --trip trip-busan-2026
    - 若想在「同一趟旅程」追加新文章而非覆寫，可加上 --merge
 """
 
@@ -397,14 +399,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="My Travel PWA 分旅程景點萃取管線")
     parser.add_argument(
         "--trip",
-        required=False,
-        default="trip-kyoto-2026",
-        help="目標旅程 ID（對應 Trips 工作表 id，輸出至 ../frontend/public/data/pois/{trip}.json）",
+        required=True,
+        help="目標旅程 ID（對應 Trips 工作表 id，自動讀取 trips/{trip}.txt 並輸出 pois/{trip}.json）",
     )
     parser.add_argument(
         "--urls",
-        default="urls.txt",
-        help="指定待爬取網址清單檔（預設 urls.txt，例如 --urls urls_kyoto.txt）",
+        default="",
+        help="(選填) 自訂網址清單路徑，未填時自動讀取 trips/{trip}.txt",
     )
     parser.add_argument(
         "--merge",
@@ -414,15 +415,21 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     safe_trip_id = re.sub(r'[\\/:*?"<>|]', "_", args.trip.strip()) or "default-trip"
+    urls_file = args.urls.strip() or f"trips/{safe_trip_id}.txt"
     output_file = f"../frontend/public/data/pois/{safe_trip_id}.json"
 
-    target_urls = load_urls(args.urls)
+    if not os.path.exists(urls_file):
+        print(f"⚠️ 找不到網址清單檔：{urls_file}")
+        print(f"   請先建立 {urls_file} 並一行貼入一個旅遊文章網址後再執行。")
+        raise SystemExit(1)
+
+    target_urls = load_urls(urls_file)
     if not target_urls:
-        print(f"⚠️ {args.urls} 中沒有有效的網址，請先新增旅遊文章網址後再執行。")
+        print(f"⚠️ {urls_file} 中沒有有效的網址，請先新增旅遊文章網址後再執行。")
         raise SystemExit(0)
 
     print(f"🧳 目標旅程：{safe_trip_id} → 輸出檔案：{output_file}")
-    print(f"📋 讀取網址清單：{args.urls}（共 {len(target_urls)} 篇）")
+    print(f"📋 讀取網址清單：{urls_file}（共 {len(target_urls)} 篇）")
     fc_app, gemini_client = init_clients()
     collected_spots = []
 

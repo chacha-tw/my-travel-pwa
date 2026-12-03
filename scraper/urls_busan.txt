@@ -1,6 +1,0 @@
-# 🇰🇷 韓國釜山自由行攻略網址清單
-# 執行方式：uv run --with-requirements requirements.txt scraper_pipeline.py --trip trip-busan-2026 --urls urls_busan.txt
-https://alinalife.tw/busan5days/
-https://bobbytravel.tw/busan-travel/
-https://whatime.space/visit-busan-pass/
-https://helena.tw/category/1388212/

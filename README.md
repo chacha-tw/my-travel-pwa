@@ -40,20 +40,20 @@ npm run dev
 
 本專案爬蟲採用輕量 Rust 版 **Firecrawl Local**（免 Docker、v2 API、免 API Key）與 **Gemini Structured Outputs**：
 
-1. 在 `scraper/` 建立 `.env`（由 `.env.example` 複製）並填入 `GEMINI_API_KEY`（`FIRECRAWL_API_KEY=fc-local-dev` 維持預設即可），並於 `scraper/urls.txt` 加入目標文章網址。
+1. 在 `scraper/` 建立 `.env`（由 `.env.example` 複製）並填入 `GEMINI_API_KEY`（`FIRECRAWL_API_KEY=fc-local-dev` 維持預設即可），並於 `scraper/trips/{trip_id}.txt` 建立該趟旅程的目標文章清單（如 `trips/trip-kyoto-2026.txt`）。
 2. 開啟第一個終端機啟動 Firecrawl Local（預設 Port `3002`）：
    ```powershell
    firecrawl-local serve
    ```
-3. 開啟第二個終端機使用 `uv` 指定旅程 ID 與網址清單執行爬蟲（預設只覆寫該旅程自己的 `pois/{trip_id}.json`，完全不影響其他旅程；同旅程想追加新文章時再加 `--merge`）：
+3. 開啟第二個終端機使用 `uv` 指定 `--trip <trip_id>` 執行爬蟲（自動讀取 `trips/{trip_id}.txt` 並只覆寫該旅程的 `pois/{trip_id}.json`，完全不影響其他旅程；同旅程想追加新文章時再加 `--merge`）：
    ```powershell
    cd scraper
-   # 爬京都 → 產出 frontend/public/data/pois/trip-kyoto-2026.json
-   uv run --with-requirements requirements.txt scraper_pipeline.py --trip trip-kyoto-2026 --urls urls_kyoto.txt
-   # 爬釜山 → 產出 frontend/public/data/pois/trip-busan-2026.json
-   uv run --with-requirements requirements.txt scraper_pipeline.py --trip trip-busan-2026 --urls urls_busan.txt
+   # 爬京都：讀 trips/trip-kyoto-2026.txt → 產出 frontend/public/data/pois/trip-kyoto-2026.json
+   uv run --with-requirements requirements.txt scraper_pipeline.py --trip trip-kyoto-2026
+   # 爬釜山：讀 trips/trip-busan-2026.txt → 產出 frontend/public/data/pois/trip-busan-2026.json
+   uv run --with-requirements requirements.txt scraper_pipeline.py --trip trip-busan-2026
    ```
-   *(若未使用 `uv`，亦可用傳統 `pip install -r requirements.txt && python scraper_pipeline.py --trip ... --urls ...`)*
+   *(若未使用 `uv`，亦可用傳統 `pip install -r requirements.txt && python scraper_pipeline.py --trip ...`)*
 4. 執行完畢會自動分類為 `景點 / 餐廳 / 飲料 / 購物 / 飯店 / 交通/其他` 並輸出至 `frontend/public/data/pois/{trip_id}.json`。
 
 ## 建置、部署與 GAS 初始化
