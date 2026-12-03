@@ -4,13 +4,13 @@
 本專案旨在打造一個**零伺服器成本、離線優先（Offline-First）**的個人自助旅行 PWA 網頁應用程式，融入背包客實戰規劃邏輯（預算控管、交通接駁細節、住宿大字卡、行前打包清單），同時作為團隊新人練習全端開發、API 串接與自動化資料管線（Data Pipeline）的實戰專案。
 
 ### 定案技術棧 (Tech Stack)
-* **前端框架與託管**：**Vite + React (TypeScript / JSX) + Tailwind CSS + `vite-plugin-pwa`**，部署於 **GitHub Pages**。
-* **地圖與導航**：**Google Maps JavaScript API (`@vis.gl/react-google-maps`)**（單日路線圖釘與距離估算）＋ **Google Maps URL Scheme**（點擊一鍵喚起手機原生導航）。
-* **後端 / BFF (Backend for Frontend)**：**Google Apps Script (GAS)** 部署為 Web App，提供 RESTful 風格的 JSON API 並處理定時排程。
+* **前端框架與託管**：**Vite + React (TypeScript) + Tailwind CSS + `vite-plugin-pwa`**，部署於 **GitHub Pages**。
+* **地圖與導航**：**Google Maps JavaScript API (`@vis.gl/react-google-maps` `AdvancedMarker`)**（單日路線圖釘與距離估算）＋ **Google Maps URL Scheme**（可讀地名與自動起點導航）。
+* **後端 / BFF (Backend for Frontend)**：**Google Apps Script (GAS)** 部署為 Web App，強制 `APP_PASSCODE` 驗證，提供 JSON API 並處理定時排程。
 * **資料庫 (Database)**：**Google Sheets**（5 張核心資料表，免架設資料庫且方便手動微調）。
-* **爬蟲與資料萃取管線**：本機執行 **Python + Firecrawl Local + Gemini API (Structured Outputs) + Nominatim Geocoding**，將旅遊部落格轉為含經緯度座標的標準 `pois.json`。
-* **每日精選照片**：**Google Drive 特定資料夾**（依日期建立 `Day1`, `Day2` 子資料夾，透過 GAS 讀取高畫質縮圖連結）。
-* **通知推播**：**LINE Messaging API**（由 GAS 定時觸發器每日早晨發送當日行程、住宿與預算摘要）。
+* **爬蟲與資料萃取管線**：本機執行 **Python (`uv`) + Firecrawl Local (Rust v2 API) + Gemini API (Structured Outputs) + Nominatim Geocoding**，將旅遊部落格轉為含經緯度座標的標準 `pois.json`。
+* **每日精選照片**：**Google Drive 特定資料夾**（由 PWA 前端自動壓縮上傳並自動建立 `Day1`, `Day2` 子資料夾，透過 GAS 讀取高畫質縮圖、刪除與行程關聯）。
+* **通知推播**：**LINE Messaging API**（由 GAS 定時觸發器每日早晨發送當日行程、住宿與預算摘要，另附 `testLineBriefing` 測試函式）。
 
 ---
 
@@ -27,20 +27,25 @@ my-travel-pwa/
 │   │   │   └── pois.json       # 由 Python 爬蟲管線產出的景點池資料庫 (含經緯度)
 │   │   └── icons/              # PWA 應用程式圖示 (192x192, 512x512)
 │   ├── src/
-│   │   ├── api/                # 串接 GAS Web App 的 fetch 封裝
-│   │   ├── components/         # UI 元件 (行程卡片、Google Map 視圖、大字住宿卡、記帳彈窗)
-│   │   ├── pages/              # 頁面 (每週總覽、單日行程 CRUD、景點探索、預算記帳、行前打包、每日相簿)
-│   │   └── utils/              # Haversine 距離計算、LocalStorage 離線快取管理
+│   │   ├── api/                # 串接 GAS Web App 的 POST/token fetch 封裝
+│   │   ├── components/         # UI 元件 (底部導覽、行程彈窗、大字住宿卡、解鎖頁、照片上傳與燈箱)
+│   │   ├── data/               # 內建釜山五天四夜示範資料 (mockData.ts)
+│   │   ├── hooks/              # useTravelData (含離線待同步佇列)、useDayPhotos
+│   │   ├── pages/              # 五大分頁 (行程、地圖與景點池、住宿大字卡、預算記帳、打包與相簿)
+│   │   ├── types/              # TypeScript 核心型別定義
+│   │   └── utils/              # geo.ts、timezone.ts、storage.ts、imageCompress.ts、markdownExport.ts
 │   ├── .env.example            # VITE_GAS_API_URL, VITE_GOOGLE_MAPS_API_KEY
 │   ├── package.json
-│   └── vite.config.js          # 設定 base 路徑與 VitePWA manifest
+│   └── vite.config.ts          # 設定 base 路徑與 VitePWA manifest
 ├── scraper/                    # 本機資料萃取管線
-│   ├── scraper_pipeline.py     # Firecrawl + Gemini + Geocoding 景點萃取腳本
+│   ├── scraper_pipeline.py     # Firecrawl Local (v2) + Gemini + Geocoding 景點萃取腳本
 │   ├── urls.txt                # 待爬取的旅遊文章網址清單
 │   ├── requirements.txt        # Python 依賴套件
-│   └── .env.example            # FIRECRAWL_API_URL, GEMINI_API_KEY
+│   └── .env.example            # FIRECRAWL_API_URL, FIRECRAWL_API_KEY, GEMINI_API_KEY
 ├── gas/                        # Google Apps Script 後端程式碼
-│   └── Code.gs                 # 處理 5 張 Sheets CRUD、Drive 照片讀取與 LINE 推播
+│   └── Code.gs                 # APP_PASSCODE 驗證、5 張 Sheets CRUD、Drive 相簿讀寫刪、LINE 推播與資料種子
+├── ENV_GUIDE.md                # 環境、帳號與安全設定指南
+├── README.md                   # 專案快速啟動手冊
 └── SPEC.md                     # 本專案技術規格書
 ```
 
@@ -112,15 +117,16 @@ my-travel-pwa/
 
 ## 4. Google Apps Script (GAS) API 規格 (`Code.gs`)
 
-為避開跨網域 CORS Preflight（`OPTIONS`）限制，所有寫入操作統一透過 `POST`（`Content-Type: text/plain;charset=utf-8`）傳送 JSON 字串。
+為避開跨網域 CORS Preflight（`OPTIONS`）限制並防止通行碼曝光於 URL 紀錄，前端所有讀寫操作統一透過 `POST`（`Content-Type: text/plain;charset=utf-8`）傳送 JSON 字串，並強制驗證 GAS 指令碼屬性中的 `APP_PASSCODE`（Fail-Closed）。
 
 ### 端點總覽（單一 GAS Web App URL）
 * **一次取得全站初始化資料（離線快取用）**：
-  * `GET {GAS_URL}?action=getBootstrap`
+  * `POST {GAS_URL}`：`{ "action": "getBootstrap", "token": "{APP_PASSCODE}" }`
   * 回傳：`{ "status": "success", "itinerary": [...], "accommodations": [...], "expenses": [...], "checklist": [...] }`
-* **取得指定日期的 Google Drive 精選照片**：
-  * `GET {GAS_URL}?action=getPhotos&dayFolder=Day1`
-  * 邏輯：在指定的根資料夾下尋找名為 `Day1` 的子資料夾，回傳所有圖片的高畫質縮圖連結（`https://drive.google.com/thumbnail?id={fileId}&sz=w1200`）。
+* **每日精選照片讀取／上傳／刪除**：
+  * 讀取：`POST {GAS_URL}` → `{ "action": "getPhotos", "dayFolder": "Day1", "token": "..." }`
+  * 上傳：`POST {GAS_URL}` → `{ "action": "uploadPhoto", "dayFolder": "Day1", "fileName": "...", "mimeType": "image/jpeg", "base64Data": "...", "itineraryId": "...", "caption": "...", "token": "..." }`（自動建立不存在的 `DayN` 資料夾）
+  * 刪除：`POST {GAS_URL}` → `{ "action": "deletePhoto", "fileId": "...", "token": "..." }`（僅允許刪除 `DRIVE_ROOT_FOLDER_ID` 底下照片）
 * **通用資料表 CRUD 操作**：
   * `POST {GAS_URL}`
   * Payload 範例：
@@ -128,15 +134,16 @@ my-travel-pwa/
     {
       "action": "create",
       "sheet": "Itinerary",
+      "token": "{APP_PASSCODE}",
       "data": {
         "day_num": 1,
-        "date": "2026-04-10",
+        "date": "2026-05-15",
         "time_slot": "14:00",
-        "title": "藍瓶咖啡 京都六角店",
-        "category": "飲料/甜點",
-        "transit_note": "烏丸御池站步行5分鐘",
-        "lat": 35.0068,
-        "lng": 135.7604
+        "title": "密陽血腸豬肉湯飯（海雲台店）",
+        "category": "餐廳",
+        "transit_note": "地鐵海雲台站 5 號出口步行 6 分鐘",
+        "lat": 35.1615,
+        "lng": 129.1602
       }
     }
     ```
@@ -144,29 +151,29 @@ my-travel-pwa/
 
 ---
 
-## 5. 新人四階段開發任務清單 (Milestone Backlog)
+## 5. 四階段開發任務清單 (Milestone Backlog)
 
 ### Phase 1：React PWA 基礎與背包客核心介面（靜態 MVP）
-* [ ] 使用 Vite 建立 React + Tailwind CSS 專案，設定 `vite-plugin-pwa`（離線快取與加入主畫面圖示）。
-* [ ] 實作底部導覽列（Bottom Navigation）與 5 大核心分頁：
-  1. **行程（每週切換＋單日時間軸）**：支援切換 Day 1~N，每張行程卡清楚標示時間、**交通接駁提示（`transit_note`）**、地圖定位與完成勾選。
-  2. **地圖與景點池**：整合 `@vis.gl/react-google-maps`，在 Google Maps 上同時顯示「當日已排行程（藍色圖釘）」與「爬蟲抓出的附近推薦景點（橘色圖釘）」，支援一鍵加入單日行程。
-  3. **住宿大字卡**：顯示每日入住飯店，點擊「給司機看」按鈕時全螢幕放大顯示當地語言地址（`local_address`）。
-  4. **預算記帳**：快速輸入當地幣別花費，自動依匯率換算台幣總支出與各類別圓餅/長條圖佔比。
-  5. **打包與相簿**：行前打包分類勾選清單（進度條顯示完成度）＋ 每日精選照片牆。
+* [x] 使用 Vite 建立 React (TypeScript) + Tailwind CSS 專案，設定 `vite-plugin-pwa`（離線快取與加入主畫面圖示）。
+* [x] 實作底部導覽列（Bottom Navigation）與 5 大核心分頁：
+  1. **行程（每週總覽＋單日時間軸）**：支援切換 Day 1~N、當地與台灣雙時區同步顯示、**交通接駁提示（`transit_note`）**、自動起點導航、內嵌當日精選照片列、狀態切換與完整 CRUD。
+  2. **地圖與景點池**：整合 `@vis.gl/react-google-maps`（`AdvancedMarker` + `Pin`），顯示當日行程（藍色編號圖釘）與爬蟲推薦景點（橘色圖釘），支援一鍵加入單日行程。
+  3. **住宿大字卡**：顯示入住資訊與完整 CRUD，點擊「給司機看」全螢幕放大當地語言地址（`local_address`）。
+  4. **預算記帳**：支援多幣別快速記帳、編輯／刪除，自動依匯率換算台幣總支出與各類別佔比長條圖。
+  5. **打包與相簿**：行前打包分類勾選清單（進度條顯示完成度）＋ 每日精選照片牆與直接上傳。
 
-### Phase 2：串接 Google Sheets + GAS 後端（實現全功能 CRUD 與離線同步）
-* [ ] 建立 `Travel_PWA_DB` 試算表，貼入 `gas/Code.gs` 並部署為 Web App。
-* [ ] 前端啟動時呼叫 `getBootstrap` 並將資料寫入 `localStorage`；斷網時自動讀取本地快取確保旅遊現場不中斷。
-* [ ] 完成行程、記帳與打包清單的即時新增、修改與刪除。
+### Phase 2：串接 Google Sheets + GAS 後端（全功能 CRUD、離線補同步與隱私鎖定）
+* [x] 建立試算表與 `gas/Code.gs`（含 `APP_PASSCODE` 驗證與 `seedBusanSampleData` 一鍵灌檔），部署為 Web App。
+* [x] 前端啟動時呼叫 `getBootstrap` 寫入 `localStorage`；斷網時自動讀取快取並將異動存入待同步佇列，連網後自動補寫回 Google Sheets。
+* [x] 完成行程、住宿、記帳與打包清單的完整新增、修改與刪除。
 
-### Phase 3：Firecrawl + Gemini + Geocoding 自動化管線
-* [ ] 本機啟動 Firecrawl（Docker 或 API），執行 `scraper/scraper_pipeline.py` 爬取目標旅遊文章。
-* [ ] 確認腳本自動萃取出景點、餐廳、飲料店，並透過 Nominatim API 補全經緯度座標（`lat`, `lng`），輸出至 `frontend/public/data/pois.json`。
+### Phase 3：Firecrawl Local + Gemini + Geocoding 自動化管線
+* [x] 升級 `scraper/scraper_pipeline.py` 相容 Firecrawl Local (Rust v2 API) 與 `uv` 執行流程，並建立 `urls.txt` 與初始釜山 `pois.json`。
+* [ ] 本機執行 `firecrawl-local serve` 與 `uv run --with-requirements requirements.txt scraper_pipeline.py` 實測抓取最新旅遊文章。
 
 ### Phase 4：Google Drive 每日精選相簿與 LINE 晨間推播
-* [ ] 建立 Google Drive 根資料夾並放入 `Day1` 測試照片，驗證前端相簿載入與「一鍵匯出今日遊記 Markdown」功能。
-* [ ] 在 GAS 設定 **Script Properties**（填入 `LINE_CHANNEL_ACCESS_TOKEN` 與 `LINE_USER_ID`），並建立每日早上 `07:30` 的時間觸發器，自動發送 LINE 晨間行程與預算提醒。
+* [x] 實作 PWA 照片前端自動壓縮上傳／刪除、Google Drive 自動建立 `DayN` 資料夾、授權驗證函式（`authorizeDriveWritePermission`）與「一鍵匯出今日遊記 Markdown」。
+* [x] 完成 GAS `sendDailyMorningLineBriefing` 與 `testLineBriefing` 推播函式及每日定時觸發器設定。
 
 ---
 

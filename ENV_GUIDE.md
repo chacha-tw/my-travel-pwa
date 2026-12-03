@@ -46,8 +46,8 @@ git config --local user.email "chacha.tw@gmail.com"
 | :--- | :--- | :--- |
 | **Google Sheets** | Google Drive (`MyTravelPWA_DB`) | 內含 `Itinerary`、`Accommodations`、`Expenses`、`Checklist`、`POI_Pool` 五張工作表。 |
 | **Google Apps Script** | `MyTravelPWA_Web` | 部署為 Web App（執行身分：**我**、存取權限：**所有人**），產生 `/exec` API 端點。 |
-| **Google Drive** | `Travel_Daily_Photos` 資料夾 | 依日期建立子資料夾（如 `Day1`, `Day2`），供 GAS 讀取每日精選照片縮圖。 |
-| **Google Maps API** | Google Cloud (`my-travel-pwa`) | **應用程式限制**：僅允許 `http://localhost:5173/*` 與 `https://chacha-tw.github.io/*`。<br>**API 限制**：僅限縮允許 `Maps JavaScript API`。 |
+| **Google Drive** | `Travel_Daily_Photos` 資料夾 | 由 PWA 上傳時自動建立 `Day1`, `Day2`... 子資料夾並存檔；建議將根資料夾共用設為「知道連結的使用者 → 檢視者」避免未登入裝置破圖。 |
+| **Google Maps API** | Google Cloud (`my-travel-pwa`) | **應用程式限制**：僅允許 `http://localhost:5173/*` 與 `https://chacha-tw.github.io/*`（務必含末尾 `/*`）。<br>**API 限制**：僅限縮允許 `Maps JavaScript API`。 |
 | **Gemini API** | Google AI Studio | 免費申請之 `GEMINI_API_KEY`，供本機 Python 爬蟲萃取結構化旅遊地點使用。 |
 | **LINE Messaging API** | LINE Developers (`MyTravelBot`) | **Channel ID**: `2012944808`。<br>需於官方帳號後台關閉「自動回應訊息」，並取得 `Channel access token` 與個人 `User ID`。 |
 
@@ -64,11 +64,14 @@ VITE_GAS_API_URL=https://script.google.com/macros/s/你的_GAS_部署_ID/exec
 
 # Google Cloud Console 取得的 Maps JavaScript API Key
 VITE_GOOGLE_MAPS_API_KEY=你的_GOOGLE_MAPS_API_KEY
+
+# (選填) Google Maps 自訂 Map ID（未填時預設使用 DEMO_MAP_ID 以支援 AdvancedMarker）
+# VITE_GOOGLE_MAPS_MAP_ID=你的_MAP_ID
 ```
 
 ### B. 本機 Python 爬蟲管線 (`scraper/.env`)
 ```env
-# 本地 Firecrawl 服務端點 (預設 Port 3002)
+# 本地 Firecrawl Local (Rust 版，透過 `firecrawl-local serve` 啟動於 Port 3002，免申請真 Key)
 FIRECRAWL_API_URL=http://localhost:3002
 FIRECRAWL_API_KEY=fc-local-dev
 
@@ -86,11 +89,14 @@ GEMINI_API_KEY=你的_GEMINI_API_KEY
 
 ---
 
-## 4. GAS 每日晨間 LINE 推播排程設定步驟
-1. 進入 `MyTravelPWA_Web` 的 Apps Script 編輯器左側選單，點擊 **「觸發條件 (鬧鐘圖示)」**。
-2. 點擊右下角 **「+ 新增觸發條件」**：
-   * 選擇您要執行的功能：`sendDailyMorningLineBriefing`
-   * 選擇活動來源：`時間驅動`
-   * 選擇時間型觸發條件類型：`日計時器`
-   * 選取時段：`上午 7 點到上午 8 點`
-3. 儲存後，系統即會在每天早上自動彙整當日行程、交通提醒、今晚住宿大字地址與累積預算花費推播至 LINE。
+## 4. GAS 每日晨間 LINE 推播與初始化檢查步驟
+1. **首次啟用 Drive 上傳授權**：在 Apps Script 編輯器上方選擇 `authorizeDriveWritePermission` 執行一次，完成 Google Drive 讀寫權限審查。
+2. **立即測試 LINE 推播**：選擇 `testLineBriefing` 執行一次，確認手機 LINE 收到 `🧪 [測試推播]` 訊息。
+3. **設定每日晨間排程**：
+   - 進入 `MyTravelPWA_Web` 的 Apps Script 編輯器左側選單，點擊 **「觸發條件 (鬧鐘圖示)」**。
+   - 點擊右下角 **「+ 新增觸發條件」**：
+     * 選擇您要執行的功能：`sendDailyMorningLineBriefing`
+     * 選擇活動來源：`時間驅動`
+     * 選擇時間型觸發條件類型：`日計時器`
+     * 選取時段：`上午 7 點到上午 8 點`
+   - 儲存後，系統即會在每天早上自動彙整當日行程、交通提醒、今晚住宿大字地址與累積預算花費推播至 LINE。

@@ -1,22 +1,24 @@
 /**
  * 自助旅行 PWA 後端 API (Google Apps Script)
  * 功能：
- * 1. 通行碼驗證 (APP_PASSCODE)：保護所有 Google Sheets 與 Drive 資料不被公開存取
+ * 1. 通行碼驗證 (APP_PASSCODE)：Fail-Closed 保護所有 Google Sheets 與 Drive 資料不被公開存取
  * 2. 讀取與寫入 Google Sheets (Itinerary, Accommodations, Expenses, Checklist, POI_Pool)
- * 3. 讀取 Google Drive 指定日期資料夾內的精選照片縮圖
- * 4. 每日早晨透過 LINE Messaging API 推播當日行程、住宿與花費摘要
+ * 3. Google Drive 每日精選照片讀取、前端壓縮上傳（自動建立 DayN 資料夾）與安全刪除
+ * 4. 每日早晨透過 LINE Messaging API 推播當日行程、住宿與花費摘要（另附 testLineBriefing 測試函式）
+ * 5. 一鍵建立 5 張工作表與釜山五天四夜示範資料（seedBusanSampleData / resetAndSeedBusanSampleData）
  *
- * 【設定步驟】
- * 1. 在 Google Sheets 擴充功能開啟 Apps Script，貼上本程式碼。
+ * 【設定與部署步驟】
+ * 1. 在 Google Sheets 擴充功能開啟 Apps Script，貼上本程式碼並存檔。
  * 2. 點擊左側「專案設定 (齒輪)」->「指令碼屬性 (Script Properties)」，新增以下屬性：
  *    - APP_PASSCODE              : 你的專屬解鎖通行碼（必填，未設定將拒絕所有外部 API 請求）
  *    - DRIVE_ROOT_FOLDER_ID      : 存放每日照片資料夾的 Google Drive 根資料夾 ID
  *    - LINE_CHANNEL_ACCESS_TOKEN : LINE Developers 取得的 Channel Access Token
  *    - LINE_USER_ID              : 你的個人 LINE User ID (用於接收推播)
- * 3. 點擊右上角「部署」->「新增部署作業」（或「管理部署作業」更新版本）-> 類型選「網頁應用程式 (Web App)」：
+ * 3. 首次啟用照片上傳時，在編輯器上方選擇 `authorizeDriveWritePermission` 執行一次以完成 Drive 寫入授權。
+ * 4. 點擊右上角「部署」->「新增部署作業」（或「管理部署作業」->「建立新版本」）：
  *    - 執行身分：我 (Me)
  *    - 誰可以存取：所有人 (Anyone)
- * 4. 複製產生的 Web App URL（/exec 結尾）填入前端 .env.local 與 GitHub Secrets 的 VITE_GAS_API_URL。
+ * 5. 複製產生的 Web App URL（/exec 結尾）填入前端 .env.local 與 GitHub Secrets 的 VITE_GAS_API_URL。
  */
 
 const SHEET_NAMES = {

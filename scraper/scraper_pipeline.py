@@ -1,3 +1,13 @@
+"""
+自助旅行景點萃取管線 (Firecrawl Local v2 + Gemini Structured Outputs + Nominatim Geocoding)
+
+執行方式（推薦搭配 Firecrawl Local Rust 版與 uv）：
+1. 複製 .env.example 為 .env 並填入 GEMINI_API_KEY（FIRECRAWL_API_KEY=fc-local-dev 免申請）
+2. 終端機 1 啟動本機抓取服務：firecrawl-local serve
+3. 終端機 2 執行爬蟲管線：uv run --with-requirements requirements.txt scraper_pipeline.py
+4. 完成後自動去重、查詢座標並輸出至 ../frontend/public/data/pois.json
+"""
+
 import os
 import time
 import json

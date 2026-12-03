@@ -1,8 +1,16 @@
 # My Travel PWA (`my-travel-pwa`)
 
-零伺服器成本、離線優先（Offline-First）的個人自助旅行 PWA 應用程式。
+零伺服器成本、離線優先（Offline-First）的個人自助旅行 PWA 網頁應用程式。
 
 完整系統規格請參閱 [SPEC.md](./SPEC.md)，帳號與環境變數說明請參閱 [ENV_GUIDE.md](./ENV_GUIDE.md)。
+
+## 核心功能
+- **行程時間軸（每週總覽 / 單日時間軸）**：支援當地與台灣**雙時區同步顯示**（含即時雙時區小鐘與跨日標記）、交通接駁提醒、站點距離估算、**自動帶入起點的 Google Maps 導航**（從飯店出發／從上一站導航／目前位置導航）、可讀地標資訊卡片與完整 CRUD。
+- **地圖與景點探索池**：整合 Google Maps (`@vis.gl/react-google-maps` `AdvancedMarker`)，藍／橘雙色區分當日已排行程與部落格爬蟲推薦景點（`pois.json`），支援一鍵加入單日行程。
+- **住宿與司機大字卡**：集中管理訂房代號、Wi-Fi／門禁密碼、全螢幕「給司機看」當地語言地址大字卡，支援新增／編輯／刪除。
+- **背包客預算記帳**：多幣別快記（支援 KRW / JPY / TWD / USD / EUR）、即時換算台幣總支出與各類別佔比長條圖，支援新增／編輯／刪除。
+- **行前打包、每日相簿與遊記匯出**：分類打包進度清單、PWA 直接拍照／選圖（前端自動壓縮）上傳至 Google Drive（自動建立 `DayN` 資料夾並可綁定行程卡片）、一鍵匯出當日遊記 Markdown。
+- **離線優先與隱私保護**：內建 `localStorage` 快取與**離線待同步佇列**（斷網修改、連網自動補寫回 Google Sheets）；後端強制驗證 `APP_PASSCODE`，未解鎖訪客僅能進入假資料示範模式。
 
 ## 專案結構
 
@@ -10,41 +18,50 @@
 my-travel-pwa/
 ├── .github/workflows/deploy.yml   # GitHub Actions 自動部署至 GitHub Pages
 ├── frontend/                      # Vite + React (TypeScript) + Tailwind CSS + vite-plugin-pwa
-├── scraper/                       # Firecrawl + Gemini + Nominatim 景點萃取管線
-├── gas/Code.gs                    # Google Apps Script 後端 (Sheets CRUD + Drive 相簿 + LINE 推播)
+├── scraper/                       # Firecrawl Local (v2) + Gemini + Nominatim 景點萃取管線
+├── gas/Code.gs                    # Google Apps Script 後端 (Sheets CRUD + Drive 相簿上傳 + LINE 推播)
 ├── SPEC.md                        # 技術規格書
 └── ENV_GUIDE.md                   # 環境與帳號設定指引
 ```
 
 ## 快速啟動前端開發伺服器
 
-```bash
+```powershell
 cd frontend
-cp .env.example .env.local
+Copy-Item .env.example .env.local
 # 填入 VITE_GAS_API_URL 與 VITE_GOOGLE_MAPS_API_KEY（不填也可直接以示範資料啟動）
 npm install
 npm run dev
 ```
 
-## 本機執行爬蟲管線
+## 本機執行爬蟲管線（Firecrawl Local + uv）
 
-```bash
-cd scraper
-cp .env.example .env
-# 填入 GEMINI_API_KEY 與本機 Firecrawl 設定，並在 urls.txt 加入文章網址
-pip install -r requirements.txt
-python scraper_pipeline.py
-```
+本專案爬蟲採用輕量 Rust 版 **Firecrawl Local**（免 Docker、v2 API、免 API Key）與 **Gemini Structured Outputs**：
 
-## 建置與部署
+1. 在 `scraper/` 建立 `.env`（由 `.env.example` 複製）並填入 `GEMINI_API_KEY`（`FIRECRAWL_API_KEY=fc-local-dev` 維持預設即可），並於 `scraper/urls.txt` 加入目標文章網址。
+2. 開啟第一個終端機啟動 Firecrawl Local（預設 Port `3002`）：
+   ```powershell
+   firecrawl-local serve
+   ```
+3. 開啟第二個終端機使用 `uv` 直接執行爬蟲：
+   ```powershell
+   cd scraper
+   uv run --with-requirements requirements.txt scraper_pipeline.py
+   ```
+   *(若未使用 `uv`，亦可用傳統 `pip install -r requirements.txt && python scraper_pipeline.py`)*
+4. 執行完畢會自動更新 `frontend/public/data/pois.json`。
+
+## 建置、部署與 GAS 初始化
 
 推送至 `main` 分支時，GitHub Actions 會自動執行 `frontend` 建置並部署至 GitHub Pages。請在 Repository **Settings → Secrets and variables → Actions** 中設定：
 - `VITE_GAS_API_URL`
 - `VITE_GOOGLE_MAPS_API_KEY`
 
-### 私人資料保護（Passcode 驗證）
-為避免公開的 GitHub Pages 暴露個人 Google Sheets 與 Drive 照片：
-1. 請將最新版 [gas/Code.gs](./gas/Code.gs) 貼入 Apps Script 並更新部署。
-2. 於 GAS **專案設定 → 指令碼屬性** 新增 `APP_PASSCODE`（自訂專屬通行碼）。
-3. 打開 PWA 時會顯示解鎖畫面：輸入正確通行碼後可同步個人資料（並快取於本機供離線使用）；未輸入通行碼的訪客僅能點擊「訪客示範模式」檢視假資料。
-
+### GAS 後端設定重點（`gas/Code.gs`）
+1. 將最新版 [gas/Code.gs](./gas/Code.gs) 貼入 Apps Script 並存檔。
+2. 於 **專案設定 → 指令碼屬性** 填入 `APP_PASSCODE`、`DRIVE_ROOT_FOLDER_ID`、`LINE_CHANNEL_ACCESS_TOKEN`、`LINE_USER_ID`。
+3. 內建實用輔助函式（可於 Apps Script 編輯器上方下拉選單手動執行）：
+   - `authorizeDriveWritePermission`：首次啟用照片上傳時執行一次，完成 Google Drive 讀寫授權與資料夾驗證。
+   - `seedBusanSampleData` / `resetAndSeedBusanSampleData`：一鍵建立 5 張工作表表頭並寫入釜山五天四夜範例資料。
+   - `testLineBriefing`：立即發送一則測試簡報至 LINE，驗證 Bot Token 與 User ID。
+4. 點選 **部署 → 管理部署作業 → 建立新版本 → 部署** 即可正式生效。
