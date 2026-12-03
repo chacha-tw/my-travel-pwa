@@ -133,7 +133,7 @@ my-travel-pwa/
   5. **打包與相簿**：行前打包分類勾選清單（進度條顯示完成度）＋ 每日精選照片牆與直接上傳。
 
 ### Phase 2：串接 Google Sheets + GAS 後端（全功能 CRUD、離線補同步與隱私鎖定）
-* [x] 建立試算表與 `gas/Code.gs`（含 `APP_PASSCODE` 驗證與 `seedBusanSampleData` 一鍵灌檔），部署為 Web App。
+* [x] 建立試算表與 `gas/Code.gs`（含 `APP_PASSCODE` 驗證與 `resetAndSeedMultiTripData` 多旅程 6 表一鍵灌檔），部署為 Web App。
 * [x] 前端啟動時呼叫 `getBootstrap` 寫入 `localStorage`；斷網時自動讀取快取並將異動存入待同步佇列，連網後自動補寫回 Google Sheets。
 * [x] 完成行程、住宿、記帳與打包清單的完整新增、修改與刪除。
 

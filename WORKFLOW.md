@@ -141,7 +141,7 @@ flowchart LR
         LINE["📱 LINE Bot 每日 07:30 晨間簡報"]
     end
 
-    Scraper -->|"git push 更新 pois.json"| GHPages
+    Scraper -->|"git push 更新 pois/{trip_id}.json"| GHPages
     GHPages -->|"PWA 安裝與離線快取"| PWA
     PWA <-->|"HTTPS POST + token"| GAS
     GAS -->|"時間驅動觸發器"| LINE
