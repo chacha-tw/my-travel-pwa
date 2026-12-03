@@ -5,10 +5,11 @@
 1. 複製 .env.example 為 .env 並填入 GEMINI_API_KEY（FIRECRAWL_API_KEY=fc-local-dev 免申請）
 2. 終端機 1 啟動本機抓取服務：firecrawl-local serve
 3. 終端機 2 執行爬蟲管線：uv run --with-requirements requirements.txt scraper_pipeline.py
-4. 完成後自動去重、查詢座標並輸出至 ../frontend/public/data/pois.json
+4. 完成後自動去重、依國別鎖定查詢精準座標並輸出至 ../frontend/public/data/pois.json
 """
 
 import os
+import re
 import time
 import json
 import urllib.parse
@@ -34,12 +35,28 @@ load_dotenv()
 # 1. 定義結構化輸出格式 (Pydantic Schema)
 # ==========================================
 class TravelSpot(BaseModel):
-    name: str = Field(description="景點、餐廳、飲料店或飯店的完整正確名稱")
-    category: Literal["景點", "餐廳", "飲料/甜點", "飯店", "交通/其他"] = Field(
-        description="地點分類"
+    name: str = Field(description="景點、餐廳、飲料店或飯店的繁體中文或常用顯示名稱")
+    local_name: str = Field(
+        default="",
+        description="該地點的當地原文官方名稱（例如韓國填韓文 '부평깡통시장'、日本填日文 '清水寺'），用於地圖精準定位",
+    )
+    english_name: str = Field(
+        default="",
+        description="該地點的英文名稱（例如 'Bupyeong Kkangtong Market'、'Huinnyeoul Culture Village'）",
     )
     city_or_area: str = Field(
-        description="所在的城市或區域，例如：東京新宿、京都祇園、台南中西區"
+        description="所在的城市或區域（繁體中文），例如：釜山海雲台、釜山南浦洞、京都祇園"
+    )
+    city_english: str = Field(
+        default="",
+        description="所在城市的英文名稱（例如 'Busan'、'Kyoto'、'Seoul'），用於輔助座標搜尋",
+    )
+    country_code: str = Field(
+        default="",
+        description="ISO 3166-1 alpha-2 小寫兩碼國家代碼（例如韓國 'kr'、日本 'jp'、台灣 'tw'、泰國 'th'）",
+    )
+    category: Literal["景點", "餐廳", "飲料/甜點", "飯店", "交通/其他"] = Field(
+        description="地點分類"
     )
     summary: str = Field(description="一句話特色亮點或推薦原因（限 30 字以內）")
     recommended_items: List[str] = Field(
@@ -108,34 +125,93 @@ def scrape_blog_to_markdown(fc_app: Any, url: str) -> Optional[str]:
 
 
 # ==========================================
-# 4. 免費 Geocoding 取得經緯度 (供前端 Google Maps 標記)
+# 4. 免費 Geocoding 取得精準經緯度（鎖定國家代碼＋原文/英文名優先）
 # ==========================================
-def fetch_coordinates(query: str) -> Tuple[Optional[float], Optional[float]]:
+def fetch_coordinates(
+    query: str, country_code: Optional[str] = None
+) -> Tuple[Optional[float], Optional[float]]:
     """
     使用 OpenStreetMap Nominatim 免費 API 查詢經緯度。
-    遵守官方規範：帶入自訂 User-Agent 並每次請求間隔 1.1 秒。
+    強制帶入 countrycodes 鎖定目標國家，避免中文同名地標飛到其他國家。
     """
+    clean_q = query.strip()
+    if not clean_q:
+        return None, None
+
     try:
-        encoded_q = urllib.parse.quote(query)
-        url = f"https://nominatim.openstreetmap.org/search?q={encoded_q}&format=json&limit=1"
+        params = {
+            "q": clean_q,
+            "format": "json",
+            "limit": "1",
+        }
+        if country_code and re.fullmatch(r"[a-z]{2}", country_code.strip().lower()):
+            params["countrycodes"] = country_code.strip().lower()
+
+        url = f"https://nominatim.openstreetmap.org/search?{urllib.parse.urlencode(params)}"
         req = urllib.request.Request(
             url,
-            headers={"User-Agent": "MyTravelPWAScraper/1.0 (personal-study-project)"},
+            headers={"User-Agent": "MyTravelPWAScraper/1.1 (personal-study-project)"},
         )
-        with urllib.request.urlopen(req, timeout=8) as resp:
+        with urllib.request.urlopen(req, timeout=10) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             if data and len(data) > 0:
                 return float(data[0]["lat"]), float(data[0]["lon"])
     except Exception as e:
-        print(f"   ⚠️ 座標查詢略過 ({query}): {e}")
+        print(f"   ⚠️ 座標查詢略過 ({clean_q}): {e}")
     return None, None
 
 
+def geocode_spot(spot: dict) -> Tuple[Optional[float], Optional[float], str]:
+    """
+    依優先順序嘗試多組查詢字詞（全程鎖定 country_code），
+    命中率遠高於純中文搜尋且不會誤標到其他國家。
+    """
+    cc = (spot.get("country_code") or "").strip().lower() or None
+    local_name = (spot.get("local_name") or "").strip()
+    english_name = (spot.get("english_name") or "").strip()
+    city_en = (spot.get("city_english") or "").strip()
+    city_zh = (spot.get("city_or_area") or "").strip()
+    name_zh = (spot.get("name") or "").strip()
+
+    candidates: List[str] = []
+    if local_name and city_en:
+        candidates.append(f"{local_name} {city_en}")
+    if local_name:
+        candidates.append(local_name)
+    if english_name and city_en and city_en.lower() not in english_name.lower():
+        candidates.append(f"{english_name} {city_en}")
+    if english_name:
+        candidates.append(english_name)
+    if city_zh and name_zh:
+        candidates.append(f"{city_zh} {name_zh}")
+    if name_zh and cc:
+        # 僅在有鎖定國家代碼時才嘗試純中文名，避免飛到其他國家
+        candidates.append(name_zh)
+
+    # 去除重複查詢字詞並保留順序
+    seen = set()
+    unique_candidates = []
+    for q in candidates:
+        key = q.lower()
+        if key not in seen:
+            seen.add(key)
+            unique_candidates.append(q)
+
+    for idx, q in enumerate(unique_candidates):
+        if idx > 0:
+            time.sleep(1.1)  # 遵守 Nominatim API 每秒 1 次速率限制
+        lat, lng = fetch_coordinates(q, country_code=cc)
+        if lat is not None and lng is not None:
+            return lat, lng, q
+
+    return None, None, ""
+
+
 # ==========================================
-# 5. 透過 LLM 萃取結構化地點資訊
+# 5. 透過 LLM 萃取結構化地點資訊（含 503/429 指數退避自動重試）
 # ==========================================
 def extract_spots_with_llm(
-    client: genai.Client, markdown_text: str, source_url: str
+    client: genai.Client, markdown_text: str, source_url: str, max_retries: int = 4
 ) -> List[dict]:
     print("🧠 正在透過 Gemini 分析並萃取地點...")
     prompt = f"""
@@ -144,7 +220,7 @@ def extract_spots_with_llm(
 
     規則：
     1. 忽略只是一筆帶過、沒有實際介紹的地名（例如單純提到「從台北出發」的台北）。
-    2. 名稱請盡量保留當地原文或完整招牌名稱，方便後續在 Google Maps 搜尋。
+    2. 務必盡可能補齊每個地點的當地原文名稱 `local_name`（如韓文/日文官方名稱）、英文名稱 `english_name`、英文城市名 `city_english` 與兩碼小寫國家代碼 `country_code`（例如韓國填 `kr`、日本填 `jp`），這對後續地圖精準定位非常重要。
     3. 嚴格依照指定的 JSON Schema 格式輸出。
 
     文章內容：
@@ -153,38 +229,56 @@ def extract_spots_with_llm(
 
     gemini_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
-    try:
-        response = client.models.generate_content(
-            model=gemini_model,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=ArticleExtractionResult,
-                temperature=0.1,
-            ),
-        )
-
-        parsed_data = json.loads(response.text)
-        spots = parsed_data.get("spots", [])
-
-        for spot in spots:
-            spot["source_url"] = source_url
-            search_query = f"{spot['city_or_area']} {spot['name']}"
-            encoded_query = urllib.parse.quote(search_query)
-            spot["google_maps_url"] = (
-                f"https://www.google.com/maps/search/?api=1&query={encoded_query}"
+    for attempt in range(1, max_retries + 1):
+        try:
+            response = client.models.generate_content(
+                model=gemini_model,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=ArticleExtractionResult,
+                    temperature=0.1,
+                ),
             )
 
-        print(f"✅ 成功萃取出 {len(spots)} 個地點")
-        return spots
+            parsed_data = json.loads(response.text)
+            spots = parsed_data.get("spots", [])
 
-    except Exception as e:
-        print(f"❌ LLM 萃取失敗: {e}")
-        return []
+            for spot in spots:
+                spot["source_url"] = source_url
+                # Google Maps 連結優先使用乾淨可讀地名，避免純座標變成 Plus Code
+                search_query = f"{spot['city_or_area']} {spot['name']}"
+                encoded_query = urllib.parse.quote(search_query)
+                spot["google_maps_url"] = (
+                    f"https://www.google.com/maps/search/?api=1&query={encoded_query}"
+                )
+
+            print(f"✅ 成功萃取出 {len(spots)} 個地點")
+            return spots
+
+        except Exception as e:
+            err_text = str(e)
+            is_retryable = any(
+                code in err_text.upper()
+                for code in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED", "OVERLOADED", "TIMEOUT")
+            )
+            if is_retryable and attempt < max_retries:
+                wait_sec = 4 * (2 ** (attempt - 1))  # 4s -> 8s -> 16s
+                print(
+                    f"⏳ Gemini 暫時忙碌（第 {attempt}/{max_retries} 次失敗），"
+                    f"等待 {wait_sec} 秒後自動重試..."
+                )
+                time.sleep(wait_sec)
+                continue
+
+            print(f"❌ LLM 萃取失敗: {e}")
+            return []
+
+    return []
 
 
 # ==========================================
-# 6. 資料去重、補齊座標並儲存為 JSON
+# 6. 資料去重、補齊精準座標並儲存為 JSON
 # ==========================================
 def deduplicate_and_save(
     all_spots: List[dict], output_path: str = "../frontend/public/data/pois.json"
@@ -202,6 +296,10 @@ def deduplicate_and_save(
             unique_spots[key]["mention_count"] += 1
             if spot["source_url"] not in unique_spots[key]["sources"]:
                 unique_spots[key]["sources"].append(spot["source_url"])
+            # 若原先缺少原文或英文名稱，趁合併時補齊
+            for field in ("local_name", "english_name", "city_english", "country_code"):
+                if not unique_spots[key].get(field) and spot.get(field):
+                    unique_spots[key][field] = spot[field]
 
     # 依照被部落客提及的次數由高到低排序
     sorted_spots = sorted(
@@ -210,25 +308,33 @@ def deduplicate_and_save(
         reverse=True,
     )
 
-    print(f"\n📍 正在為 {len(sorted_spots)} 個不重複地點查詢經緯度座標 (供 Google Maps 使用)...")
-    for spot in sorted_spots:
-        query = f"{spot['city_or_area']} {spot['name']}"
-        lat, lng = fetch_coordinates(query)
-        # 若帶區域查不到，改用純店名再試一次
-        if lat is None:
-            time.sleep(1.1)
-            lat, lng = fetch_coordinates(spot["name"])
+    print(
+        f"\n📍 正在為 {len(sorted_spots)} 個不重複地點查詢精準經緯度座標（已啟用國別鎖定＋原文優先）..."
+    )
+    hit_count = 0
+    for idx, spot in enumerate(sorted_spots):
+        if idx > 0:
+            time.sleep(1.1)  # 遵守 Nominatim API 速率限制
+        lat, lng, matched_q = geocode_spot(spot)
         spot["lat"] = lat
         spot["lng"] = lng
-        print(f"   - {spot['name']}: ({lat}, {lng})")
-        time.sleep(1.1)  # 遵守 Nominatim API 速率限制
+        if lat is not None:
+            hit_count += 1
+            print(f"   ✅ {spot['name']} -> ({lat:.5f}, {lng:.5f}) [關鍵字: {matched_q}]")
+        else:
+            print(
+                f"   ⚠️ {spot['name']} -> 查無座標"
+                f" (原文: {spot.get('local_name') or '-'}, 英文: {spot.get('english_name') or '-'})"
+            )
 
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(sorted_spots, f, ensure_ascii=False, indent=2)
 
+    hit_rate = round((hit_count / len(sorted_spots)) * 100) if sorted_spots else 0
     print(
-        f"\n🎉 處理完成！共整理出 {len(sorted_spots)} 個不重複地點，已儲存至 {output_path}"
+        f"\n🎉 處理完成！共整理出 {len(sorted_spots)} 個不重複地點，"
+        f"座標命中 {hit_count}/{len(sorted_spots)} ({hit_rate}%)，已儲存至 {output_path}"
     )
 
 
