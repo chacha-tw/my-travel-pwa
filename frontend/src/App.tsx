@@ -48,6 +48,7 @@ export function App() {
     isUnlocking,
     syncMode,
     isSyncing,
+    pendingCount,
     toast,
     showToast,
     unlockWithPasscode,
@@ -60,8 +61,10 @@ export function App() {
     updateItinerary,
     deleteItinerary,
     createAccommodation,
+    updateAccommodation,
     deleteAccommodation,
     createExpense,
+    updateExpense,
     deleteExpense,
     createChecklistItem,
     toggleChecklistItem,
@@ -152,11 +155,13 @@ export function App() {
               ) : (
                 <Sparkles className="h-3.5 w-3.5" />
               )}
-              {syncMode === 'synced'
-                ? '已同步'
-                : syncMode === 'offline'
-                  ? '離線快取'
-                  : '示範資料'}
+              {pendingCount > 0
+                ? `待同步 ${pendingCount}`
+                : syncMode === 'synced'
+                  ? '已同步'
+                  : syncMode === 'offline'
+                    ? '離線快取'
+                    : '示範資料'}
             </span>
 
             {authState === 'authenticated' && (
@@ -274,6 +279,7 @@ export function App() {
           <AccommodationsPage
             accommodations={data.accommodations}
             onCreate={createAccommodation}
+            onUpdate={updateAccommodation}
             onDelete={deleteAccommodation}
           />
         )}
@@ -283,6 +289,7 @@ export function App() {
             expenses={data.expenses}
             selectedDay={selectedDay}
             onCreate={createExpense}
+            onUpdate={updateExpense}
             onDelete={deleteExpense}
           />
         )}

@@ -4,6 +4,7 @@ import {
   CalendarRange,
   Check,
   Copy,
+  Edit3,
   KeyRound,
   Maximize2,
   Navigation,
@@ -19,17 +20,20 @@ import { buildGoogleMapsDirectionsUrl } from '../utils/geo';
 interface AccommodationsPageProps {
   accommodations: AccommodationItem[];
   onCreate: (item: Omit<AccommodationItem, 'id'>) => Promise<void>;
+  onUpdate: (item: AccommodationItem) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
 }
 
 export function AccommodationsPage({
   accommodations,
   onCreate,
+  onUpdate,
   onDelete,
 }: AccommodationsPageProps) {
   const [driverCardItem, setDriverCardItem] = useState<AccommodationItem | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [showAddForm, setShowAddForm] = useState(false);
+  const [showForm, setShowForm] = useState(false);
+  const [editingItem, setEditingItem] = useState<AccommodationItem | null>(null);
 
   const [hotelName, setHotelName] = useState('');
   const [localAddress, setLocalAddress] = useState('');
@@ -38,6 +42,35 @@ export function AccommodationsPage({
   const [bookingRef, setBookingRef] = useState('');
   const [wifiPassword, setWifiPassword] = useState('');
   const [notes, setNotes] = useState('');
+
+  const resetForm = () => {
+    setEditingItem(null);
+    setHotelName('');
+    setLocalAddress('');
+    setCheckIn('');
+    setCheckOut('');
+    setBookingRef('');
+    setWifiPassword('');
+    setNotes('');
+  };
+
+  const openCreateForm = () => {
+    resetForm();
+    setShowForm(true);
+  };
+
+  const openEditForm = (acc: AccommodationItem) => {
+    setEditingItem(acc);
+    setHotelName(acc.hotel_name);
+    setLocalAddress(acc.local_address);
+    setCheckIn(acc.check_in_date);
+    setCheckOut(acc.check_out_date);
+    setBookingRef(acc.booking_ref);
+    setWifiPassword(acc.wifi_password);
+    setNotes(acc.notes);
+    setShowForm(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleCopy = async (id: string, text: string) => {
     try {
@@ -49,28 +82,29 @@ export function AccommodationsPage({
     }
   };
 
-  const handleCreate = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!hotelName.trim() || !localAddress.trim()) return;
-    await onCreate({
+    const basePayload: Omit<AccommodationItem, 'id'> = {
       hotel_name: hotelName.trim(),
       local_address: localAddress.trim(),
       check_in_date: checkIn,
       check_out_date: checkOut,
       booking_ref: bookingRef.trim(),
       wifi_password: wifiPassword.trim(),
-      lat: null,
-      lng: null,
+      lat: editingItem?.lat ?? null,
+      lng: editingItem?.lng ?? null,
       notes: notes.trim(),
-    });
-    setHotelName('');
-    setLocalAddress('');
-    setCheckIn('');
-    setCheckOut('');
-    setBookingRef('');
-    setWifiPassword('');
-    setNotes('');
-    setShowAddForm(false);
+    };
+
+    if (editingItem) {
+      await onUpdate({ ...basePayload, id: editingItem.id });
+    } else {
+      await onCreate(basePayload);
+    }
+
+    resetForm();
+    setShowForm(false);
   };
 
   return (
@@ -84,20 +118,29 @@ export function AccommodationsPage({
         </div>
         <button
           type="button"
-          onClick={() => setShowAddForm((prev) => !prev)}
+          onClick={() => {
+            if (showForm) {
+              resetForm();
+              setShowForm(false);
+            } else {
+              openCreateForm();
+            }
+          }}
           className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-teal-700 px-3 py-2 text-xs font-semibold text-white hover:bg-teal-800"
         >
-          {showAddForm ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-          {showAddForm ? '收起' : '新增住宿'}
+          {showForm ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+          {showForm ? '收起' : '新增住宿'}
         </button>
       </div>
 
-      {showAddForm && (
+      {showForm && (
         <form
-          onSubmit={handleCreate}
+          onSubmit={handleSubmit}
           className="space-y-3 rounded-2xl border border-teal-200 bg-white p-4 text-sm shadow-xs"
         >
-          <h3 className="font-bold text-teal-900">新增住宿紀錄</h3>
+          <h3 className="font-bold text-teal-900">
+            {editingItem ? '編輯住宿紀錄' : '新增住宿紀錄'}
+          </h3>
           <input
             type="text"
             required
@@ -161,7 +204,7 @@ export function AccommodationsPage({
             type="submit"
             className="w-full rounded-xl bg-teal-700 py-2.5 text-xs font-bold text-white hover:bg-teal-800"
           >
-            儲存住宿
+            {editingItem ? '更新住宿資訊' : '儲存住宿'}
           </button>
         </form>
       )}
@@ -191,18 +234,28 @@ export function AccommodationsPage({
                       <BedDouble className="h-5 w-5 shrink-0 text-teal-400" />
                       <h3 className="text-base font-bold">{acc.hotel_name}</h3>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (window.confirm(`確定刪除住宿「${acc.hotel_name}」？`)) {
-                          void onDelete(acc.id);
-                        }
-                      }}
-                      className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-rose-300"
-                      aria-label="刪除住宿"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => openEditForm(acc)}
+                        className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-teal-300"
+                        aria-label="編輯住宿"
+                      >
+                        <Edit3 className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (window.confirm(`確定刪除住宿「${acc.hotel_name}」？`)) {
+                            void onDelete(acc.id);
+                          }
+                        }}
+                        className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-rose-300"
+                        aria-label="刪除住宿"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
                   <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-slate-300">
                     <CalendarRange className="h-3.5 w-3.5 text-teal-300" />

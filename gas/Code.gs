@@ -460,34 +460,55 @@ function deleteDrivePhoto_(fileId) {
 // 5. LINE Messaging API 每日晨間推播 (請搭配定時觸發器使用)
 // ==========================================
 function sendDailyMorningLineBriefing() {
+  const todayStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  sendBriefingForDate_(todayStr, false);
+}
+
+/**
+ * 手動測試 LINE 推播：自動抓行程表第一個排定日期發送一則測試簡報，
+ * 在 Apps Script 編輯器選此函式按「執行」即可立即驗證 LINE Token 與 User ID。
+ */
+function testLineBriefing() {
+  const allItinerary = readSheetAsObjects_(SHEET_NAMES.ITINERARY);
+  const dates = allItinerary
+    .map((item) => String(item.date || '').trim())
+    .filter(Boolean)
+    .sort();
+  const targetDate = dates.length > 0
+    ? dates[0]
+    : Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+
+  sendBriefingForDate_(targetDate, true);
+}
+
+function sendBriefingForDate_(targetDateStr, isTest) {
   const props = PropertiesService.getScriptProperties();
   const token = props.getProperty('LINE_CHANNEL_ACCESS_TOKEN');
   const userId = props.getProperty('LINE_USER_ID');
 
   if (!token || !userId) {
-    Logger.log('缺少 LINE_CHANNEL_ACCESS_TOKEN 或 LINE_USER_ID，略過推播');
+    Logger.log('❌ 缺少 LINE_CHANNEL_ACCESS_TOKEN 或 LINE_USER_ID，略過推播');
     return;
   }
 
-  const todayStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
   const allItinerary = readSheetAsObjects_(SHEET_NAMES.ITINERARY);
   const allAccommodations = readSheetAsObjects_(SHEET_NAMES.ACCOMMODATIONS);
   const allExpenses = readSheetAsObjects_(SHEET_NAMES.EXPENSES);
 
-  // 篩選今日行程並依時間排序
-  const todayItems = allItinerary
-    .filter((item) => String(item.date) === todayStr)
+  // 篩選目標日期行程並依時間排序
+  const dayItems = allItinerary
+    .filter((item) => String(item.date) === targetDateStr)
     .sort((a, b) => String(a.time_slot).localeCompare(String(b.time_slot)));
 
-  // 若今天沒有排定行程，則不發送打擾通知
-  if (todayItems.length === 0) {
-    Logger.log('今日 (' + todayStr + ') 無排定行程，不發送 LINE 推播。');
+  // 正式排程若當天沒有排定行程，則不發送打擾通知
+  if (dayItems.length === 0 && !isTest) {
+    Logger.log('今日 (' + targetDateStr + ') 無排定行程，不發送 LINE 推播。');
     return;
   }
 
-  // 找出今晚住宿
+  // 找出當晚住宿
   const tonightHotel = allAccommodations.find(
-    (acc) => todayStr >= String(acc.check_in_date) && todayStr < String(acc.check_out_date)
+    (acc) => targetDateStr >= String(acc.check_in_date) && targetDateStr < String(acc.check_out_date)
   );
 
   // 計算目前累積台幣花費
@@ -498,17 +519,24 @@ function sendDailyMorningLineBriefing() {
   }, 0);
 
   // 組裝 LINE 訊息文字
-  let msg = `🌅 早安！今日自助旅行簡報 (${todayStr})\n`;
+  let msg = isTest
+    ? `🧪 [測試推播] 🌅 早安！自助旅行簡報 (${targetDateStr})\n`
+    : `🌅 早安！今日自助旅行簡報 (${targetDateStr})\n`;
   msg += `━━━━━━━━━━━━━━\n`;
-  todayItems.forEach((item) => {
-    msg += `⏰ ${item.time_slot} 【${item.title}】\n`;
-    if (item.transit_note) {
-      msg += `   🚃 交通：${item.transit_note}\n`;
-    }
-    if (item.note) {
-      msg += `   📝 備註：${item.note}\n`;
-    }
-  });
+
+  if (dayItems.length === 0) {
+    msg += `（此日期尚無排定行程，LINE Bot 連線正常！）\n`;
+  } else {
+    dayItems.forEach((item) => {
+      msg += `⏰ ${item.time_slot} 【${item.title}】\n`;
+      if (item.transit_note) {
+        msg += `   🚃 交通：${item.transit_note}\n`;
+      }
+      if (item.note) {
+        msg += `   📝 備註：${item.note}\n`;
+      }
+    });
+  }
 
   if (tonightHotel) {
     msg += `\n🏨 今晚住宿：${tonightHotel.hotel_name}\n`;

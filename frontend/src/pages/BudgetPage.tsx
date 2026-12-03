@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CreditCard, Plus, Trash2, TrendingUp, X } from 'lucide-react';
+import { CreditCard, Edit3, Plus, Trash2, TrendingUp, X } from 'lucide-react';
 import type {
   ExpenseCategory,
   ExpenseItem,
@@ -10,6 +10,7 @@ interface BudgetPageProps {
   expenses: ExpenseItem[];
   selectedDay: number;
   onCreate: (item: Omit<ExpenseItem, 'id'>) => Promise<void>;
+  onUpdate: (item: ExpenseItem) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
 }
 
@@ -45,10 +46,12 @@ export function BudgetPage({
   expenses,
   selectedDay,
   onCreate,
+  onUpdate,
   onDelete,
 }: BudgetPageProps) {
   const [filterDay, setFilterDay] = useState<'all' | number>('all');
   const [showModal, setShowModal] = useState(false);
+  const [editingExpense, setEditingExpense] = useState<ExpenseItem | null>(null);
 
   const [itemName, setItemName] = useState('');
   const [category, setCategory] = useState<ExpenseCategory>('食');
@@ -58,6 +61,32 @@ export function BudgetPage({
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('現金');
   const [dayNum, setDayNum] = useState(selectedDay);
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
+
+  const openCreateModal = () => {
+    setEditingExpense(null);
+    setItemName('');
+    setCategory('食');
+    setAmountLocal('');
+    setCurrency('KRW');
+    setExchangeRate('0.024');
+    setPaymentMethod('現金');
+    setDayNum(selectedDay);
+    setDate(new Date().toISOString().slice(0, 10));
+    setShowModal(true);
+  };
+
+  const openEditModal = (exp: ExpenseItem) => {
+    setEditingExpense(exp);
+    setItemName(exp.item_name);
+    setCategory(exp.category);
+    setAmountLocal(String(exp.amount_local));
+    setCurrency(exp.currency);
+    setExchangeRate(String(exp.exchange_rate));
+    setPaymentMethod(exp.payment_method);
+    setDayNum(exp.day_num);
+    setDate(exp.date || new Date().toISOString().slice(0, 10));
+    setShowModal(true);
+  };
 
   const filteredExpenses = useMemo(() => {
     if (filterDay === 'all') return expenses;
@@ -110,7 +139,7 @@ export function BudgetPage({
       return;
     }
 
-    await onCreate({
+    const payload: Omit<ExpenseItem, 'id'> = {
       date,
       day_num: Number(dayNum) || 1,
       item_name: itemName.trim(),
@@ -119,8 +148,15 @@ export function BudgetPage({
       currency,
       exchange_rate: Number.isFinite(numericRate) && numericRate > 0 ? numericRate : 1,
       payment_method: paymentMethod,
-    });
+    };
 
+    if (editingExpense) {
+      await onUpdate({ ...payload, id: editingExpense.id });
+    } else {
+      await onCreate(payload);
+    }
+
+    setEditingExpense(null);
     setItemName('');
     setAmountLocal('');
     setShowModal(false);
@@ -137,10 +173,7 @@ export function BudgetPage({
           </span>
           <button
             type="button"
-            onClick={() => {
-              setDayNum(selectedDay);
-              setShowModal(true);
-            }}
+            onClick={openCreateModal}
             className="inline-flex items-center gap-1 rounded-xl bg-amber-400 px-3 py-1.5 text-xs font-bold text-slate-950 shadow-xs hover:bg-amber-300"
           >
             <Plus className="h-4 w-4" />
@@ -254,18 +287,28 @@ export function BudgetPage({
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (window.confirm(`確定刪除「${exp.item_name}」？`)) {
-                      void onDelete(exp.id);
-                    }
-                  }}
-                  className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
-                  aria-label="刪除花費"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
+                <div className="flex shrink-0 items-center gap-0.5">
+                  <button
+                    type="button"
+                    onClick={() => openEditModal(exp)}
+                    className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                    aria-label="編輯花費"
+                  >
+                    <Edit3 className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (window.confirm(`確定刪除「${exp.item_name}」？`)) {
+                        void onDelete(exp.id);
+                      }
+                    }}
+                    className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                    aria-label="刪除花費"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
             );
           })
@@ -277,7 +320,9 @@ export function BudgetPage({
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 sm:items-center sm:p-4">
           <div className="w-full max-w-md rounded-t-2xl bg-white p-5 shadow-xl sm:rounded-2xl">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-lg font-bold text-slate-900">快速記帳</h3>
+              <h3 className="text-lg font-bold text-slate-900">
+                {editingExpense ? '編輯消費紀錄' : '快速記帳'}
+              </h3>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
@@ -395,7 +440,7 @@ export function BudgetPage({
                 type="submit"
                 className="w-full rounded-xl bg-teal-700 py-3 font-bold text-white shadow-sm hover:bg-teal-800"
               >
-                儲存消費紀錄
+                {editingExpense ? '更新消費紀錄' : '儲存消費紀錄'}
               </button>
             </form>
           </div>

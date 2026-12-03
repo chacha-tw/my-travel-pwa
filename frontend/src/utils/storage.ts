@@ -1,8 +1,17 @@
-import type { TravelBootstrapData } from '../types/travel';
+import type { CrudAction, SheetName, TravelBootstrapData } from '../types/travel';
 
 const CACHE_KEY = 'my_travel_pwa_bootstrap_v1';
 const PHOTOS_CACHE_PREFIX = 'my_travel_pwa_photos_v1_';
 const PASSCODE_KEY = 'my_travel_pwa_passcode_v1';
+const PENDING_QUEUE_KEY = 'my_travel_pwa_pending_queue_v1';
+
+export interface PendingMutation {
+  id: string;
+  sheet: SheetName;
+  action: CrudAction;
+  payload: Record<string, unknown>;
+  queuedAt: string;
+}
 
 export function loadPasscode(): string | null {
   try {
@@ -24,6 +33,33 @@ export function savePasscode(passcode: string): void {
 export function clearPasscode(): void {
   try {
     localStorage.removeItem(PASSCODE_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+export function loadPendingMutations(): PendingMutation[] {
+  try {
+    const raw = localStorage.getItem(PENDING_QUEUE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as PendingMutation[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function savePendingMutations(queue: PendingMutation[]): void {
+  try {
+    localStorage.setItem(PENDING_QUEUE_KEY, JSON.stringify(queue));
+  } catch (err) {
+    console.warn('無法儲存離線同步佇列:', err);
+  }
+}
+
+export function clearPendingMutations(): void {
+  try {
+    localStorage.removeItem(PENDING_QUEUE_KEY);
   } catch {
     // ignore
   }
@@ -59,6 +95,7 @@ export function saveCachedBootstrap(data: TravelBootstrapData): void {
 export function clearTravelCache(): void {
   try {
     localStorage.removeItem(CACHE_KEY);
+    localStorage.removeItem(PENDING_QUEUE_KEY);
     const keysToRemove: string[] = [];
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   fetchBootstrapFromGas,
   fetchLocalPois,
@@ -18,11 +18,15 @@ import type {
 } from '../types/travel';
 import {
   clearPasscode,
+  clearPendingMutations,
   clearTravelCache,
   loadCachedBootstrap,
   loadPasscode,
+  loadPendingMutations,
   saveCachedBootstrap,
   savePasscode,
+  savePendingMutations,
+  type PendingMutation,
 } from '../utils/storage';
 
 export type SyncMode = 'synced' | 'offline' | 'demo';
@@ -56,18 +60,23 @@ export function useTravelData() {
     return MOCK_BOOTSTRAP_DATA;
   });
 
+  const [pendingQueue, setPendingQueue] = useState<PendingMutation[]>(() =>
+    gasEnabled && loadPasscode() ? loadPendingMutations() : []
+  );
+
   const [pois, setPois] = useState<PoiItem[]>([]);
   const [syncMode, setSyncMode] = useState<SyncMode>(
     gasEnabled ? 'offline' : 'demo'
   );
   const [isSyncing, setIsSyncing] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const flushingRef = useRef(false);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
     window.setTimeout(() => {
       setToast((prev) => (prev === message ? null : prev));
-    }, 2800);
+    }, 3000);
   }, []);
 
   const persist = useCallback(
@@ -81,17 +90,63 @@ export function useTravelData() {
     [authState]
   );
 
-  const handleUnauthorized = useCallback(
-    (message?: string) => {
-      clearPasscode();
-      clearTravelCache();
-      setPasscode(null);
-      setAuthState('locked');
-      setSyncMode('offline');
-      setData(EMPTY_DATA);
-      setAuthError(message || '通行碼已失效或錯誤，請重新解鎖');
+  const updatePendingQueue = useCallback((nextQueue: PendingMutation[]) => {
+    setPendingQueue(nextQueue);
+    savePendingMutations(nextQueue);
+  }, []);
+
+  const handleUnauthorized = useCallback((message?: string) => {
+    clearPasscode();
+    clearPendingMutations();
+    clearTravelCache();
+    setPasscode(null);
+    setPendingQueue([]);
+    setAuthState('locked');
+    setSyncMode('offline');
+    setData(EMPTY_DATA);
+    setAuthError(message || '通行碼已失效或錯誤，請重新解鎖');
+  }, []);
+
+  /**
+   * Flush queued offline mutations FIFO to Google Sheets.
+   * Returns true if all pending items synced cleanly (or queue was empty).
+   */
+  const flushPendingMutations = useCallback(
+    async (activeToken: string, silent = false): Promise<boolean> => {
+      if (flushingRef.current) return false;
+      const currentQueue = loadPendingMutations();
+      if (currentQueue.length === 0) return true;
+
+      flushingRef.current = true;
+      let remaining = [...currentQueue];
+      let flushedCount = 0;
+
+      try {
+        while (remaining.length > 0) {
+          const item = remaining[0];
+          await mutateGasSheet(item.sheet, item.action, item.payload, activeToken);
+          remaining = remaining.slice(1);
+          flushedCount += 1;
+          updatePendingQueue(remaining);
+        }
+
+        if (flushedCount > 0 && !silent) {
+          showToast(`已自動補同步 ${flushedCount} 筆離線變更至 Google Sheets`);
+        }
+        return true;
+      } catch (err) {
+        if (err instanceof GasAuthError) {
+          handleUnauthorized(err.message);
+          return false;
+        }
+        console.warn('離線佇列補同步暫時失敗，將於恢復連線時重試:', err);
+        setSyncMode('offline');
+        return false;
+      } finally {
+        flushingRef.current = false;
+      }
     },
-    []
+    [handleUnauthorized, showToast, updatePendingQueue]
   );
 
   const unlockWithPasscode = useCallback(
@@ -143,8 +198,10 @@ export function useTravelData() {
 
   const lockAndLogout = useCallback(() => {
     clearPasscode();
+    clearPendingMutations();
     clearTravelCache();
     setPasscode(null);
+    setPendingQueue([]);
     setData(EMPTY_DATA);
     setAuthError(null);
     setAuthState('locked');
@@ -168,6 +225,16 @@ export function useTravelData() {
 
       setIsSyncing(true);
       try {
+        // 先補送離線期間的本地異動，避免被雲端舊資料覆蓋
+        const allFlushed = await flushPendingMutations(passcode, silent);
+        if (!allFlushed) {
+          setSyncMode('offline');
+          if (!silent) {
+            showToast('網路尚未恢復，離線異動保留於待同步佇列');
+          }
+          return;
+        }
+
         const remote = await fetchBootstrapFromGas(passcode);
         setData(remote);
         saveCachedBootstrap(remote);
@@ -185,7 +252,7 @@ export function useTravelData() {
         setIsSyncing(false);
       }
     },
-    [authState, gasEnabled, handleUnauthorized, passcode, showToast]
+    [authState, flushPendingMutations, gasEnabled, handleUnauthorized, passcode, showToast]
   );
 
   useEffect(() => {
@@ -195,6 +262,16 @@ export function useTravelData() {
     void fetchLocalPois().then(setPois).catch(() => setPois([]));
   }, [authState, syncFromCloud]);
 
+  // 裝置恢復網路連線時自動補同步離線佇列
+  useEffect(() => {
+    if (!gasEnabled || authState !== 'authenticated' || !passcode) return;
+    const handleOnline = () => {
+      void syncFromCloud(false);
+    };
+    window.addEventListener('online', handleOnline);
+    return () => window.removeEventListener('online', handleOnline);
+  }, [authState, gasEnabled, passcode, syncFromCloud]);
+
   const syncMutation = useCallback(
     async (
       sheet: SheetName,
@@ -202,6 +279,31 @@ export function useTravelData() {
       payload: Record<string, unknown>
     ) => {
       if (!gasEnabled || authState !== 'authenticated' || !passcode) return;
+
+      // 若已有未送出的離線佇列，維持順序加入佇列並嘗試依序送出
+      const existingQueue = loadPendingMutations();
+      if (existingQueue.length > 0 || !navigator.onLine) {
+        const queuedItem: PendingMutation = {
+          id: `mut-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          sheet,
+          action,
+          payload,
+          queuedAt: new Date().toISOString(),
+        };
+        const nextQueue = [...existingQueue, queuedItem];
+        updatePendingQueue(nextQueue);
+        if (navigator.onLine) {
+          const ok = await flushPendingMutations(passcode, true);
+          if (ok) {
+            setSyncMode('synced');
+            return;
+          }
+        }
+        setSyncMode('offline');
+        showToast(`離線暫存（待同步 ${nextQueue.length} 筆），連網後自動寫回雲端`);
+        return;
+      }
+
       try {
         await mutateGasSheet(sheet, action, payload, passcode);
         setSyncMode('synced');
@@ -210,12 +312,29 @@ export function useTravelData() {
           handleUnauthorized(err.message);
           return;
         }
-        console.warn('雲端寫入失敗，保留本地快取:', err);
+        console.warn('雲端寫入失敗，加入離線待同步佇列:', err);
+        const queuedItem: PendingMutation = {
+          id: `mut-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          sheet,
+          action,
+          payload,
+          queuedAt: new Date().toISOString(),
+        };
+        const nextQueue = [...loadPendingMutations(), queuedItem];
+        updatePendingQueue(nextQueue);
         setSyncMode('offline');
-        showToast('已暫存於本機（離線狀態，稍後可重新同步）');
+        showToast(`已暫存於待同步佇列（${nextQueue.length} 筆），恢復連線將自動寫回`);
       }
     },
-    [authState, gasEnabled, handleUnauthorized, passcode, showToast]
+    [
+      authState,
+      flushPendingMutations,
+      gasEnabled,
+      handleUnauthorized,
+      passcode,
+      showToast,
+      updatePendingQueue,
+    ]
   );
 
   // --- Itinerary CRUD ---
@@ -271,7 +390,7 @@ export function useTravelData() {
           acc.id === item.id ? item : acc
         ),
       });
-      showToast('已更新住宿資訊');
+      showToast(`已更新住宿：${item.hotel_name}`);
       await syncMutation('Accommodations', 'update', { ...item });
     },
     [data, persist, showToast, syncMutation]
@@ -306,7 +425,7 @@ export function useTravelData() {
         ...data,
         expenses: data.expenses.map((exp) => (exp.id === item.id ? item : exp)),
       });
-      showToast('已更新記帳紀錄');
+      showToast(`已更新花費：${item.item_name}`);
       await syncMutation('Expenses', 'update', { ...item });
     },
     [data, persist, showToast, syncMutation]
@@ -368,6 +487,7 @@ export function useTravelData() {
     isUnlocking,
     syncMode,
     isSyncing,
+    pendingCount: pendingQueue.length,
     toast,
     showToast,
     unlockWithPasscode,
