@@ -1,48 +1,239 @@
 [
   {
-    "id": "poi-jp-kyoto-01",
-    "name": "% Arabica 京都東山店",
-    "local_name": "% Arabica 京都東山",
-    "english_name": "% Arabica Kyoto Higashiyama",
+    "name": "平安神宮",
+    "local_name": "平安神宮",
+    "english_name": "Heian Jingu",
+    "city_or_area": "京都",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "擁有壯麗朱紅色鳥居的知名京都神社",
+    "recommended_items": [
+      "朱紅色鳥居"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%20%E5%B9%B3%E5%AE%89%E7%A5%9E%E5%AE%AE",
+    "id": "poi-890688",
+    "mention_count": 3,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/",
+      "https://bobbytravel.tw/kyoto-travel/",
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 35.0160683,
+    "lng": 135.7828961
+  },
+  {
+    "name": "清水寺",
+    "local_name": "清水寺",
+    "english_name": "Kiyomizu-dera",
     "city_or_area": "京都東山",
     "city_english": "Kyoto",
     "country_code": "jp",
-    "category": "飲料",
-    "summary": "八坂之塔旁人氣網美咖啡廳，必喝京都拿鐵配古街景",
+    "category": "景點",
+    "summary": "擁有著名木造舞台與絕景的古都代表寺院",
     "recommended_items": [
-      "Kyoto Latte",
-      "西班牙拿鐵"
+      "本堂木造舞台"
     ],
-    "estimated_stay_minutes": 40,
-    "lat": 34.99854,
-    "lng": 135.77932,
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%9D%B1%E5%B1%B1%20%E6%B8%85%E6%B0%B4%E5%AF%BA",
+    "id": "poi-911628",
     "mention_count": 3,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%20%25%20Arabica%20%E6%9D%B1%E5%B1%B1%E5%BA%97",
-    "sources": []
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/",
+      "https://bobbytravel.tw/kyoto-travel/",
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 34.994303,
+    "lng": 135.7844389
   },
   {
-    "id": "poi-jp-kyoto-02",
-    "name": "中村藤吉 京都駅店",
-    "local_name": "中村藤吉 京都駅店",
-    "english_name": "Nakamura Tokichi Kyoto Station",
+    "name": "伏見稻荷大社",
+    "local_name": "伏見稲荷大社",
+    "english_name": "Fushimi Inari Taisha",
+    "city_or_area": "京都伏見",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "以綿延千鳥居聞名的壯觀神聖神社",
+    "recommended_items": [
+      "千鳥居"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E4%BC%8F%E8%A6%8B%20%E4%BC%8F%E8%A6%8B%E7%A8%BB%E8%8D%B7%E5%A4%A7%E7%A4%BE",
+    "id": "poi-781239",
+    "mention_count": 3,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/",
+      "https://bobbytravel.tw/kyoto-travel/",
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 34.9675192,
+    "lng": 135.7797101
+  },
+  {
+    "name": "錦市場",
+    "local_name": "錦市場",
+    "english_name": "Nishiki Market",
+    "city_or_area": "京都河原町",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "購物",
+    "summary": "有京都廚房之稱的熱鬧傳統市集",
+    "recommended_items": [
+      "在地小吃"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B2%B3%E5%8E%9F%E7%94%BA%20%E9%8C%A6%E5%B8%82%E5%A0%B4",
+    "id": "poi-158636",
+    "mention_count": 3,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/",
+      "https://bobbytravel.tw/kyoto-travel/",
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 35.0050244,
+    "lng": 135.7655699
+  },
+  {
+    "name": "京都車站",
+    "local_name": "京都駅",
+    "english_name": "Kyoto Station",
     "city_or_area": "京都車站",
     "city_english": "Kyoto",
     "country_code": "jp",
-    "category": "飲料",
-    "summary": "宇治老字號抹茶專賣店，生茶果凍與抹茶聖代必吃",
+    "category": "交通/其他",
+    "summary": "轉乘JR與特急HARUKA的重要交通樞紐",
     "recommended_items": [
-      "生茶ゼリイ抹茶",
-      "抹茶蕎麥麵"
+      "JR特急HARUKA"
     ],
     "estimated_stay_minutes": 60,
-    "lat": 34.98585,
-    "lng": 135.75877,
-    "mention_count": 3,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%9D%91%E8%97%A4%E5%90%89%20%E4%BA%AC%E9%83%BD%E9%A7%85%E5%BA%97",
-    "sources": []
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E8%BB%8A%E7%AB%99%20%E4%BA%AC%E9%83%BD%E8%BB%8A%E7%AB%99",
+    "id": "poi-645792",
+    "mention_count": 2,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/",
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 34.9861909,
+    "lng": 135.7600629
   },
   {
-    "id": "poi-jp-kyoto-03",
+    "name": "先斗町",
+    "local_name": "先斗町",
+    "english_name": "Pontocho",
+    "city_or_area": "京都河原町",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "聚集眾多美食餐廳與居酒屋的風情小巷",
+    "recommended_items": [
+      "在地美食"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B2%B3%E5%8E%9F%E7%94%BA%20%E5%85%88%E6%96%97%E7%94%BA",
+    "id": "poi-405418",
+    "mention_count": 2,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/",
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 35.0042456,
+    "lng": 135.7712126
+  },
+  {
+    "name": "金閣寺",
+    "local_name": "金閣寺",
+    "english_name": "Kinkaku-ji",
+    "city_or_area": "京都西北",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "金碧輝煌倒映在池水中的世界文化遺產",
+    "recommended_items": [
+      "舍利殿（金閣）"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E8%A5%BF%E5%8C%97%20%E9%87%91%E9%96%A3%E5%AF%BA",
+    "id": "poi-360693",
+    "mention_count": 2,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/",
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.0395293,
+    "lng": 135.7295373
+  },
+  {
+    "name": "平等院",
+    "local_name": "平等院",
+    "english_name": "Byodo-in",
+    "city_or_area": "京都宇治",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "建築典雅並印在日圓硬幣上的鳳凰堂",
+    "recommended_items": [
+      "鳳凰堂"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%AE%87%E6%B2%BB%20%E5%B9%B3%E7%AD%89%E9%99%A2",
+    "id": "poi-76404",
+    "mention_count": 2,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/",
+      "https://rebecca1003.pixnet.net/blog/posts/10350179624"
+    ],
+    "lat": 34.8895001,
+    "lng": 135.8074525
+  },
+  {
+    "name": "天橋立",
+    "local_name": "天橋立",
+    "english_name": "Amanohashidate",
+    "city_or_area": "京都府北部",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "名列日本三景之一的壯麗沙洲奇景",
+    "recommended_items": [
+      "松林沙洲"
+    ],
+    "estimated_stay_minutes": 120,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E5%8C%97%E9%83%A8%20%E5%A4%A9%E6%A9%8B%E7%AB%8B",
+    "id": "poi-278436",
+    "mention_count": 2,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/",
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.5680023,
+    "lng": 135.1906382
+  },
+  {
+    "name": "春日大社",
+    "local_name": "春日大社",
+    "english_name": "Kasuga Taisha",
+    "city_or_area": "奈良",
+    "city_english": "Nara",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "以成千上萬盞石燈籠聞名的古老神社",
+    "recommended_items": [
+      "石燈籠群"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A5%88%E8%89%AF%20%E6%98%A5%E6%97%A5%E5%A4%A7%E7%A4%BE",
+    "id": "poi-670526",
+    "mention_count": 2,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/",
+      "https://rebecca1003.pixnet.net/blog/posts/10350179624"
+    ],
+    "lat": 34.6805063,
+    "lng": 135.8460746
+  },
+  {
     "name": "八坂神社",
     "local_name": "八坂神社",
     "english_name": "Yasaka Shrine",
@@ -50,37 +241,2142 @@
     "city_english": "Kyoto",
     "country_code": "jp",
     "category": "景點",
-    "summary": "24小時開放的京都指標神社，夜間提燈點燈氣氛絕佳",
+    "summary": "祇園總本社，國寶本殿與美御前社都很受歡迎。",
     "recommended_items": [
-      "舞殿提燈夜景",
-      "美御前社美容水"
+      "國寶本殿",
+      "美御前社美容水",
+      "圓山公園"
     ],
-    "estimated_stay_minutes": 45,
-    "lat": 35.00366,
-    "lng": 135.77855,
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E7%A5%87%E5%9C%92%20%E5%85%AB%E5%9D%82%E7%A5%9E%E7%A4%BE",
+    "id": "poi-523151",
     "mention_count": 2,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%20%E5%85%AB%E5%9D%82%E7%A5%9E%E7%A4%BE",
-    "sources": []
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/",
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 35.0036027,
+    "lng": 135.7782611
   },
   {
-    "id": "poi-jp-kyoto-04",
-    "name": "新京極商店街＆寺町京極",
-    "local_name": "新京極商店街",
-    "english_name": "Shinkyogoku Shopping Street",
+    "name": "二條城",
+    "local_name": "二条城",
+    "english_name": "Nijo Castle",
+    "city_or_area": "京都洛中",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "世界遺產／德川幕府古城，見證大政奉還的歷史舞台。",
+    "recommended_items": [
+      "二之丸御殿",
+      "本丸御殿",
+      "唐門"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E4%B8%AD%20%E4%BA%8C%E6%A2%9D%E5%9F%8E",
+    "id": "poi-629175",
+    "mention_count": 2,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/",
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 35.0140076,
+    "lng": 135.7485369
+  },
+  {
+    "name": "中村藤吉本店",
+    "local_name": "中村藤吉本店",
+    "english_name": "Nakamura Tokichi",
+    "city_or_area": "宇治",
+    "city_english": "Uji",
+    "country_code": "jp",
+    "category": "飲料",
+    "summary": "抹茶之鄉的百年老店，抹茶甜點與餐點極具口碑。",
+    "recommended_items": [
+      "抹茶聖代",
+      "抹茶凍"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%AE%87%E6%B2%BB%20%E4%B8%AD%E6%9D%91%E8%97%A4%E5%90%89%E6%9C%AC%E5%BA%97",
+    "id": "poi-259130",
+    "mention_count": 2,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/",
+      "https://rebecca1003.pixnet.net/blog/posts/10350179624"
+    ],
+    "lat": 34.8894104,
+    "lng": 135.8017106
+  },
+  {
+    "name": "四條河原町",
+    "local_name": "四条河原町",
+    "english_name": "Shijo Kawaramachi",
     "city_or_area": "京都河原町",
     "city_english": "Kyoto",
     "country_code": "jp",
     "category": "購物",
-    "summary": "有遮雨棚的京都核心購物商店街，藥妝、伴手禮與扭蛋一應俱全",
+    "summary": "餐廳、百貨與商店街林立的熱鬧市中心",
     "recommended_items": [
-      "藥妝免稅採買",
-      "京漬物伴手禮"
+      "河原町OPA"
     ],
     "estimated_stay_minutes": 90,
-    "lat": 35.00521,
-    "lng": 135.76758,
-    "mention_count": 2,
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%20%E6%96%B0%E4%BA%AC%E6%A5%B5%E5%95%86%E5%BA%97%E8%A1%97",
-    "sources": []
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B2%B3%E5%8E%9F%E7%94%BA%20%E5%9B%9B%E6%A2%9D%E6%B2%B3%E5%8E%9F%E7%94%BA",
+    "id": "poi-970127",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 35.0037796,
+    "lng": 135.76932
+  },
+  {
+    "name": "祇園、花見小路",
+    "local_name": "祇園・花見小路",
+    "english_name": "Gion and Hanamikoji Street",
+    "city_or_area": "京都祇園",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "保有茶屋風貌與藝妓足跡的歷史街區",
+    "recommended_items": [
+      "傳統町家建築"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E7%A5%87%E5%9C%92%20%E7%A5%87%E5%9C%92%E3%80%81%E8%8A%B1%E8%A6%8B%E5%B0%8F%E8%B7%AF",
+    "id": "poi-33481",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 35.002524,
+    "lng": 135.7747856
+  },
+  {
+    "name": "嵐山",
+    "local_name": "嵐山",
+    "english_name": "Arashiyama",
+    "city_or_area": "京都嵐山",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "風景優美、自然與人文並存的熱門景點",
+    "recommended_items": [
+      "竹林小徑"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%B5%90%E5%B1%B1%20%E5%B5%90%E5%B1%B1",
+    "id": "poi-175033",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 35.0103099,
+    "lng": 135.6815809
+  },
+  {
+    "name": "渡月橋",
+    "local_name": "渡月橋",
+    "english_name": "Togetsukyo Bridge",
+    "city_or_area": "京都嵐山",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "橫跨大堰川、象徵嵐山的著名地標",
+    "recommended_items": [
+      "河畔美景"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%B5%90%E5%B1%B1%20%E6%B8%A1%E6%9C%88%E6%A9%8B",
+    "id": "poi-474199",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 35.0128713,
+    "lng": 135.6777623
+  },
+  {
+    "name": "天龍寺",
+    "local_name": "天龍寺",
+    "english_name": "Tenryu-ji",
+    "city_or_area": "京都嵐山",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "擁有精緻曹源池庭園的歷史名剎",
+    "recommended_items": [
+      "曹源池庭園"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%B5%90%E5%B1%B1%20%E5%A4%A9%E9%BE%8D%E5%AF%BA",
+    "id": "poi-869708",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 35.0162243,
+    "lng": 135.6729408
+  },
+  {
+    "name": "宇治",
+    "local_name": "宇治",
+    "english_name": "Uji",
+    "city_or_area": "京都宇治",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "以世界遺產與頂級抹茶聞名的茶鄉",
+    "recommended_items": [
+      "抹茶甜點"
+    ],
+    "estimated_stay_minutes": 120,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%AE%87%E6%B2%BB%20%E5%AE%87%E6%B2%BB",
+    "id": "poi-27835",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 34.8928016,
+    "lng": 135.805996
+  },
+  {
+    "name": "宇治上神社",
+    "local_name": "宇治上神社",
+    "english_name": "Ujigami Jinja",
+    "city_or_area": "京都宇治",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "日本現存最古老的神社本殿建築",
+    "recommended_items": [
+      "古本殿建築"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%AE%87%E6%B2%BB%20%E5%AE%87%E6%B2%BB%E4%B8%8A%E7%A5%9E%E7%A4%BE",
+    "id": "poi-344583",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 34.8920528,
+    "lng": 135.8114573
+  },
+  {
+    "name": "銀閣寺",
+    "local_name": "銀閣寺",
+    "english_name": "Ginkaku-ji",
+    "city_or_area": "京都東北",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "表現東山文化精髓的優雅寂靜寺院",
+    "recommended_items": [
+      "枯山水庭園"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%9D%B1%E5%8C%97%20%E9%8A%80%E9%96%A3%E5%AF%BA",
+    "id": "poi-958873",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 35.0268996,
+    "lng": 135.7983714
+  },
+  {
+    "name": "哲學之道",
+    "local_name": "哲学の道",
+    "english_name": "Philosopher's Path",
+    "city_or_area": "京都東北",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "沿著水渠、適合悠閒散步的櫻花小徑",
+    "recommended_items": [
+      "沿途風景"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%9D%B1%E5%8C%97%20%E5%93%B2%E5%AD%B8%E4%B9%8B%E9%81%93",
+    "id": "poi-671052",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 35.0171655,
+    "lng": 135.7960676
+  },
+  {
+    "name": "南禪寺",
+    "local_name": "南禅寺",
+    "english_name": "Nanzen-ji",
+    "city_or_area": "京都東北",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "地位崇高且擁有磚造水路閣的大型禪寺",
+    "recommended_items": [
+      "水路閣"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%9D%B1%E5%8C%97%20%E5%8D%97%E7%A6%AA%E5%AF%BA",
+    "id": "poi-735897",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 35.0115254,
+    "lng": 135.7927213
+  },
+  {
+    "name": "智恩寺",
+    "local_name": "智恩寺",
+    "english_name": "Chion-ji",
+    "city_or_area": "京都府北部",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "以祈求智慧聞名的古寺，鄰近天橋立",
+    "recommended_items": [
+      "扇子籤詩"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E5%8C%97%E9%83%A8%20%E6%99%BA%E6%81%A9%E5%AF%BA",
+    "id": "poi-744190",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 35.0312526,
+    "lng": 135.7565052
+  },
+  {
+    "name": "傘松公園",
+    "local_name": "傘松公園",
+    "english_name": "Kasamatsu Park",
+    "city_or_area": "京都府北部",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "俯瞰天橋立「飛龍觀」絕景的展望台",
+    "recommended_items": [
+      "胯下觀景"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E5%8C%97%E9%83%A8%20%E5%82%98%E6%9D%BE%E5%85%AC%E5%9C%92",
+    "id": "poi-953818",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 35.5867585,
+    "lng": 135.195117
+  },
+  {
+    "name": "伊根",
+    "local_name": "伊根",
+    "english_name": "Ine",
+    "city_or_area": "京都府北部",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "保留獨特傳統舟屋建築的寧靜海港小鎮",
+    "recommended_items": [
+      "舟屋群",
+      "伊根灣遊覽船"
+    ],
+    "estimated_stay_minutes": 120,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E5%8C%97%E9%83%A8%20%E4%BC%8A%E6%A0%B9",
+    "id": "poi-785947",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 35.6759384,
+    "lng": 135.2875843
+  },
+  {
+    "name": "美山茅草屋之鄉",
+    "local_name": "美山かやぶきの里",
+    "english_name": "Miyama Kayabuki no Sato",
+    "city_or_area": "京都府中部",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "保有日本傳統茅草屋頂建築的古樸村落",
+    "recommended_items": [
+      "傳統茅草屋"
+    ],
+    "estimated_stay_minutes": 120,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%B8%AD%E9%83%A8%20%E7%BE%8E%E5%B1%B1%E8%8C%85%E8%8D%89%E5%B1%8B%E4%B9%8B%E9%84%89",
+    "id": "poi-58572",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 35.3111205,
+    "lng": 135.6219494
+  },
+  {
+    "name": "奈良公園",
+    "local_name": "奈良公園",
+    "english_name": "Nara Park",
+    "city_or_area": "奈良",
+    "city_english": "Nara",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "有許多可愛梅花鹿漫步的著名寬廣公園",
+    "recommended_items": [
+      "梅花鹿"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A5%88%E8%89%AF%20%E5%A5%88%E8%89%AF%E5%85%AC%E5%9C%92",
+    "id": "poi-825980",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 34.6829008,
+    "lng": 135.8545975
+  },
+  {
+    "name": "東大寺",
+    "local_name": "東大寺",
+    "english_name": "Todai-ji",
+    "city_or_area": "奈良",
+    "city_english": "Nara",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "世界最大木造建築與巨大佛像所在地",
+    "recommended_items": [
+      "奈良大佛"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A5%88%E8%89%AF%20%E6%9D%B1%E5%A4%A7%E5%AF%BA",
+    "id": "poi-725465",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 34.6882437,
+    "lng": 135.8397568
+  },
+  {
+    "name": "近江八幡",
+    "local_name": "近江八幡",
+    "english_name": "Omihachiman",
+    "city_or_area": "滋賀",
+    "city_english": "Shiga",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "保留水鄉風情與古老商家的歷史都市",
+    "recommended_items": [
+      "八幡堀遊船"
+    ],
+    "estimated_stay_minutes": 120,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E6%BB%8B%E8%B3%80%20%E8%BF%91%E6%B1%9F%E5%85%AB%E5%B9%A1",
+    "id": "poi-286029",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 35.1286803,
+    "lng": 136.0979275
+  },
+  {
+    "name": "琵琶湖",
+    "local_name": "琵琶湖",
+    "english_name": "Lake Biwa",
+    "city_or_area": "滋賀",
+    "city_english": "Shiga",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "日本最大的淡水湖，景色優美遼闊",
+    "recommended_items": [
+      "湖畔美景"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E6%BB%8B%E8%B3%80%20%E7%90%B5%E7%90%B6%E6%B9%96",
+    "id": "poi-484098",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 35.2486461,
+    "lng": 136.0825575
+  },
+  {
+    "name": "彥根城",
+    "local_name": "彦根城",
+    "english_name": "Hikone Castle",
+    "city_or_area": "滋賀",
+    "city_english": "Shiga",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "日本保存完好的珍貴現存天守城堡之一",
+    "recommended_items": [
+      "彥根城天守"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E6%BB%8B%E8%B3%80%20%E5%BD%A5%E6%A0%B9%E5%9F%8E",
+    "id": "poi-119088",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 35.2771014,
+    "lng": 136.2517174
+  },
+  {
+    "name": "三宮",
+    "local_name": "三宮",
+    "english_name": "Sannomiya",
+    "city_or_area": "神戶",
+    "city_english": "Kobe",
+    "country_code": "jp",
+    "category": "購物",
+    "summary": "神戶最繁華熱鬧的購物與交通核心區",
+    "recommended_items": [
+      "商圈購物"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E6%88%B6%20%E4%B8%89%E5%AE%AE",
+    "id": "poi-602892",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 34.6931604,
+    "lng": 135.1928649
+  },
+  {
+    "name": "北野異人館",
+    "local_name": "北野異人館街",
+    "english_name": "Kitano-inijinkan",
+    "city_or_area": "神戶",
+    "city_english": "Kobe",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "充滿歐式異國風情的歷史洋房街區",
+    "recommended_items": [
+      "異人館建築群"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E6%88%B6%20%E5%8C%97%E9%87%8E%E7%95%B0%E4%BA%BA%E9%A4%A8",
+    "id": "poi-142762",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 34.7012602,
+    "lng": 135.1897321
+  },
+  {
+    "name": "神戶港區",
+    "local_name": "神戸港",
+    "english_name": "Kobe Port",
+    "city_or_area": "神戶",
+    "city_english": "Kobe",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "擁有浪漫海港夜景與地標的熱門景點",
+    "recommended_items": [
+      "港口夜景"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E6%88%B6%20%E7%A5%9E%E6%88%B6%E6%B8%AF%E5%8D%80",
+    "id": "poi-173398",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": 34.6695566,
+    "lng": 135.2040128
+  },
+  {
+    "name": "京都塔",
+    "local_name": "京都タワー",
+    "english_name": "Kyoto Tower",
+    "city_or_area": "京都車站",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "京都車站正對面的地標，適合行程最後安排展望台與美食街。",
+    "recommended_items": [
+      "展望台夜景",
+      "京都車站景色",
+      "塔下美食街"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E8%BB%8A%E7%AB%99%20%E4%BA%AC%E9%83%BD%E5%A1%94",
+    "id": "poi-506835",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.9875524,
+    "lng": 135.7593295
+  },
+  {
+    "name": "法華俱樂部飯店",
+    "local_name": "ホテル法華クラブ京都",
+    "english_name": "Hotel Hokke Club Kyoto",
+    "city_or_area": "京都車站",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "飯店",
+    "summary": "位於京都車站附近的便利住宿選擇。",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E8%BB%8A%E7%AB%99%20%E6%B3%95%E8%8F%AF%E4%BF%B1%E6%A8%82%E9%83%A8%E9%A3%AF%E5%BA%97",
+    "id": "poi-291912",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.9874608,
+    "lng": 135.7587809
+  },
+  {
+    "name": "進進堂",
+    "local_name": "進々堂",
+    "english_name": "Shinshindo",
+    "city_or_area": "京都",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "百年老字號與人氣早餐店，招牌三明治必嚐。",
+    "recommended_items": [
+      "招牌三明治"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%20%E9%80%B2%E9%80%B2%E5%A0%82",
+    "id": "poi-119265",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.028684,
+    "lng": 135.7819409
+  },
+  {
+    "name": "夢館和服",
+    "local_name": "夢館",
+    "english_name": "Yumeyakata",
+    "city_or_area": "京都",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "購物",
+    "summary": "熱門的和服體驗店家，建議挑最早場次。",
+    "recommended_items": [
+      "和服體驗"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%20%E5%A4%A2%E9%A4%A8%E5%92%8C%E6%9C%8D",
+    "id": "poi-579395",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.9964057,
+    "lng": 135.7614865
+  },
+  {
+    "name": "庚申堂",
+    "local_name": "八坂庚申堂",
+    "english_name": "Yasaka Koshindo",
+    "city_or_area": "京都東山",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "三年坂周邊的特色寺廟，適合和服拍照。",
+    "recommended_items": [
+      "祈願猴"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%9D%B1%E5%B1%B1%20%E5%BA%9A%E7%94%B3%E5%A0%82",
+    "id": "poi-99433",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.9983685,
+    "lng": 135.7787632
+  },
+  {
+    "name": "安井金比羅宮",
+    "local_name": "安井金比羅宮",
+    "english_name": "Yasaka Konpiragu",
+    "city_or_area": "京都東山",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "以斬惡緣、結良緣聞名的知名神社。",
+    "recommended_items": [
+      "緣結び碑"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%9D%B1%E5%B1%B1%20%E5%AE%89%E4%BA%95%E9%87%91%E6%AF%94%E7%BE%85%E5%AE%AE",
+    "id": "poi-592990",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.9998948,
+    "lng": 135.7759383
+  },
+  {
+    "name": "いづ重鯖姿壽司",
+    "local_name": "いづ重",
+    "english_name": "Izuju",
+    "city_or_area": "京都祇園",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "京都百年知名鯖姿壽司老店。",
+    "recommended_items": [
+      "鯖姿壽司"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E7%A5%87%E5%9C%92%20%E3%81%84%E3%81%A5%E9%87%8D%E9%AF%96%E5%A7%BF%E5%A3%BD%E5%8F%B8",
+    "id": "poi-697549",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.0040609,
+    "lng": 135.7770591
+  },
+  {
+    "name": "鳥岩樓親子丼",
+    "local_name": "鳥岩楼",
+    "english_name": "Toriiwaro",
+    "city_or_area": "京都洛中",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "京都知名的美味親子丼名店。",
+    "recommended_items": [
+      "親子丼"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E4%B8%AD%20%E9%B3%A5%E5%B2%A9%E6%A8%93%E8%A6%AA%E5%AD%90%E4%B8%BC",
+    "id": "poi-33244",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.030949,
+    "lng": 135.7466786
+  },
+  {
+    "name": "鴨川跳烏龜石",
+    "local_name": "鴨川デルタ",
+    "english_name": "Kamo River Delta",
+    "city_or_area": "京都市區",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "鴨川上的跳石，是經典的散步休憩點。",
+    "recommended_items": [
+      "烏龜跳石"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8D%80%20%E9%B4%A8%E5%B7%9D%E8%B7%B3%E7%83%8F%E9%BE%9C%E7%9F%B3",
+    "id": "poi-416570",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.0301227,
+    "lng": 135.7717415
+  },
+  {
+    "name": "下鴨神社",
+    "local_name": "賀茂御祖神社",
+    "english_name": "Shimogamo Shrine",
+    "city_or_area": "京都洛北",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "世界遺產古社，環境清幽且充滿歷史感。",
+    "recommended_items": [
+      "相生社",
+      "水籤"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E5%8C%97%20%E4%B8%8B%E9%B4%A8%E7%A5%9E%E7%A4%BE",
+    "id": "poi-598570",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.0369916,
+    "lng": 135.7724506
+  },
+  {
+    "name": "本家第一旭拉麵",
+    "local_name": "本家第一旭",
+    "english_name": "Honke Daiichi Asahi",
+    "city_or_area": "京都車站",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "京都車站旁超人氣的排隊拉麵老店。",
+    "recommended_items": [
+      "醬油拉麵",
+      "叉燒麵"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E8%BB%8A%E7%AB%99%20%E6%9C%AC%E5%AE%B6%E7%AC%AC%E4%B8%80%E6%97%AD%E6%8B%89%E9%BA%B5",
+    "id": "poi-3152",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.986687,
+    "lng": 135.7624885
+  },
+  {
+    "name": "嵐山よしむら蕎麥麵",
+    "local_name": "嵐山よしむら",
+    "english_name": "Arashiyama Yoshimura",
+    "city_or_area": "京都嵐山",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "可以欣賞渡月橋美景的手打蕎麥麵店。",
+    "recommended_items": [
+      "手打蕎麥麵"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%B5%90%E5%B1%B1%20%E5%B5%90%E5%B1%B1%E3%82%88%E3%81%97%E3%82%80%E3%82%89%E8%95%8E%E9%BA%A5%E9%BA%B5",
+    "id": "poi-429465",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.0142595,
+    "lng": 135.6759774
+  },
+  {
+    "name": "中村屋可樂餅",
+    "local_name": "中村屋総本店",
+    "english_name": "Nakamuraya Croquette",
+    "city_or_area": "京都嵐山",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "嵐山超人氣的平價可樂餅散步小吃。",
+    "recommended_items": [
+      "可樂餅",
+      "炸肉餅"
+    ],
+    "estimated_stay_minutes": 30,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%B5%90%E5%B1%B1%20%E4%B8%AD%E6%9D%91%E5%B1%8B%E5%8F%AF%E6%A8%82%E9%A4%85",
+    "id": "poi-782066",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.0164175,
+    "lng": 135.6803007
+  },
+  {
+    "name": "三嶋亭壽喜燒",
+    "local_name": "三嶋亭",
+    "english_name": "Mishima Tei",
+    "city_or_area": "京都河原町",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "京都頂級和牛壽喜燒老店，極具知名度。",
+    "recommended_items": [
+      "壽喜燒",
+      "和牛"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B2%B3%E5%8E%9F%E7%94%BA%20%E4%B8%89%E5%B6%8B%E4%BA%AD%E5%A3%BD%E5%96%9C%E7%87%92",
+    "id": "poi-873124",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.0084357,
+    "lng": 135.7670768
+  },
+  {
+    "name": "伊藤久右衛門本店",
+    "local_name": "伊藤久右衛門",
+    "english_name": "Ito Kyuemon",
+    "city_or_area": "宇治",
+    "city_english": "Uji",
+    "country_code": "jp",
+    "category": "購物",
+    "summary": "宇治知名抹茶老店，適合購買抹茶伴手禮。",
+    "recommended_items": [
+      "抹茶大福",
+      "抹茶咖哩"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%AE%87%E6%B2%BB%20%E4%BC%8A%E8%97%A4%E4%B9%85%E5%8F%B3%E8%A1%9B%E9%96%80%E6%9C%AC%E5%BA%97",
+    "id": "poi-319481",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.891338,
+    "lng": 135.8062039
+  },
+  {
+    "name": "京的燒肉處 弘",
+    "local_name": "京の焼肉処 弘",
+    "english_name": "Yakiniku Hiro",
+    "city_or_area": "京都",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "提供高CP值套餐的人氣和牛燒肉店。",
+    "recommended_items": [
+      "和牛燒肉拼盤"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%20%E4%BA%AC%E7%9A%84%E7%87%92%E8%82%89%E8%99%95%20%E5%BC%98",
+    "id": "poi-126032",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.0096973,
+    "lng": 135.7709466
+  },
+  {
+    "name": "美山合掌村",
+    "local_name": "美山かやぶきの里",
+    "english_name": "Miyama Kayabuki no Sato",
+    "city_or_area": "京都府南丹市",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "京都版合掌村，保留大量傳統茅葺屋頂聚落。",
+    "recommended_items": [
+      "茅葺屋頂聚落",
+      "冬季點燈"
+    ],
+    "estimated_stay_minutes": 120,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E5%8D%97%E4%B8%B9%E5%B8%82%20%E7%BE%8E%E5%B1%B1%E5%90%88%E6%8E%8C%E6%9D%91",
+    "id": "poi-229293",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.3111205,
+    "lng": 135.6219494
+  },
+  {
+    "name": "伊根舟屋",
+    "local_name": "伊根の舟屋",
+    "english_name": "Ine Funaya",
+    "city_or_area": "京都府伊根町",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "獨特的水上人家與舟屋聚落風景。",
+    "recommended_items": [
+      "伊根灣遊覽船",
+      "舟屋之里展望台"
+    ],
+    "estimated_stay_minutes": 120,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BC%8A%E6%A0%B9%E7%94%BA%20%E4%BC%8A%E6%A0%B9%E8%88%9F%E5%B1%8B",
+    "id": "poi-87486",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.6749398,
+    "lng": 135.2894367
+  },
+  {
+    "name": "名代豬排",
+    "local_name": "かつくら",
+    "english_name": "Katsukura",
+    "city_or_area": "京都",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "知名的酥脆炸豬排連鎖名店。",
+    "recommended_items": [
+      "炸豬排套餐"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%20%E5%90%8D%E4%BB%A3%E8%B1%AC%E6%8E%92",
+    "id": "poi-343011",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.9857399,
+    "lng": 135.759316
+  },
+  {
+    "name": "豬一拉麵",
+    "local_name": "麺屋 猪一",
+    "english_name": "Menya Inoichi",
+    "city_or_area": "京都河原町",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "米其林必比登推薦的高雅清湯拉麵名店。",
+    "recommended_items": [
+      "黑毛和牛拉麵",
+      "白醬油拉麵"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B2%B3%E5%8E%9F%E7%94%BA%20%E8%B1%AC%E4%B8%80%E6%8B%89%E9%BA%B5",
+    "id": "poi-725647",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.0013284,
+    "lng": 135.7669452
+  },
+  {
+    "name": "貴船神社",
+    "local_name": "貴船神社",
+    "english_name": "Kifune Shrine",
+    "city_or_area": "京都洛北",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "洛北秘境，紅燈籠石階與水占卜極具特色。",
+    "recommended_items": [
+      "紅燈籠石階",
+      "水占卜"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E5%8C%97%20%E8%B2%B4%E8%88%B9%E7%A5%9E%E7%A4%BE",
+    "id": "poi-39232",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.1218892,
+    "lng": 135.7629362
+  },
+  {
+    "name": "鞍馬寺",
+    "local_name": "鞍馬寺",
+    "english_name": "Kurama-dera",
+    "city_or_area": "京都洛北",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "位於鞍馬山的歷史寺廟，充滿自然與靈氣。",
+    "recommended_items": [
+      "本殿金堂",
+      "登山纜車"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E5%8C%97%20%E9%9E%8D%E9%A6%AC%E5%AF%BA",
+    "id": "poi-21155",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.1178737,
+    "lng": 135.770652
+  },
+  {
+    "name": "瑠璃光院",
+    "local_name": "瑠璃光院",
+    "english_name": "Rurikoin",
+    "city_or_area": "京都洛北",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "黑桌倒映楓紅的經典畫面爆紅，春秋限定開放最搶手。",
+    "recommended_items": [
+      "書院桌面倒影",
+      "瑠璃之庭"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E5%8C%97%20%E7%91%A0%E7%92%83%E5%85%89%E9%99%A2",
+    "id": "poi-924226",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.0634463,
+    "lng": 135.808589
+  },
+  {
+    "name": "大阪城",
+    "local_name": "大阪城",
+    "english_name": "Osaka Castle",
+    "city_or_area": "大阪市區",
+    "city_english": "Osaka",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "大阪最具代表性的歷史地標與賞景名所。",
+    "recommended_items": [
+      "大阪城天守閣",
+      "庭園"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8D%80%20%E5%A4%A7%E9%98%AA%E5%9F%8E",
+    "id": "poi-200414",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.6871828,
+    "lng": 135.5253958
+  },
+  {
+    "name": "天神橋筋商店街",
+    "local_name": "天神橋筋商店街",
+    "english_name": "Tenjinbashisuji Shotengai",
+    "city_or_area": "大阪市區",
+    "city_english": "Osaka",
+    "country_code": "jp",
+    "category": "購物",
+    "summary": "日本最長的在地生活化商店街。",
+    "recommended_items": [
+      "在地小吃",
+      "雜貨"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8D%80%20%E5%A4%A9%E7%A5%9E%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97",
+    "id": "poi-352944",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.704154,
+    "lng": 135.5114322
+  },
+  {
+    "name": "大阪生活今昔館",
+    "local_name": "大阪くらしの今昔館",
+    "english_name": "Osaka Museum of Housing and Living",
+    "city_or_area": "大阪市區",
+    "city_english": "Osaka",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "重現大阪江戶時代街道風貌的室內博物館。",
+    "recommended_items": [
+      "江戶街道重現",
+      "和服體驗"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8D%80%20%E5%A4%A7%E9%98%AA%E7%94%9F%E6%B4%BB%E4%BB%8A%E6%98%94%E9%A4%A8",
+    "id": "poi-820456",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.7104664,
+    "lng": 135.5114334
+  },
+  {
+    "name": "HEP FIVE摩天輪",
+    "local_name": "HEP FIVE観覧車",
+    "english_name": "HEP FIVE Ferris Wheel",
+    "city_or_area": "大阪梅田",
+    "city_english": "Osaka",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "梅田商場屋頂的紅色大摩天輪，可俯瞰市區夜景。",
+    "recommended_items": [
+      "紅色摩天輪車廂",
+      "高空夜景"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E6%A2%85%E7%94%B0%20HEP%20FIVE%E6%91%A9%E5%A4%A9%E8%BC%AA",
+    "id": "poi-485104",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.7039961,
+    "lng": 135.5000918
+  },
+  {
+    "name": "梅田藍天大廈夜景",
+    "local_name": "梅田スカイビル 空中庭園展望台",
+    "english_name": "Umeda Sky Building",
+    "city_or_area": "大阪梅田",
+    "city_english": "Osaka",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "獨特建築設計的空中庭園，欣賞360度大阪夜景。",
+    "recommended_items": [
+      "空中庭園展望台",
+      "夕陽夜景"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E6%A2%85%E7%94%B0%20%E6%A2%85%E7%94%B0%E8%97%8D%E5%A4%A9%E5%A4%A7%E5%BB%88%E5%A4%9C%E6%99%AF",
+    "id": "poi-615670",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.7052927,
+    "lng": 135.4905349
+  },
+  {
+    "name": "道頓堀商圈",
+    "local_name": "道頓堀",
+    "english_name": "Dotonbori",
+    "city_or_area": "大阪難波",
+    "city_english": "Osaka",
+    "country_code": "jp",
+    "category": "購物",
+    "summary": "大阪最熱鬧的逛街美食商圈，霓虹招牌林立。",
+    "recommended_items": [
+      "固力果跑跑人",
+      "章魚燒"
+    ],
+    "estimated_stay_minutes": 120,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E9%9B%A3%E6%B3%A2%20%E9%81%93%E9%A0%93%E5%A0%80%E5%95%86%E5%9C%88",
+    "id": "poi-484673",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.6690306,
+    "lng": 135.5015715
+  },
+  {
+    "name": "道頓堀水上觀光船",
+    "local_name": "とんぼりリバークルーズ",
+    "english_name": "Dotonbori River Cruise",
+    "city_or_area": "大阪難波",
+    "city_english": "Osaka",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "乘船遊覽道頓堀川兩岸風光與熱鬧街景。",
+    "recommended_items": [
+      "河川導覽遊船"
+    ],
+    "estimated_stay_minutes": 30,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E9%9B%A3%E6%B3%A2%20%E9%81%93%E9%A0%93%E5%A0%80%E6%B0%B4%E4%B8%8A%E8%A7%80%E5%85%89%E8%88%B9",
+    "id": "poi-535234",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.6691362,
+    "lng": 135.5027051
+  },
+  {
+    "name": "相鐵FRESA INN大阪難波站前",
+    "local_name": "相鉄フレッサイン 大阪難波",
+    "english_name": "Sotetsu Fresa Inn Osaka Namba",
+    "city_or_area": "大阪難波",
+    "city_english": "Osaka",
+    "country_code": "jp",
+    "category": "飯店",
+    "summary": "交通便利、生活機能極佳的難波站前飯店。",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E9%9B%A3%E6%B3%A2%20%E7%9B%B8%E9%90%B5FRESA%20INN%E5%A4%A7%E9%98%AA%E9%9B%A3%E6%B3%A2%E7%AB%99%E5%89%8D",
+    "id": "poi-120489",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.6648579,
+    "lng": 135.4990878
+  },
+  {
+    "name": "黑門市場",
+    "local_name": "黒門市場",
+    "english_name": "Kuromon Market",
+    "city_or_area": "大阪難波",
+    "city_english": "Osaka",
+    "country_code": "jp",
+    "category": "購物",
+    "summary": "被稱為大阪人的廚房，匯集許多海鮮與小吃攤販。",
+    "recommended_items": [
+      "現烤海鮮",
+      "水果"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E9%9B%A3%E6%B3%A2%20%E9%BB%91%E9%96%80%E5%B8%82%E5%A0%B4",
+    "id": "poi-207476",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.6637102,
+    "lng": 135.5069316
+  },
+  {
+    "name": "心齋橋商店街",
+    "local_name": "心斎橋筋商店街",
+    "english_name": "Shinsaibashisuji",
+    "city_or_area": "大阪心齋橋",
+    "city_english": "Osaka",
+    "country_code": "jp",
+    "category": "購物",
+    "summary": "大阪超長且人氣爆棚的購物逛街天堂。",
+    "recommended_items": [
+      "藥妝",
+      "服飾"
+    ],
+    "estimated_stay_minutes": 120,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BF%83%E9%BD%8B%E6%A9%8B%20%E5%BF%83%E9%BD%8B%E6%A9%8B%E5%95%86%E5%BA%97%E8%A1%97",
+    "id": "poi-399791",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.6706744,
+    "lng": 135.5013256
+  },
+  {
+    "name": "通天閣",
+    "local_name": "通天閣",
+    "english_name": "Tsutenkaku",
+    "city_or_area": "大阪新世界",
+    "city_english": "Osaka",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "大阪新世界的復古地標，充滿濃厚昭和風情。",
+    "recommended_items": [
+      "展望台",
+      "溜滑梯設施"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E6%96%B0%E4%B8%96%E7%95%8C%20%E9%80%9A%E5%A4%A9%E9%96%A3",
+    "id": "poi-566106",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.6525393,
+    "lng": 135.5063098
+  },
+  {
+    "name": "新世界本通商店街",
+    "local_name": "新世界本通商店街",
+    "english_name": "Shinsekai",
+    "city_or_area": "大阪新世界",
+    "city_english": "Osaka",
+    "country_code": "jp",
+    "category": "購物",
+    "summary": "充滿懷舊昭和氛圍的街區與串炸美食聚集地。",
+    "recommended_items": [
+      "大阪串炸"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E6%96%B0%E4%B8%96%E7%95%8C%20%E6%96%B0%E4%B8%96%E7%95%8C%E6%9C%AC%E9%80%9A%E5%95%86%E5%BA%97%E8%A1%97",
+    "id": "poi-824006",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.7598554,
+    "lng": 135.5253877
+  },
+  {
+    "name": "木津市場",
+    "local_name": "大阪木津卸売市場",
+    "english_name": "Kizu Wholesale Market",
+    "city_or_area": "大阪難波",
+    "city_english": "Osaka",
+    "country_code": "jp",
+    "category": "購物",
+    "summary": "在地人喜愛的批發市場，能品嚐新鮮高CP值海鮮。",
+    "recommended_items": [
+      "海鮮丼",
+      "生魚片"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E9%9B%A3%E6%B3%A2%20%E6%9C%A8%E6%B4%A5%E5%B8%82%E5%A0%B4",
+    "id": "poi-626201",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.6572725,
+    "lng": 135.5000135
+  },
+  {
+    "name": "志津香釜飯",
+    "local_name": "志津香",
+    "english_name": "Shizuka",
+    "city_or_area": "奈良",
+    "city_english": "Nara",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "奈良超人氣排隊傳統現煮釜飯名店。",
+    "recommended_items": [
+      "奈良七種釜飯"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A5%88%E8%89%AF%20%E5%BF%97%E6%B4%A5%E9%A6%99%E9%87%9C%E9%A3%AF",
+    "id": "poi-756109",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.6843238,
+    "lng": 135.8369446
+  },
+  {
+    "name": "麵鬪庵烏龍麵",
+    "local_name": "麺闘庵",
+    "english_name": "Mentouan",
+    "city_or_area": "奈良",
+    "city_english": "Nara",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "以獨特豆皮包裹烏龍麵聞名的話題麵店。",
+    "recommended_items": [
+      "豆皮烏龍麵巾着"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A5%88%E8%89%AF%20%E9%BA%B5%E9%AC%AA%E5%BA%B5%E7%83%8F%E9%BE%8D%E9%BA%B5",
+    "id": "poi-818142",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.6818539,
+    "lng": 135.8289464
+  },
+  {
+    "name": "中谷堂麻糬",
+    "local_name": "中谷堂",
+    "english_name": "Nakatanidou",
+    "city_or_area": "奈良",
+    "city_english": "Nara",
+    "country_code": "jp",
+    "category": "飲料",
+    "summary": "奈良必吃的高速擣麻糬名店，口感軟糯香甜。",
+    "recommended_items": [
+      "艾草麻糬"
+    ],
+    "estimated_stay_minutes": 30,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A5%88%E8%89%AF%20%E4%B8%AD%E8%B0%B7%E5%A0%82%E9%BA%BB%E7%B3%AC",
+    "id": "poi-68062",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.6819254,
+    "lng": 135.8288568
+  },
+  {
+    "name": "大佛布丁",
+    "local_name": "大仏プリン",
+    "english_name": "Daibutsu Pudding",
+    "city_or_area": "奈良",
+    "city_english": "Nara",
+    "country_code": "jp",
+    "category": "飲料",
+    "summary": "奈良超人氣的可愛罐裝滑順布丁甜點。",
+    "recommended_items": [
+      "原味大佛布丁",
+      "抹茶布丁"
+    ],
+    "estimated_stay_minutes": 30,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A5%88%E8%89%AF%20%E5%A4%A7%E4%BD%9B%E5%B8%83%E4%B8%81",
+    "id": "poi-896952",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 34.7076366,
+    "lng": 135.825057
+  },
+  {
+    "name": "山科疏水",
+    "local_name": "山科疏水",
+    "english_name": "Yamashina Canal",
+    "city_or_area": "京都山科",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "京都賞櫻秘境，疏水兩側櫻花盛開景色迷人。",
+    "recommended_items": [
+      "櫻花步道",
+      "油菜花田"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%B1%B1%E7%A7%91%20%E5%B1%B1%E7%A7%91%E7%96%8F%E6%B0%B4",
+    "id": "poi-48108",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": 35.0070578,
+    "lng": 135.7914084
+  },
+  {
+    "name": "京都塔酒店",
+    "local_name": "京都タワーホテル",
+    "english_name": "Kyoto Tower Hotel",
+    "city_or_area": "京都車站",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "飯店",
+    "summary": "位於JR京都車站對面，交通極為便利的地標飯店",
+    "recommended_items": [],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E8%BB%8A%E7%AB%99%20%E4%BA%AC%E9%83%BD%E5%A1%94%E9%85%92%E5%BA%97",
+    "id": "poi-306020",
+    "mention_count": 1,
+    "sources": [
+      "https://rebecca1003.pixnet.net/blog/posts/10350179624"
+    ],
+    "lat": 34.987494,
+    "lng": 135.7593251
+  },
+  {
+    "name": "Yodobashi 超市",
+    "local_name": "ヨドバシカメラ",
+    "english_name": "Yodobashi Camera Kyoto",
+    "city_or_area": "京都車站",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "購物",
+    "summary": "位於京都車站附近好逛好買的商場超市",
+    "recommended_items": [],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E8%BB%8A%E7%AB%99%20Yodobashi%20%E8%B6%85%E5%B8%82",
+    "id": "poi-331851",
+    "mention_count": 1,
+    "sources": [
+      "https://rebecca1003.pixnet.net/blog/posts/10350179624"
+    ],
+    "lat": 34.9882249,
+    "lng": 135.7589495
+  },
+  {
+    "name": "伊藤久右衛門 (JR宇治站前店)",
+    "local_name": "伊藤久右衛門",
+    "english_name": "Itoh Kyuemon",
+    "city_or_area": "宇治",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "飲料",
+    "summary": "宇治知名的抹茶專賣與伴手禮老店",
+    "recommended_items": [
+      "抹茶甜點",
+      "抹茶"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%AE%87%E6%B2%BB%20%E4%BC%8A%E8%97%A4%E4%B9%85%E5%8F%B3%E8%A1%9B%E9%96%80%20%28JR%E5%AE%87%E6%B2%BB%E7%AB%99%E5%89%8D%E5%BA%97%29",
+    "id": "poi-168007",
+    "mention_count": 1,
+    "sources": [
+      "https://rebecca1003.pixnet.net/blog/posts/10350179624"
+    ],
+    "lat": 34.9876627,
+    "lng": 135.7576837
+  },
+  {
+    "name": "宇治公園",
+    "local_name": "宇治公園",
+    "english_name": "Uji Park",
+    "city_or_area": "宇治",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "由宇治川沙洲組成的美麗公園與古老石塔",
+    "recommended_items": [
+      "浮島十三重石塔",
+      "喜撰橋"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%AE%87%E6%B2%BB%20%E5%AE%87%E6%B2%BB%E5%85%AC%E5%9C%92",
+    "id": "poi-353307",
+    "mention_count": 1,
+    "sources": [
+      "https://rebecca1003.pixnet.net/blog/posts/10350179624"
+    ],
+    "lat": 34.8883938,
+    "lng": 135.810241
+  },
+  {
+    "name": "辻利兵衛本店",
+    "local_name": "辻利兵衛本店",
+    "english_name": "Tsujirihei Honten",
+    "city_or_area": "宇治",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "飲料",
+    "summary": "隱密高品質且極美味的宇治抹茶專賣店",
+    "recommended_items": [
+      "抹茶帕菲",
+      "抹茶甜點"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%AE%87%E6%B2%BB%20%E8%BE%BB%E5%88%A9%E5%85%B5%E8%A1%9B%E6%9C%AC%E5%BA%97",
+    "id": "poi-294912",
+    "mention_count": 1,
+    "sources": [
+      "https://rebecca1003.pixnet.net/blog/posts/10350179624"
+    ],
+    "lat": 34.7261728,
+    "lng": 135.364197
+  },
+  {
+    "name": "函館市場 (宇治店)",
+    "local_name": "函館市場",
+    "english_name": "Hakodate Ichiba",
+    "city_or_area": "宇治",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "在地人也喜愛的道地美味迴轉壽司店",
+    "recommended_items": [
+      "迴轉壽司"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%AE%87%E6%B2%BB%20%E5%87%BD%E9%A4%A8%E5%B8%82%E5%A0%B4%20%28%E5%AE%87%E6%B2%BB%E5%BA%97%29",
+    "id": "poi-469089",
+    "mention_count": 1,
+    "sources": [
+      "https://rebecca1003.pixnet.net/blog/posts/10350179624"
+    ],
+    "lat": 34.893524,
+    "lng": 135.8076426
+  },
+  {
+    "name": "通園茶屋",
+    "local_name": "通園",
+    "english_name": "Tsuen Tea",
+    "city_or_area": "宇治",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "飲料",
+    "summary": "創立於12世紀的日本頂尖老茶鋪",
+    "recommended_items": [
+      "抹茶",
+      "茶點"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%AE%87%E6%B2%BB%20%E9%80%9A%E5%9C%92%E8%8C%B6%E5%B1%8B",
+    "id": "poi-41863",
+    "mention_count": 1,
+    "sources": [
+      "https://rebecca1003.pixnet.net/blog/posts/10350179624"
+    ],
+    "lat": 34.9846076,
+    "lng": 135.7584303
+  },
+  {
+    "name": "萬葉植物園",
+    "local_name": "萬葉植物園",
+    "english_name": "Manyo Botanical Garden",
+    "city_or_area": "奈良",
+    "city_english": "Nara",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "日本最古老植物園，春日大社表參道旁的賞藤勝地",
+    "recommended_items": [
+      "紫藤花",
+      "萬葉粥"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A5%88%E8%89%AF%20%E8%90%AC%E8%91%89%E6%A4%8D%E7%89%A9%E5%9C%92",
+    "id": "poi-61505",
+    "mention_count": 1,
+    "sources": [
+      "https://rebecca1003.pixnet.net/blog/posts/10350179624"
+    ],
+    "lat": 34.6819134,
+    "lng": 135.844559
+  },
+  {
+    "name": "東本願寺",
+    "local_name": "東本願寺",
+    "english_name": "Higashi Hongan-ji",
+    "city_or_area": "京都洛中",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "世界最大木造建築的宏偉歷史寺廟",
+    "recommended_items": [
+      "御影堂門",
+      "真宗本廟匾額",
+      "御影堂"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E4%B8%AD%20%E6%9D%B1%E6%9C%AC%E9%A1%98%E5%AF%BA",
+    "id": "poi-826217",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 34.9912258,
+    "lng": 135.7583925
+  },
+  {
+    "name": "小料理 TAKAYA",
+    "local_name": "小料理 TAKAYA",
+    "english_name": "Koryori Takaya",
+    "city_or_area": "京都洛中",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "提供傳統精緻京料理的吧檯日料餐廳",
+    "recommended_items": [
+      "美味米飯和八種配菜料理"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E4%B8%AD%20%E5%B0%8F%E6%96%99%E7%90%86%20TAKAYA",
+    "id": "poi-349463",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 35.6900467,
+    "lng": 139.8145927
+  },
+  {
+    "name": "西本願寺",
+    "local_name": "西本願寺",
+    "english_name": "Nishi Hongan-ji",
+    "city_or_area": "京都洛中",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "世界遺產，擁有精美建築雕刻與唐門",
+    "recommended_items": [
+      "御影堂",
+      "唐門"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E4%B8%AD%20%E8%A5%BF%E6%9C%AC%E9%A1%98%E5%AF%BA",
+    "id": "poi-606989",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 34.9918325,
+    "lng": 135.7510462
+  },
+  {
+    "name": "北野天滿宮",
+    "local_name": "北野天滿宮",
+    "english_name": "Kitano Tenmangu",
+    "city_or_area": "京都洛中",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "祈求學問與藝能的日本天滿宮總本山",
+    "recommended_items": [
+      "御本殿",
+      "撫牛"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E4%B8%AD%20%E5%8C%97%E9%87%8E%E5%A4%A9%E6%BB%BF%E5%AE%AE",
+    "id": "poi-528196",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 35.0304752,
+    "lng": 135.7349176
+  },
+  {
+    "name": "鴨川",
+    "local_name": "鴨川",
+    "english_name": "Kamogawa River",
+    "city_or_area": "京都洛東",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "當地居民散步小憩與夏日納涼床的河岸景點",
+    "recommended_items": [
+      "鴨川納涼床"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E6%9D%B1%20%E9%B4%A8%E5%B7%9D",
+    "id": "poi-616456",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 35.047393,
+    "lng": 135.760253
+  },
+  {
+    "name": "祇園商店街",
+    "local_name": "祇園商店街",
+    "english_name": "Gion Shotengai",
+    "city_or_area": "京都洛東",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "購物",
+    "summary": "保有濃厚古都風情與知名伴手禮店的街道",
+    "recommended_items": [
+      "優佳雅吸油面紙",
+      "本家西尾八橋"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E6%9D%B1%20%E7%A5%87%E5%9C%92%E5%95%86%E5%BA%97%E8%A1%97",
+    "id": "poi-412278",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 35.8583222,
+    "lng": 139.40835
+  },
+  {
+    "name": "一休庵",
+    "local_name": "一休庵",
+    "english_name": "Ikkyuan",
+    "city_or_area": "京都洛東",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "圓山公園內的經典美食與輕食休憩處",
+    "recommended_items": [
+      "滑嫩豆皮紅豆丼飯",
+      "一休庵 蒸糯米",
+      "團子三姊妹"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E6%9D%B1%20%E4%B8%80%E4%BC%91%E5%BA%B5",
+    "id": "poi-879816",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 35.0039762,
+    "lng": 135.7799735
+  },
+  {
+    "name": "一念坂・二寧坂・產寧坂・清水坂",
+    "local_name": "産寧坂",
+    "english_name": "Sannenzaka / Ninenzaka",
+    "city_or_area": "京都洛東",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "購物",
+    "summary": "通往清水寺古色古香的伴手禮與美食散步街",
+    "recommended_items": [
+      "星巴克咖啡 京都二寧坂八坂茶屋店"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E6%9D%B1%20%E4%B8%80%E5%BF%B5%E5%9D%82%E3%83%BB%E4%BA%8C%E5%AF%A7%E5%9D%82%E3%83%BB%E7%94%A2%E5%AF%A7%E5%9D%82%E3%83%BB%E6%B8%85%E6%B0%B4%E5%9D%82",
+    "id": "poi-821260",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 34.9975294,
+    "lng": 135.7810621
+  },
+  {
+    "name": "東福寺",
+    "local_name": "東福寺",
+    "english_name": "Tofuku-ji",
+    "city_or_area": "京都洛東",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "擁有京都最大伽藍與絕美通天橋的賞楓名所",
+    "recommended_items": [
+      "通天橋",
+      "本坊庭園枯山水"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E6%9D%B1%20%E6%9D%B1%E7%A6%8F%E5%AF%BA",
+    "id": "poi-687624",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 34.9771706,
+    "lng": 135.7745754
+  },
+  {
+    "name": "美登利",
+    "local_name": "美登利",
+    "english_name": "Midori",
+    "city_or_area": "京都洛南",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "提供傳承數十年秘傳醬汁的正宗鰻魚料理店",
+    "recommended_items": [
+      "鰻魚蓋飯",
+      "蒲燒鰻魚飯",
+      "鰻魚丼和鰻肝湯套餐"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E5%8D%97%20%E7%BE%8E%E7%99%BB%E5%88%A9",
+    "id": "poi-797562",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 34.9867092,
+    "lng": 135.7666992
+  },
+  {
+    "name": "東寺",
+    "local_name": "東寺",
+    "english_name": "To-ji",
+    "city_or_area": "京都洛南",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "擁有日本最高木造五重塔的世界遺產地標",
+    "recommended_items": [
+      "五重塔",
+      "講堂立體曼荼羅",
+      "東寺弘法市集"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E5%8D%97%20%E6%9D%B1%E5%AF%BA",
+    "id": "poi-493900",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 34.9806311,
+    "lng": 135.7477192
+  },
+  {
+    "name": "總本家 寶玉堂",
+    "local_name": "総本家 寶玉堂",
+    "english_name": "Hogyokudo",
+    "city_or_area": "京都洛南",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "購物",
+    "summary": "販售狐狸臉型稻荷煎餅與鈴煎餅的伴手禮店",
+    "recommended_items": [
+      "白味噌稻荷煎餅",
+      "鈴煎餅"
+    ],
+    "estimated_stay_minutes": 30,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E5%8D%97%20%E7%B8%BD%E6%9C%AC%E5%AE%B6%20%E5%AF%B6%E7%8E%89%E5%A0%82",
+    "id": "poi-364470",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 34.9680824,
+    "lng": 135.7694823
+  },
+  {
+    "name": "吉伊卡哇MOGUMOGU本舖",
+    "local_name": "ちいかわもぐもぐ本舗",
+    "english_name": "Chiikawa Mogumogu Honpo",
+    "city_or_area": "京都洛南",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "購物",
+    "summary": "販售吉伊卡哇京都伏見限定周邊的療癒系商店",
+    "recommended_items": [
+      "狐狸面具布偶娃娃",
+      "限量周邊商品"
+    ],
+    "estimated_stay_minutes": 45,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E5%8D%97%20%E5%90%89%E4%BC%8A%E5%8D%A1%E5%93%87MOGUMOGU%E6%9C%AC%E8%88%96",
+    "id": "poi-903931",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": 34.967986,
+    "lng": 135.7710347
+  },
+  {
+    "name": "二年坂、三年坂",
+    "local_name": "二年坂・三年坂",
+    "english_name": "Ninen-zaka and Sannen-zaka",
+    "city_or_area": "京都東山",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "景點",
+    "summary": "充滿傳統風情的古街與伴手禮小吃街",
+    "recommended_items": [
+      "沿途小吃",
+      "特色伴手禮"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%9D%B1%E5%B1%B1%20%E4%BA%8C%E5%B9%B4%E5%9D%82%E3%80%81%E4%B8%89%E5%B9%B4%E5%9D%82",
+    "id": "poi-579106",
+    "mention_count": 1,
+    "sources": [
+      "https://osaka.letsgojp.com/archives/344905/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "祇をんう 鰻魚飯",
+    "local_name": "祇をん う桶やう",
+    "english_name": "Gion Uokeya U",
+    "city_or_area": "京都祇園",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "米其林一星名店的桶裝鰻魚飯尤其搶手。",
+    "recommended_items": [
+      "桶裝鰻魚飯"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E7%A5%87%E5%9C%92%20%E7%A5%87%E3%82%92%E3%82%93%E3%81%86%20%E9%B0%BB%E9%AD%9A%E9%A3%AF",
+    "id": "poi-959461",
+    "mention_count": 1,
+    "sources": [
+      "https://bobbytravel.tw/kyoto-travel/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "弘燒肉 (京都駅前店)",
+    "local_name": "京の焼肉処 弘 京都駅前店",
+    "english_name": "Yakiniku Hiro Kyoto Station",
+    "city_or_area": "京都車站",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "自家肉販經營的人氣黑毛和牛燒肉店",
+    "recommended_items": [
+      "和牛燒肉套餐",
+      "厚切牛肉握壽司"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E8%BB%8A%E7%AB%99%20%E5%BC%98%E7%87%92%E8%82%89%20%28%E4%BA%AC%E9%83%BD%E9%A7%85%E5%89%8D%E5%BA%97%29",
+    "id": "poi-303092",
+    "mention_count": 1,
+    "sources": [
+      "https://rebecca1003.pixnet.net/blog/posts/10350179624"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "割烹 UOTAKE",
+    "local_name": "割烹UOTAKE",
+    "english_name": "Kappo Uotake",
+    "city_or_area": "京都洛中",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "北野天滿宮附近提供當季美味料理的日料店",
+    "recommended_items": [
+      "鱉鍋",
+      "京都甘鯛",
+      "炙燒A5和牛"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E4%B8%AD%20%E5%89%B2%E7%83%B9%20UOTAKE",
+    "id": "poi-744726",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "Kyoto Pleasant Hotel",
+    "local_name": "Kyoto Pleasant Hotel",
+    "english_name": "Kyoto Pleasant Hotel",
+    "city_or_area": "京都洛中",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "飯店",
+    "summary": "2024年全館翻新、鄰近西陣的舒適住宿",
+    "recommended_items": [
+      "漫畫放鬆空間",
+      "飲品服務",
+      "拉麵販賣機"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E4%B8%AD%20Kyoto%20Pleasant%20Hotel",
+    "id": "poi-261358",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "京都和服租借wargo 祇園店",
+    "local_name": "京都和服レンタルwargo 祇園店",
+    "english_name": "Kyoto Kimono Rental Wargo Gion",
+    "city_or_area": "京都洛東",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "購物",
+    "summary": "提供外語服務與和服著裝體驗的店家",
+    "recommended_items": [
+      "和服體驗",
+      "髮簪租借"
+    ],
+    "estimated_stay_minutes": 90,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E6%9D%B1%20%E4%BA%AC%E9%83%BD%E5%92%8C%E6%9C%8D%E7%A7%9F%E5%80%9Fwargo%20%E7%A5%87%E5%9C%92%E5%BA%97",
+    "id": "poi-505326",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "京料理 竹島ICHIGO",
+    "local_name": "京料理 竹島ICHIGO",
+    "english_name": "Kyoryori Takeshima Ichigo",
+    "city_or_area": "京都洛東",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "鴨川旁提供當季割烹與納涼床料理的日式餐廳",
+    "recommended_items": [
+      "吟釀會席",
+      "迷你會席",
+      "海鰻涮涮鍋會席"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E6%9D%B1%20%E4%BA%AC%E6%96%99%E7%90%86%20%E7%AB%B9%E5%B3%B6ICHIGO",
+    "id": "poi-325899",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": null,
+    "lng": null
+  },
+  {
+    "name": "手打蕎麥麵 TAKAHASHI",
+    "local_name": "手打そば 髙橋",
+    "english_name": "Teuchi Soba Takahashi",
+    "city_or_area": "京都洛南",
+    "city_english": "Kyoto",
+    "country_code": "jp",
+    "category": "餐廳",
+    "summary": "由祇園廚師經營、保留舊時茶屋建築的手打蕎麥麵店",
+    "recommended_items": [
+      "正宗手打蕎麥麵",
+      "創意和食",
+      "日本酒"
+    ],
+    "estimated_stay_minutes": 60,
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B4%9B%E5%8D%97%20%E6%89%8B%E6%89%93%E8%95%8E%E9%BA%A5%E9%BA%B5%20TAKAHASHI",
+    "id": "poi-169564",
+    "mention_count": 1,
+    "sources": [
+      "https://zh.japanopia-kyoto.com/modelcourse-kyoto1/"
+    ],
+    "lat": null,
+    "lng": null
   }
 ]
